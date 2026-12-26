@@ -1,0 +1,67 @@
+// SPDX-License-Identifier: MIT
+/*
+ * NEXUS-RT — Kria KV260 / K26C PL Device-Tree Overlay
+ *   clk_pl_0 @ 200.000 MHz
+ *   nexus_profiler @ 0xA0010000 (64 KiB, UIO)
+ *   nexus_bram0    @ 0xA0040000 (32 KiB, UIO, SPI 89 = R5F_0 -> A53 doorbell)
+ *   nexus_bram1    @ 0xA0050000 (32 KiB, UIO, SPI 90 = R5F_1 -> A53 doorbell)
+ */
+/dts-v1/;
+/plugin/;
+
+/ {
+    fragment@0 {
+        target = <&fpga_full>;
+        __overlay__ {
+            #address-cells = <2>;
+            #size-cells = <2>;
+            firmware-name = "nexus-rt-arch.bit.bin";
+            resets = <&zynqmp_reset 116>,
+                     <&zynqmp_reset 117>,
+                     <&zynqmp_reset 118>,
+                     <&zynqmp_reset 119>;
+            ranges;
+
+            clocking0: clocking0 {
+                #clock-cells = <0>;
+                compatible = "xlnx,fclk";
+                clocks = <&zynqmp_clk 71>;
+                clock-output-names = "fabric_clk";
+                assigned-clocks = <&zynqmp_clk 71>;
+                assigned-clock-rates = <200000000>;
+                status = "okay";
+            };
+
+            /* PS-PL fabric widths: HPM0_FPD=32b, HPM0_LPD=32b */
+            afi0: afi0 {
+                compatible = "xlnx,afi-fpga";
+                config-afi = <0 0>, <1 0>, <2 0>, <3 0>,
+                             <4 0>, <5 0>, <6 0>, <7 0>,
+                             <8 0>, <9 0>, <10 0>, <11 0>,
+                             <12 0>, <13 0>, <14 0x800>, <15 0x000>;
+            };
+
+            nexus_profiler@a0010000 {
+                compatible = "generic-uio";
+                reg = <0x0 0xa0010000 0x0 0x10000>;
+                status = "okay";
+            };
+
+            nexus_bram0@a0040000 {
+                compatible = "generic-uio";
+                reg = <0x0 0xa0040000 0x0 0x8000>;
+                interrupt-parent = <&gic>;
+                interrupts = <0 89 4>; /* SPI 89 = R5F_0 -> A53 doorbell */
+                status = "okay";
+            };
+
+            nexus_bram1@a0050000 {
+                compatible = "generic-uio";
+                reg = <0x0 0xa0050000 0x0 0x8000>;
+                interrupt-parent = <&gic>;
+                interrupts = <0 90 4>; /* SPI 90 = R5F_1 -> A53 doorbell */
+                status = "okay";
+            };
+        };
+    };
+};

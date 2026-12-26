@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS-RT — Coupled 3D KV260 Hardware &amp; Dynamic OpenAMP Topology Cockpit</title>
+  <link rel="stylesheet" href="/styles.css?v=8" />
+</head>
+<body>
+  <div id="viewport"></div>
+  <div id="labels-layer" aria-hidden="true"></div>
+  <div id="inspector-tip" class="inspector-tip hidden"></div>
+  <div id="test-banner" class="test-banner">
+    <div class="tb-top">
+      <span class="tb-badge" id="tb-badge">LIVE MONITOR</span>
+      <span class="tb-title" id="tb-title">Connecting to KV260 silicon...</span>
+      <span class="tb-meta" id="tb-meta">0 OpenAMP Rebuilds</span>
+    </div>
+    <div class="tb-prog-bg"><div class="tb-prog-fill" id="tb-prog"></div></div>
+    <div class="eval-strip" id="eval-strip">
+      <span id="eval-os">OS: BareMetal (1T)</span>
+      <span id="eval-thr">1T-SPSC</span>
+      <span id="eval-dir">BI-HALF</span>
+      <span id="eval-pay">96 B</span>
+      <span id="eval-p999">p99.9: 0 µs</span>
+      <span id="eval-edjp">EDJP: 0.0 µJ/msg</span>
+      <span id="eval-bn" class="bn-chip">BN: A53-MMIO 0%</span>
+    </div>
+  </div>
+
+  <!-- Top Telemetry Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-dot" id="conn-dot"></div>
+      <div>
+        <h1>NEXUS-RT <span class="sub-tag">COUPLED 3D DIGITAL TWIN</span></h1>
+        <p class="subtitle">AMD/Xilinx Kria KV260 &middot; ZynqMP xck26 &middot; 200 MHz AXI-Lite Profiler &middot; Persistent OpenAMP</p>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="pill" id="mode-pill">CONNECTING</span>
+      <span class="pill pill-cyan" id="topo-pill">RING_3CORE</span>
+      <span class="pill pill-ok" id="rebuild-pill">OPENAMP REBUILDS: 0</span>
+      <span class="pill pill-violet" id="epoch-pill">EPOCH 0</span>
+      <span class="pill pill-amber" id="nodes-pill">16 / 64 NODES</span>
+      <span class="pill pill-gold" id="pwr-pill">0.00 W</span>
+      <span class="pill pill-coral" id="temp-pill">0.0 &deg;C</span>
+      <div class="hdr-actions">
+        <button class="hbtn" id="btn-labels" title="Cycle 3D callout labels">Labels: ALL</button>
+        <button class="hbtn" id="btn-panels" title="Toggle side panels">Panels</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Left Control Dock: Dynamic Topology + 64-Bit Bitmask -->
+  <aside class="dock left-dock">
+    <section class="card">
+      <div class="card-hdr"><span>DYNAMIC TOPOLOGY FSM</span><span class="chip">0 REBUILDS</span></div>
+      <div class="btn-grid">
+        <button class="tbtn" data-state="2">STAR HUB</button>
+        <button class="tbtn active" data-state="3">3-CORE RING</button>
+        <button class="tbtn" data-state="4">DAISY PIPELINE</button>
+        <button class="tbtn" data-state="5">BITMASK MESH</button>
+        <button class="tbtn tbtn-danger" id="btn-fault">INJECT R5F_0 FAULT</button>
+        <button class="tbtn tbtn-ok" id="btn-clear-fault">CLEAR FAULT</button>
+      </div>
+      <button class="tbtn tbtn-sweep" id="btn-sweep">RUN SATURATION SWEEP</button>
+      <button class="tbtn tbtn-showcase" id="btn-showcase">RUN FULL TEST SHOWCASE (1–36)</button>
+      <div class="ctrl-row">
+        <label>Active Nodes <strong id="lbl-nodes">16</strong></label>
+        <input type="range" id="sl-nodes" min="4" max="64" step="4" value="16" />
+      </div>
+      <div class="ctrl-row">
+        <label>Pipeline Hops <strong id="lbl-hops">3</strong></label>
+        <input type="range" id="sl-hops" min="2" max="32" step="1" value="3" />
+      </div>
+      <div class="ctrl-row">
+        <label>Msg Rate <strong id="lbl-rate">20 kHz</strong></label>
+        <input type="range" id="sl-rate" min="5000" max="200000" step="5000" value="20000" />
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-hdr"><span>64-BIT DEST BITMASK</span><span class="chip" id="mask-hex">0x0</span></div>
+      <div class="mask-legend">
+        <span><i style="background:#22d3ee"></i>A53 (0..31)</span>
+        <span><i style="background:#f59e0b"></i>R5F_0 (32..47)</span>
+        <span><i style="background:#fb923c"></i>R5F_1 (48..63)</span>
+      </div>
+      <div id="bitmask-grid" class="bitmask-grid"></div>
+      <button class="tbtn" id="btn-apply-mask" style="margin-top:6px;width:100%;">APPLY BITMASK ROUTE</button>
+    </section>
+
+    <section class="card">
+      <div class="card-hdr"><span>3D COUPLING &amp; CAMERA</span><span class="chip" id="lbl-explode">100%</span></div>
+      <div class="ctrl-row">
+        <label>Layer Separation</label>
+        <input type="range" id="sl-explode" min="0.20" max="1.60" step="0.05" value="1.00" />
+      </div>
+      <div class="cam-row">
+        <button class="cbtn active" data-cam="iso">Coupled</button>
+        <button class="cbtn" data-cam="die">Silicon</button>
+        <button class="cbtn" data-cam="topo">Graph</button>
+        <button class="cbtn" data-cam="axi">AXI</button>
+        <button class="cbtn" data-cam="orbit">Orbit</button>
+      </div>
+    </section>
+  </aside>
+
+  <!-- Right Dock: 200 MHz FPGA Hardware Profiler Telemetry -->
+  <aside class="dock right-dock">
+    <section class="card">
+      <div class="card-hdr"><span>AXI-LITE FPGA PROFILER</span><span class="chip">5 ns / TICK</span></div>
+      <div class="kpi-grid">
+        <div class="kpi"><span>RTT p50</span><strong id="k-p50">0 &micro;s</strong></div>
+        <div class="kpi"><span>RTT p99</span><strong id="k-p99">0 &micro;s</strong></div>
+        <div class="kpi"><span>Jitter EWMA</span><strong id="k-jit">0 ns</strong></div>
+        <div class="kpi"><span>Jitter Max</span><strong id="k-jitmax">0 &micro;s</strong></div>
+        <div class="kpi kpi-gold"><span>Power (INA260)</span><strong id="k-pwr">0.00 W</strong></div>
+        <div class="kpi kpi-coral"><span>PL Temp (AMS)</span><strong id="k-temp">0.0 &deg;C</strong></div>
+      </div>
+      <div class="sub-kpis">
+        <span>CtxSw R0/R1: <strong id="k-ctx0">0</strong>/<strong id="k-ctx1">0</strong></span>
+        <span>HB: <strong id="k-hb">0</strong></span>
+      </div>
+      <div class="trace-box" id="hop-trace-box">Hop Trace: [0]</div>
+      <div class="roof-wrap">
+        <div class="roof-hdr"><span>ROOFLINE BOTTLENECK</span><strong id="k-bn">A53-MMIO (0%)</strong></div>
+        <div class="roof-bg"><div class="roof-fill" id="k-roof-bar"></div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-hdr"><span>CPU UTILIZATION</span><span class="chip">6 CORES</span></div>
+      <div id="cpu-bars"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-hdr"><span>QUEUE HWM (8 TRACKERS)</span><span class="chip">32-SLOT VRING</span></div>
+      <div id="q-bars" class="q-grid"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-hdr"><span>64-BIN PL HISTOGRAM</span><span class="chip" id="lbl-bin">2560 ns/bin</span></div>
+      <canvas id="hist-cv" width="270" height="106"></canvas>
+    </section>
+
+    <section class="card">
+      <div class="card-hdr"><span>SATURATION CURVE</span><span class="chip" id="lbl-sweep">IDLE</span></div>
+      <canvas id="sat-cv" width="270" height="106"></canvas>
+    </section>
+  </aside>
+
+  <footer class="footer-bar">
+    <span id="status-msg">Initializing coupled KV260 physical + logical 3D scene...</span>
+    <span>Hover: inspect chip &middot; Drag: orbit &middot; Scroll: zoom &middot; Lower: xck26 die &middot; Upper: dynamic routing graph</span>
+  </footer>
+
+  <script src="/vendor/three.min.js"></script>
+  <script src="/app.js?v=8"></script>
+</body>
+</html>

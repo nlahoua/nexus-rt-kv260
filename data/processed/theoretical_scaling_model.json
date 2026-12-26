@@ -1,0 +1,2631 @@
+{
+  "calibration": {
+    "source": "INDEPENDENT_2KHZ_PLUS_FPD_MICROBENCH",
+    "a53_io_tx_rx_ns": 4518.4,
+    "star_bm_poll_rtt_ns": 13030.2,
+    "star_bm_irq_rtt_ns": 13834.2,
+    "star_rtos_poll_rtt_ns": 13621.4,
+    "star_rtos_irq_rtt_ns": 16008.4,
+    "inter_r5_ocm_delta_ns": 5100.0,
+    "hop_slope_bm_poll_ns": 1200.0,
+    "hop_slope_bm_irq_ns": 1400.0,
+    "hop_slope_rtos_poll_ns": 1400.0,
+    "hop_slope_rtos_irq_ns": 1700.0,
+    "r5f_stage_base_bm_ns": 8511.8,
+    "r5f_stage_base_rtos_ns": 9103.0
+  },
+  "resource_ceilings": {
+    "bitmask_single_u64_max_nodes": 64,
+    "a53_partition_nodes": 32,
+    "r5f0_partition_nodes": 16,
+    "r5f1_partition_nodes": 16,
+    "r5f_btcm_usable_bytes": 61440,
+    "r5f_bm_max_nodes_per_core": 40,
+    "r5f_bm_max_nodes_dual_r5": 80,
+    "r5f_freertos_max_tasks_per_core": 19,
+    "r5f_freertos_max_tasks_dual_r5": 38,
+    "openamp_total_sram_bytes": 98304,
+    "openamp_total_vring_slots": 192,
+    "openamp_in_flight_max_per_dir": 32,
+    "rpmsg_frame_bytes": 256,
+    "rpmsg_wire_bytes": 80,
+    "routed_pkt_bytes": 64
+  },
+  "out_of_sample_validation": {
+    "held_out_topos": [
+      "RING_3CORE",
+      "PIPELINE_DAISY (H=8)"
+    ],
+    "mape_cap_pct": 15.95,
+    "max_abs_error_pct": 22.43,
+    "comparisons": [
+      {
+        "os_mode": "BareMetal",
+        "transport": "OpenAMP_HybridPoll",
+        "topo": "RING_3CORE",
+        "pred_cap_hz": 90401.2,
+        "meas_cap_hz": 110523.0,
+        "error_pct": -18.21,
+        "bottleneck": "R5F_0_STAGE"
+      },
+      {
+        "os_mode": "BareMetal",
+        "transport": "OpenAMP_HybridPoll",
+        "topo": "PIPELINE_DAISY",
+        "pred_cap_hz": 82564.1,
+        "meas_cap_hz": 90461.7,
+        "error_pct": -8.73,
+        "bottleneck": "R5F_0_STAGE"
+      },
+      {
+        "os_mode": "BareMetal",
+        "transport": "OpenAMP_IRQ",
+        "topo": "RING_3CORE",
+        "pred_cap_hz": 90401.2,
+        "meas_cap_hz": 109101.8,
+        "error_pct": -17.14,
+        "bottleneck": "R5F_0_STAGE"
+      },
+      {
+        "os_mode": "BareMetal",
+        "transport": "OpenAMP_IRQ",
+        "topo": "PIPELINE_DAISY",
+        "pred_cap_hz": 78667.1,
+        "meas_cap_hz": 84466.6,
+        "error_pct": -6.87,
+        "bottleneck": "R5F_0_STAGE"
+      },
+      {
+        "os_mode": "FreeRTOS_V10.6.1",
+        "transport": "OpenAMP_HybridPoll",
+        "topo": "RING_3CORE",
+        "pred_cap_hz": 85814.8,
+        "meas_cap_hz": 110631.2,
+        "error_pct": -22.43,
+        "bottleneck": "R5F_0_STAGE"
+      },
+      {
+        "os_mode": "FreeRTOS_V10.6.1",
+        "transport": "OpenAMP_HybridPoll",
+        "topo": "PIPELINE_DAISY",
+        "pred_cap_hz": 75171.0,
+        "meas_cap_hz": 89229.5,
+        "error_pct": -15.76,
+        "bottleneck": "R5F_0_STAGE"
+      },
+      {
+        "os_mode": "FreeRTOS_V10.6.1",
+        "transport": "OpenAMP_IRQ",
+        "topo": "RING_3CORE",
+        "pred_cap_hz": 85814.8,
+        "meas_cap_hz": 109069.1,
+        "error_pct": -21.32,
+        "bottleneck": "R5F_0_STAGE"
+      },
+      {
+        "os_mode": "FreeRTOS_V10.6.1",
+        "transport": "OpenAMP_IRQ",
+        "topo": "PIPELINE_DAISY",
+        "pred_cap_hz": 70407.7,
+        "meas_cap_hz": 84954.7,
+        "error_pct": -17.12,
+        "bottleneck": "R5F_0_STAGE"
+      }
+    ],
+    "note": "Predicted strictly from independent 2 kHz STAR RTT + FPD raw BRAM microbenchmark; ZERO saturation caps fed into calibration."
+  },
+  "curves": [
+    {
+      "topo": "STAR_HUB_SPOKE",
+      "hops": 2,
+      "os_mode": "BareMetal",
+      "transport": "OpenAMP_HybridPoll",
+      "service_time_ns": 13030.2,
+      "bottleneck_stage": "R5F_0_STAGE",
+      "bottleneck_stage_ns": 8511.8,
+      "knee_rate_theo_hz": 88113.0,
+      "saturation_cap_theo_hz": 117484.0,
+      "points": [
+        {
+          "rate_hz": 2000,
+          "rho": 0.017,
+          "delivered_theo_hz": 2000,
+          "rtt_mean_theo_ns": 13103.9,
+          "rtt_md1_theo_ns": 13103.9,
+          "rtt_mm1_theo_ns": 13177.6,
+          "queue_depth_md1": 0.0
+        },
+        {
+          "rate_hz": 5000,
+          "rho": 0.0426,
+          "delivered_theo_hz": 5000,
+          "rtt_mean_theo_ns": 13219.4,
+          "rtt_md1_theo_ns": 13219.4,
+          "rtt_mm1_theo_ns": 13408.6,
+          "queue_depth_md1": 0.0
+        },
+        {
+          "rate_hz": 10000,
+          "rho": 0.0851,
+          "delivered_theo_hz": 10000,
+          "rtt_mean_theo_ns": 13426.2,
+          "rtt_md1_theo_ns": 13426.2,
+          "rtt_mm1_theo_ns": 13822.1,
+          "queue_depth_md1": 0.0
+        },
+        {
+          "rate_hz": 20000,
+          "rho": 0.1702,
+          "delivered_theo_hz": 20000,
+          "rtt_mean_theo_ns": 13903.3,
+          "rtt_md1_theo_ns": 13903.3,
+          "rtt_mm1_theo_ns": 14776.5,
+          "queue_depth_md1": 0.02
+        },
+        {
+          "rate_hz": 30000,
+          "rho": 0.2554,
+          "delivered_theo_hz": 30000,
+          "rtt_mean_theo_ns": 14489.6,
+          "rtt_md1_theo_ns": 14489.6,
+          "rtt_mm1_theo_ns": 15949.1,
+          "queue_depth_md1": 0.04
+        },
+        {
+          "rate_hz": 45000,
+          "rho": 0.383,
+          "delivered_theo_hz": 45000,
+          "rtt_mean_theo_ns": 15672.4,
+          "rtt_md1_theo_ns": 15672.4,
+          "rtt_mm1_theo_ns": 18314.6,
+          "queue_depth_md1": 0.12
+        },
+        {
+          "rate_hz": 60000,
+          "rho": 0.5107,
+          "delivered_theo_hz": 60000,
+          "rtt_mean_theo_ns": 17472.4,
+          "rtt_md1_theo_ns": 17472.4,
+          "rtt_mm1_theo_ns": 21914.6,
+          "queue_depth_md1": 0.27
+        },
+        {
+          "rate_hz": 80000,
+          "rho": 0.6809,
+          "delivered_theo_hz": 80000,
+          "rtt_mean_theo_ns": 22113.3,
+          "rtt_md1_theo_ns": 22113.3,
+          "rtt_mm1_theo_ns": 31196.5,
+          "queue_depth_md1": 0.73
+        },
+        {
+          "rate_hz": 100000,
+          "rho": 0.8512,
+          "delivered_theo_hz": 100000,
+          "rtt_mean_theo_ns": 37371.9,
+          "rtt_md1_theo_ns": 37371.9,
+          "rtt_mm1_theo_ns": 61713.7,
+          "queue_depth_md1": 2.43
+        },
+        {
+          "rate_hz": 125000,
+          "rho": 1.064,
+          "delivered_theo_hz": 117484.0,
+          "rtt_mean_theo_ns": 117826.8,
+          "rtt_md1_theo_ns": 117826.8,
+          "rtt_mm1_theo_ns": 227933.6,
+          "queue_depth_md1": 14.15
+        },
+        {
+          "rate_hz": 150000,
+          "rho": 1.2768,
+          "delivered_theo_hz": 117484.0,
+          "rtt_mean_theo_ns": 123260.6,
+          "rtt_md1_theo_ns": 123260.6,
+          "rtt_mm1_theo_ns": 249668.8,
+          "queue_depth_md1": 20.38
+        },
+        {
+          "rate_hz": 180000,
+          "rho": 1.5321,
+          "delivered_theo_hz": 117484.0,
+          "rtt_mean_theo_ns": 129781.2,
+          "rtt_md1_theo_ns": 129781.2,
+          "rtt_mm1_theo_ns": 275751.1,
+          "queue_depth_md1": 29.34
+        },
+        {
+          "rate_hz": 220000,
+          "rho": 1.8726,
+          "delivered_theo_hz": 117484.0,
+          "rtt_mean_theo_ns": 138475.3,
+          "rtt_md1_theo_ns": 138475.3,
+          "rtt_mm1_theo_ns": 310527.4,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 280000,
+          "rho": 2.3833,
+          "delivered_theo_hz": 117484.0,
+          "rtt_mean_theo_ns": 151516.4,
+          "rtt_md1_theo_ns": 151516.4,
+          "rtt_mm1_theo_ns": 362691.9,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 350000,
+          "rho": 2.9791,
+          "delivered_theo_hz": 117484.0,
+          "rtt_mean_theo_ns": 166242.6,
+          "rtt_md1_theo_ns": 166242.6,
+          "rtt_mm1_theo_ns": 421596.6,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 450000,
+          "rho": 3.8303,
+          "delivered_theo_hz": 117484.0,
+          "rtt_mean_theo_ns": 166242.6,
+          "rtt_md1_theo_ns": 166242.6,
+          "rtt_mm1_theo_ns": 421596.6,
+          "queue_depth_md1": 32
+        }
+      ]
+    },
+    {
+      "topo": "RING_3CORE",
+      "hops": 3,
+      "os_mode": "BareMetal",
+      "transport": "OpenAMP_HybridPoll",
+      "service_time_ns": 18130.2,
+      "bottleneck_stage": "R5F_0_STAGE",
+      "bottleneck_stage_ns": 11061.8,
+      "knee_rate_theo_hz": 67800.9,
+      "saturation_cap_theo_hz": 90401.2,
+      "points": [
+        {
+          "rate_hz": 2000,
+          "rho": 0.0221,
+          "delivered_theo_hz": 2000,
+          "rtt_mean_theo_ns": 18255.3,
+          "rtt_md1_theo_ns": 18255.3,
+          "rtt_mm1_theo_ns": 18380.5,
+          "queue_depth_md1": 0.0
+        },
+        {
+          "rate_hz": 5000,
+          "rho": 0.0553,
+          "delivered_theo_hz": 5000,
+          "rtt_mean_theo_ns": 18454.0,
+          "rtt_md1_theo_ns": 18454.0,
+          "rtt_mm1_theo_ns": 18777.8,
+          "queue_depth_md1": 0.0
+        },
+        {
+          "rate_hz": 10000,
+          "rho": 0.1106,
+          "delivered_theo_hz": 10000,
+          "rtt_mean_theo_ns": 18818.1,
+          "rtt_md1_theo_ns": 18818.1,
+          "rtt_mm1_theo_ns": 19506.0,
+          "queue_depth_md1": 0.01
+        },
+        {
+          "rate_hz": 20000,
+          "rho": 0.2212,
+          "delivered_theo_hz": 20000,
+          "rtt_mean_theo_ns": 19701.5,
+          "rtt_md1_theo_ns": 19701.5,
+          "rtt_mm1_theo_ns": 21272.7,
+          "queue_depth_md1": 0.03
+        },
+        {
+          "rate_hz": 30000,
+          "rho": 0.3319,
+          "delivered_theo_hz": 30000,
+          "rtt_mean_theo_ns": 20877.3,
+          "rtt_md1_theo_ns": 20877.3,
+          "rtt_mm1_theo_ns": 23624.4,
+          "queue_depth_md1": 0.08
+        },
+        {
+          "rate_hz": 45000,
+          "rho": 0.4978,
+          "delivered_theo_hz": 45000,
+          "rtt_mean_theo_ns": 23612.2,
+          "rtt_md1_theo_ns": 23612.2,
+          "rtt_mm1_theo_ns": 29094.2,
+          "queue_depth_md1": 0.25
+        },
+        {
+          "rate_hz": 60000,
+          "rho": 0.6637,
+          "delivered_theo_hz": 60000,
+          "rtt_mean_theo_ns": 29046.0,
+          "rtt_md1_theo_ns": 29046.0,
+          "rtt_mm1_theo_ns": 39961.8,
+          "queue_depth_md1": 0.65
+        },
+        {
+          "rate_hz": 80000,
+          "rho": 0.8849,
+          "delivered_theo_hz": 80000,
+          "rtt_mean_theo_ns": 60670.7,
+          "rtt_md1_theo_ns": 60670.7,
+          "rtt_mm1_theo_ns": 103211.1,
+          "queue_depth_md1": 3.4
+        },
+        {
+          "rate_hz": 100000,
+          "rho": 1.1062,
+          "delivered_theo_hz": 90401.2,
+          "rtt_mean_theo_ns": 155722.8,
+          "rtt_md1_theo_ns": 155722.8,
+          "rtt_mm1_theo_ns": 303017.6,
+          "queue_depth_md1": 15.3
+        },
+        {
+          "rate_hz": 125000,
+          "rho": 1.3827,
+          "delivered_theo_hz": 90401.2,
+          "rtt_mean_theo_ns": 164900.1,
+          "rtt_md1_theo_ns": 164900.1,
+          "rtt_mm1_theo_ns": 339726.6,
+          "queue_depth_md1": 23.9
+        },
+        {
+          "rate_hz": 150000,
+          "rho": 1.6593,
+          "delivered_theo_hz": 90401.2,
+          "rtt_mean_theo_ns": 174077.4,
+          "rtt_md1_theo_ns": 174077.4,
+          "rtt_mm1_theo_ns": 376435.6,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 180000,
+          "rho": 1.9911,
+          "delivered_theo_hz": 90401.2,
+          "rtt_mean_theo_ns": 185090.1,
+          "rtt_md1_theo_ns": 185090.1,
+          "rtt_mm1_theo_ns": 420486.4,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 220000,
+          "rho": 2.4336,
+          "delivered_theo_hz": 90401.2,
+          "rtt_mean_theo_ns": 199773.7,
+          "rtt_md1_theo_ns": 199773.7,
+          "rtt_mm1_theo_ns": 479220.9,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 280000,
+          "rho": 3.0973,
+          "delivered_theo_hz": 90401.2,
+          "rtt_mean_theo_ns": 217242.6,
+          "rtt_md1_theo_ns": 217242.6,
+          "rtt_mm1_theo_ns": 549096.6,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 350000,
+          "rho": 3.8716,
+          "delivered_theo_hz": 90401.2,
+          "rtt_mean_theo_ns": 217242.6,
+          "rtt_md1_theo_ns": 217242.6,
+          "rtt_mm1_theo_ns": 549096.6,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 450000,
+          "rho": 4.9778,
+          "delivered_theo_hz": 90401.2,
+          "rtt_mean_theo_ns": 217242.6,
+          "rtt_md1_theo_ns": 217242.6,
+          "rtt_mm1_theo_ns": 549096.6,
+          "queue_depth_md1": 32
+        }
+      ]
+    },
+    {
+      "topo": "PIPELINE_DAISY",
+      "hops": 8,
+      "os_mode": "BareMetal",
+      "transport": "OpenAMP_HybridPoll",
+      "service_time_ns": 20230.2,
+      "bottleneck_stage": "R5F_0_STAGE",
+      "bottleneck_stage_ns": 12111.8,
+      "knee_rate_theo_hz": 61923.1,
+      "saturation_cap_theo_hz": 82564.1,
+      "points": [
+        {
+          "rate_hz": 2000,
+          "rho": 0.0242,
+          "delivered_theo_hz": 2000,
+          "rtt_mean_theo_ns": 20380.5,
+          "rtt_md1_theo_ns": 20380.5,
+          "rtt_mm1_theo_ns": 20530.9,
+          "queue_depth_md1": 0.0
+        },
+        {
+          "rate_hz": 5000,
+          "rho": 0.0606,
+          "delivered_theo_hz": 5000,
+          "rtt_mean_theo_ns": 20620.6,
+          "rtt_md1_theo_ns": 20620.6,
+          "rtt_mm1_theo_ns": 21011.0,
+          "queue_depth_md1": 0.0
+        },
+        {
+          "rate_hz": 10000,
+          "rho": 0.1211,
+          "delivered_theo_hz": 10000,
+          "rtt_mean_theo_ns": 21064.8,
+          "rtt_md1_theo_ns": 21064.8,
+          "rtt_mm1_theo_ns": 21899.3,
+          "queue_depth_md1": 0.01
+        },
+        {
+          "rate_hz": 20000,
+          "rho": 0.2422,
+          "delivered_theo_hz": 20000,
+          "rtt_mean_theo_ns": 22166.1,
+          "rtt_md1_theo_ns": 22166.1,
+          "rtt_mm1_theo_ns": 24102.0,
+          "queue_depth_md1": 0.04
+        },
+        {
+          "rate_hz": 30000,
+          "rho": 0.3634,
+          "delivered_theo_hz": 30000,
+          "rtt_mean_theo_ns": 23686.5,
+          "rtt_md1_theo_ns": 23686.5,
+          "rtt_mm1_theo_ns": 27142.8,
+          "queue_depth_md1": 0.1
+        },
+        {
+          "rate_hz": 45000,
+          "rho": 0.545,
+          "delivered_theo_hz": 45000,
+          "rtt_mean_theo_ns": 27484.9,
+          "rtt_md1_theo_ns": 27484.9,
+          "rtt_mm1_theo_ns": 34739.6,
+          "queue_depth_md1": 0.33
+        },
+        {
+          "rate_hz": 60000,
+          "rho": 0.7267,
+          "delivered_theo_hz": 60000,
+          "rtt_mean_theo_ns": 36333.4,
+          "rtt_md1_theo_ns": 36333.4,
+          "rtt_mm1_theo_ns": 52436.6,
+          "queue_depth_md1": 0.97
+        },
+        {
+          "rate_hz": 80000,
+          "rho": 0.9689,
+          "delivered_theo_hz": 80000,
+          "rtt_mean_theo_ns": 165896.8,
+          "rtt_md1_theo_ns": 165896.8,
+          "rtt_mm1_theo_ns": 312213.3,
+          "queue_depth_md1": 11.74
+        },
+        {
+          "rate_hz": 100000,
+          "rho": 1.2112,
+          "delivered_theo_hz": 82564.1,
+          "rtt_mean_theo_ns": 174698.5,
+          "rtt_md1_theo_ns": 174698.5,
+          "rtt_mm1_theo_ns": 347420.3,
+          "queue_depth_md1": 18.34
+        },
+        {
+          "rate_hz": 125000,
+          "rho": 1.514,
+          "delivered_theo_hz": 82564.1,
+          "rtt_mean_theo_ns": 185700.7,
+          "rtt_md1_theo_ns": 185700.7,
+          "rtt_mm1_theo_ns": 391429.0,
+          "queue_depth_md1": 28.65
+        },
+        {
+          "rate_hz": 150000,
+          "rho": 1.8168,
+          "delivered_theo_hz": 82564.1,
+          "rtt_mean_theo_ns": 196702.9,
+          "rtt_md1_theo_ns": 196702.9,
+          "rtt_mm1_theo_ns": 435437.7,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 180000,
+          "rho": 2.1801,
+          "delivered_theo_hz": 82564.1,
+          "rtt_mean_theo_ns": 209905.5,
+          "rtt_md1_theo_ns": 209905.5,
+          "rtt_mm1_theo_ns": 488248.2,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 220000,
+          "rho": 2.6646,
+          "delivered_theo_hz": 82564.1,
+          "rtt_mean_theo_ns": 227509.0,
+          "rtt_md1_theo_ns": 227509.0,
+          "rtt_mm1_theo_ns": 558662.1,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 280000,
+          "rho": 3.3913,
+          "delivered_theo_hz": 82564.1,
+          "rtt_mean_theo_ns": 238242.6,
+          "rtt_md1_theo_ns": 238242.6,
+          "rtt_mm1_theo_ns": 601596.6,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 350000,
+          "rho": 4.2391,
+          "delivered_theo_hz": 82564.1,
+          "rtt_mean_theo_ns": 238242.6,
+          "rtt_md1_theo_ns": 238242.6,
+          "rtt_mm1_theo_ns": 601596.6,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 450000,
+          "rho": 5.4503,
+          "delivered_theo_hz": 82564.1,
+          "rtt_mean_theo_ns": 238242.6,
+          "rtt_md1_theo_ns": 238242.6,
+          "rtt_mm1_theo_ns": 601596.6,
+          "queue_depth_md1": 32
+        }
+      ]
+    },
+    {
+      "topo": "MESH_BITMASK",
+      "hops": 3,
+      "os_mode": "BareMetal",
+      "transport": "OpenAMP_HybridPoll",
+      "service_time_ns": 20530.2,
+      "bottleneck_stage": "R5F_0_STAGE",
+      "bottleneck_stage_ns": 10911.8,
+      "knee_rate_theo_hz": 68732.9,
+      "saturation_cap_theo_hz": 91643.9,
+      "points": [
+        {
+          "rate_hz": 2000,
+          "rho": 0.0218,
+          "delivered_theo_hz": 2000,
+          "rtt_mean_theo_ns": 20651.9,
+          "rtt_md1_theo_ns": 20651.9,
+          "rtt_mm1_theo_ns": 20773.6,
+          "queue_depth_md1": 0.0
+        },
+        {
+          "rate_hz": 5000,
+          "rho": 0.0546,
+          "delivered_theo_hz": 5000,
+          "rtt_mean_theo_ns": 20845.0,
+          "rtt_md1_theo_ns": 20845.0,
+          "rtt_mm1_theo_ns": 21159.9,
+          "queue_depth_md1": 0.0
+        },
+        {
+          "rate_hz": 10000,
+          "rho": 0.1091,
+          "delivered_theo_hz": 10000,
+          "rtt_mean_theo_ns": 21198.5,
+          "rtt_md1_theo_ns": 21198.5,
+          "rtt_mm1_theo_ns": 21866.7,
+          "queue_depth_md1": 0.01
+        },
+        {
+          "rate_hz": 20000,
+          "rho": 0.2182,
+          "delivered_theo_hz": 20000,
+          "rtt_mean_theo_ns": 22053.3,
+          "rtt_md1_theo_ns": 22053.3,
+          "rtt_mm1_theo_ns": 23576.3,
+          "queue_depth_md1": 0.03
+        },
+        {
+          "rate_hz": 30000,
+          "rho": 0.3274,
+          "delivered_theo_hz": 30000,
+          "rtt_mean_theo_ns": 23185.4,
+          "rtt_md1_theo_ns": 23185.4,
+          "rtt_mm1_theo_ns": 25840.6,
+          "queue_depth_md1": 0.08
+        },
+        {
+          "rate_hz": 45000,
+          "rho": 0.491,
+          "delivered_theo_hz": 45000,
+          "rtt_mean_theo_ns": 25793.8,
+          "rtt_md1_theo_ns": 25793.8,
+          "rtt_mm1_theo_ns": 31057.4,
+          "queue_depth_md1": 0.24
+        },
+        {
+          "rate_hz": 60000,
+          "rho": 0.6547,
+          "delivered_theo_hz": 60000,
+          "rtt_mean_theo_ns": 30875.1,
+          "rtt_md1_theo_ns": 30875.1,
+          "rtt_mm1_theo_ns": 41220.1,
+          "queue_depth_md1": 0.62
+        },
+        {
+          "rate_hz": 80000,
+          "rho": 0.8729,
+          "delivered_theo_hz": 80000,
+          "rtt_mean_theo_ns": 58015.2,
+          "rtt_md1_theo_ns": 58015.2,
+          "rtt_mm1_theo_ns": 95500.2,
+          "queue_depth_md1": 3.0
+        },
+        {
+          "rate_hz": 100000,
+          "rho": 1.0912,
+          "delivered_theo_hz": 91643.9,
+          "rtt_mean_theo_ns": 155766.0,
+          "rtt_md1_theo_ns": 155766.0,
+          "rtt_mm1_theo_ns": 299590.3,
+          "queue_depth_md1": 14.88
+        },
+        {
+          "rate_hz": 125000,
+          "rho": 1.364,
+          "delivered_theo_hz": 91643.9,
+          "rtt_mean_theo_ns": 164696.1,
+          "rtt_md1_theo_ns": 164696.1,
+          "rtt_mm1_theo_ns": 335310.5,
+          "queue_depth_md1": 23.26
+        },
+        {
+          "rate_hz": 150000,
+          "rho": 1.6368,
+          "delivered_theo_hz": 91643.9,
+          "rtt_mean_theo_ns": 173626.1,
+          "rtt_md1_theo_ns": 173626.1,
+          "rtt_mm1_theo_ns": 371030.7,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 180000,
+          "rho": 1.9641,
+          "delivered_theo_hz": 91643.9,
+          "rtt_mean_theo_ns": 184342.2,
+          "rtt_md1_theo_ns": 184342.2,
+          "rtt_mm1_theo_ns": 413895.0,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 220000,
+          "rho": 2.4006,
+          "delivered_theo_hz": 91643.9,
+          "rtt_mean_theo_ns": 198630.3,
+          "rtt_md1_theo_ns": 198630.3,
+          "rtt_mm1_theo_ns": 471047.3,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 280000,
+          "rho": 3.0553,
+          "delivered_theo_hz": 91643.9,
+          "rtt_mean_theo_ns": 216942.6,
+          "rtt_md1_theo_ns": 216942.6,
+          "rtt_mm1_theo_ns": 544296.6,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 350000,
+          "rho": 3.8191,
+          "delivered_theo_hz": 91643.9,
+          "rtt_mean_theo_ns": 216942.6,
+          "rtt_md1_theo_ns": 216942.6,
+          "rtt_mm1_theo_ns": 544296.6,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 450000,
+          "rho": 4.9103,
+          "delivered_theo_hz": 91643.9,
+          "rtt_mean_theo_ns": 216942.6,
+          "rtt_md1_theo_ns": 216942.6,
+          "rtt_mm1_theo_ns": 544296.6,
+          "queue_depth_md1": 32
+        }
+      ]
+    },
+    {
+      "topo": "STAR_HUB_SPOKE",
+      "hops": 2,
+      "os_mode": "BareMetal",
+      "transport": "OpenAMP_IRQ",
+      "service_time_ns": 13834.2,
+      "bottleneck_stage": "R5F_0_STAGE",
+      "bottleneck_stage_ns": 8511.8,
+      "knee_rate_theo_hz": 88113.0,
+      "saturation_cap_theo_hz": 117484.0,
+      "points": [
+        {
+          "rate_hz": 2000,
+          "rho": 0.017,
+          "delivered_theo_hz": 2000,
+          "rtt_mean_theo_ns": 13907.9,
+          "rtt_md1_theo_ns": 13907.9,
+          "rtt_mm1_theo_ns": 13981.6,
+          "queue_depth_md1": 0.0
+        },
+        {
+          "rate_hz": 5000,
+          "rho": 0.0426,
+          "delivered_theo_hz": 5000,
+          "rtt_mean_theo_ns": 14023.4,
+          "rtt_md1_theo_ns": 14023.4,
+          "rtt_mm1_theo_ns": 14212.6,
+          "queue_depth_md1": 0.0
+        },
+        {
+          "rate_hz": 10000,
+          "rho": 0.0851,
+          "delivered_theo_hz": 10000,
+          "rtt_mean_theo_ns": 14230.2,
+          "rtt_md1_theo_ns": 14230.2,
+          "rtt_mm1_theo_ns": 14626.1,
+          "queue_depth_md1": 0.0
+        },
+        {
+          "rate_hz": 20000,
+          "rho": 0.1702,
+          "delivered_theo_hz": 20000,
+          "rtt_mean_theo_ns": 14707.3,
+          "rtt_md1_theo_ns": 14707.3,
+          "rtt_mm1_theo_ns": 15580.5,
+          "queue_depth_md1": 0.02
+        },
+        {
+          "rate_hz": 30000,
+          "rho": 0.2554,
+          "delivered_theo_hz": 30000,
+          "rtt_mean_theo_ns": 15293.6,
+          "rtt_md1_theo_ns": 15293.6,
+          "rtt_mm1_theo_ns": 16753.1,
+          "queue_depth_md1": 0.04
+        },
+        {
+          "rate_hz": 45000,
+          "rho": 0.383,
+          "delivered_theo_hz": 45000,
+          "rtt_mean_theo_ns": 16476.4,
+          "rtt_md1_theo_ns": 16476.4,
+          "rtt_mm1_theo_ns": 19118.6,
+          "queue_depth_md1": 0.12
+        },
+        {
+          "rate_hz": 60000,
+          "rho": 0.5107,
+          "delivered_theo_hz": 60000,
+          "rtt_mean_theo_ns": 18276.4,
+          "rtt_md1_theo_ns": 18276.4,
+          "rtt_mm1_theo_ns": 22718.6,
+          "queue_depth_md1": 0.27
+        },
+        {
+          "rate_hz": 80000,
+          "rho": 0.6809,
+          "delivered_theo_hz": 80000,
+          "rtt_mean_theo_ns": 22917.3,
+          "rtt_md1_theo_ns": 22917.3,
+          "rtt_mm1_theo_ns": 32000.5,
+          "queue_depth_md1": 0.73
+        },
+        {
+          "rate_hz": 100000,
+          "rho": 0.8512,
+          "delivered_theo_hz": 100000,
+          "rtt_mean_theo_ns": 38175.9,
+          "rtt_md1_theo_ns": 38175.9,
+          "rtt_mm1_theo_ns": 62517.7,
+          "queue_depth_md1": 2.43
+        },
+        {
+          "rate_hz": 125000,
+          "rho": 1.064,
+          "delivered_theo_hz": 117484.0,
+          "rtt_mean_theo_ns": 118630.8,
+          "rtt_md1_theo_ns": 118630.8,
+          "rtt_mm1_theo_ns": 228737.6,
+          "queue_depth_md1": 14.15
+        },
+        {
+          "rate_hz": 150000,
+          "rho": 1.2768,
+          "delivered_theo_hz": 117484.0,
+          "rtt_mean_theo_ns": 124064.6,
+          "rtt_md1_theo_ns": 124064.6,
+          "rtt_mm1_theo_ns": 250472.8,
+          "queue_depth_md1": 20.38
+        },
+        {
+          "rate_hz": 180000,
+          "rho": 1.5321,
+          "delivered_theo_hz": 117484.0,
+          "rtt_mean_theo_ns": 130585.2,
+          "rtt_md1_theo_ns": 130585.2,
+          "rtt_mm1_theo_ns": 276555.1,
+          "queue_depth_md1": 29.34
+        },
+        {
+          "rate_hz": 220000,
+          "rho": 1.8726,
+          "delivered_theo_hz": 117484.0,
+          "rtt_mean_theo_ns": 139279.3,
+          "rtt_md1_theo_ns": 139279.3,
+          "rtt_mm1_theo_ns": 311331.4,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 280000,
+          "rho": 2.3833,
+          "delivered_theo_hz": 117484.0,
+          "rtt_mean_theo_ns": 152320.4,
+          "rtt_md1_theo_ns": 152320.4,
+          "rtt_mm1_theo_ns": 363495.9,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 350000,
+          "rho": 2.9791,
+          "delivered_theo_hz": 117484.0,
+          "rtt_mean_theo_ns": 167046.6,
+          "rtt_md1_theo_ns": 167046.6,
+          "rtt_mm1_theo_ns": 422400.6,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 450000,
+          "rho": 3.8303,
+          "delivered_theo_hz": 117484.0,
+          "rtt_mean_theo_ns": 167046.6,
+          "rtt_md1_theo_ns": 167046.6,
+          "rtt_mm1_theo_ns": 422400.6,
+          "queue_depth_md1": 32
+        }
+      ]
+    },
+    {
+      "topo": "RING_3CORE",
+      "hops": 3,
+      "os_mode": "BareMetal",
+      "transport": "OpenAMP_IRQ",
+      "service_time_ns": 18934.2,
+      "bottleneck_stage": "R5F_0_STAGE",
+      "bottleneck_stage_ns": 11061.8,
+      "knee_rate_theo_hz": 67800.9,
+      "saturation_cap_theo_hz": 90401.2,
+      "points": [
+        {
+          "rate_hz": 2000,
+          "rho": 0.0221,
+          "delivered_theo_hz": 2000,
+          "rtt_mean_theo_ns": 19059.3,
+          "rtt_md1_theo_ns": 19059.3,
+          "rtt_mm1_theo_ns": 19184.5,
+          "queue_depth_md1": 0.0
+        },
+        {
+          "rate_hz": 5000,
+          "rho": 0.0553,
+          "delivered_theo_hz": 5000,
+          "rtt_mean_theo_ns": 19258.0,
+          "rtt_md1_theo_ns": 19258.0,
+          "rtt_mm1_theo_ns": 19581.8,
+          "queue_depth_md1": 0.0
+        },
+        {
+          "rate_hz": 10000,
+          "rho": 0.1106,
+          "delivered_theo_hz": 10000,
+          "rtt_mean_theo_ns": 19622.1,
+          "rtt_md1_theo_ns": 19622.1,
+          "rtt_mm1_theo_ns": 20310.0,
+          "queue_depth_md1": 0.01
+        },
+        {
+          "rate_hz": 20000,
+          "rho": 0.2212,
+          "delivered_theo_hz": 20000,
+          "rtt_mean_theo_ns": 20505.5,
+          "rtt_md1_theo_ns": 20505.5,
+          "rtt_mm1_theo_ns": 22076.7,
+          "queue_depth_md1": 0.03
+        },
+        {
+          "rate_hz": 30000,
+          "rho": 0.3319,
+          "delivered_theo_hz": 30000,
+          "rtt_mean_theo_ns": 21681.3,
+          "rtt_md1_theo_ns": 21681.3,
+          "rtt_mm1_theo_ns": 24428.4,
+          "queue_depth_md1": 0.08
+        },
+        {
+          "rate_hz": 45000,
+          "rho": 0.4978,
+          "delivered_theo_hz": 45000,
+          "rtt_mean_theo_ns": 24416.2,
+          "rtt_md1_theo_ns": 24416.2,
+          "rtt_mm1_theo_ns": 29898.2,
+          "queue_depth_md1": 0.25
+        },
+        {
+          "rate_hz": 60000,
+          "rho": 0.6637,
+          "delivered_theo_hz": 60000,
+          "rtt_mean_theo_ns": 29850.0,
+          "rtt_md1_theo_ns": 29850.0,
+          "rtt_mm1_theo_ns": 40765.8,
+          "queue_depth_md1": 0.65
+        },
+        {
+          "rate_hz": 80000,
+          "rho": 0.8849,
+          "delivered_theo_hz": 80000,
+          "rtt_mean_theo_ns": 61474.7,
+          "rtt_md1_theo_ns": 61474.7,
+          "rtt_mm1_theo_ns": 104015.1,
+          "queue_depth_md1": 3.4
+        },
+        {
+          "rate_hz": 100000,
+          "rho": 1.1062,
+          "delivered_theo_hz": 90401.2,
+          "rtt_mean_theo_ns": 156526.8,
+          "rtt_md1_theo_ns": 156526.8,
+          "rtt_mm1_theo_ns": 303821.6,
+          "queue_depth_md1": 15.3
+        },
+        {
+          "rate_hz": 125000,
+          "rho": 1.3827,
+          "delivered_theo_hz": 90401.2,
+          "rtt_mean_theo_ns": 165704.1,
+          "rtt_md1_theo_ns": 165704.1,
+          "rtt_mm1_theo_ns": 340530.6,
+          "queue_depth_md1": 23.9
+        },
+        {
+          "rate_hz": 150000,
+          "rho": 1.6593,
+          "delivered_theo_hz": 90401.2,
+          "rtt_mean_theo_ns": 174881.4,
+          "rtt_md1_theo_ns": 174881.4,
+          "rtt_mm1_theo_ns": 377239.6,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 180000,
+          "rho": 1.9911,
+          "delivered_theo_hz": 90401.2,
+          "rtt_mean_theo_ns": 185894.1,
+          "rtt_md1_theo_ns": 185894.1,
+          "rtt_mm1_theo_ns": 421290.4,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 220000,
+          "rho": 2.4336,
+          "delivered_theo_hz": 90401.2,
+          "rtt_mean_theo_ns": 200577.7,
+          "rtt_md1_theo_ns": 200577.7,
+          "rtt_mm1_theo_ns": 480024.9,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 280000,
+          "rho": 3.0973,
+          "delivered_theo_hz": 90401.2,
+          "rtt_mean_theo_ns": 218046.6,
+          "rtt_md1_theo_ns": 218046.6,
+          "rtt_mm1_theo_ns": 549900.6,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 350000,
+          "rho": 3.8716,
+          "delivered_theo_hz": 90401.2,
+          "rtt_mean_theo_ns": 218046.6,
+          "rtt_md1_theo_ns": 218046.6,
+          "rtt_mm1_theo_ns": 549900.6,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 450000,
+          "rho": 4.9778,
+          "delivered_theo_hz": 90401.2,
+          "rtt_mean_theo_ns": 218046.6,
+          "rtt_md1_theo_ns": 218046.6,
+          "rtt_mm1_theo_ns": 549900.6,
+          "queue_depth_md1": 32
+        }
+      ]
+    },
+    {
+      "topo": "PIPELINE_DAISY",
+      "hops": 8,
+      "os_mode": "BareMetal",
+      "transport": "OpenAMP_IRQ",
+      "service_time_ns": 22234.2,
+      "bottleneck_stage": "R5F_0_STAGE",
+      "bottleneck_stage_ns": 12711.8,
+      "knee_rate_theo_hz": 59000.3,
+      "saturation_cap_theo_hz": 78667.1,
+      "points": [
+        {
+          "rate_hz": 2000,
+          "rho": 0.0254,
+          "delivered_theo_hz": 2000,
+          "rtt_mean_theo_ns": 22400.0,
+          "rtt_md1_theo_ns": 22400.0,
+          "rtt_mm1_theo_ns": 22565.8,
+          "queue_depth_md1": 0.0
+        },
+        {
+          "rate_hz": 5000,
+          "rho": 0.0636,
+          "delivered_theo_hz": 5000,
+          "rtt_mean_theo_ns": 22665.6,
+          "rtt_md1_theo_ns": 22665.6,
+          "rtt_mm1_theo_ns": 23097.0,
+          "queue_depth_md1": 0.0
+        },
+        {
+          "rate_hz": 10000,
+          "rho": 0.1271,
+          "delivered_theo_hz": 10000,
+          "rtt_mean_theo_ns": 23159.8,
+          "rtt_md1_theo_ns": 23159.8,
+          "rtt_mm1_theo_ns": 24085.4,
+          "queue_depth_md1": 0.01
+        },
+        {
+          "rate_hz": 20000,
+          "rho": 0.2542,
+          "delivered_theo_hz": 20000,
+          "rtt_mean_theo_ns": 24401.0,
+          "rtt_md1_theo_ns": 24401.0,
+          "rtt_mm1_theo_ns": 26567.7,
+          "queue_depth_md1": 0.04
+        },
+        {
+          "rate_hz": 30000,
+          "rho": 0.3814,
+          "delivered_theo_hz": 30000,
+          "rtt_mean_theo_ns": 26152.2,
+          "rtt_md1_theo_ns": 26152.2,
+          "rtt_mm1_theo_ns": 30070.2,
+          "queue_depth_md1": 0.12
+        },
+        {
+          "rate_hz": 45000,
+          "rho": 0.572,
+          "delivered_theo_hz": 45000,
+          "rtt_mean_theo_ns": 30729.6,
+          "rtt_md1_theo_ns": 30729.6,
+          "rtt_mm1_theo_ns": 39225.0,
+          "queue_depth_md1": 0.38
+        },
+        {
+          "rate_hz": 60000,
+          "rho": 0.7627,
+          "delivered_theo_hz": 60000,
+          "rtt_mean_theo_ns": 42663.4,
+          "rtt_md1_theo_ns": 42663.4,
+          "rtt_mm1_theo_ns": 63092.7,
+          "queue_depth_md1": 1.23
+        },
+        {
+          "rate_hz": 80000,
+          "rho": 1.0169,
+          "delivered_theo_hz": 78667.1,
+          "rtt_mean_theo_ns": 176947.4,
+          "rtt_md1_theo_ns": 176947.4,
+          "rtt_mm1_theo_ns": 336003.7,
+          "queue_depth_md1": 12.93
+        },
+        {
+          "rate_hz": 100000,
+          "rho": 1.2712,
+          "delivered_theo_hz": 78667.1,
+          "rtt_mean_theo_ns": 186642.8,
+          "rtt_md1_theo_ns": 186642.8,
+          "rtt_mm1_theo_ns": 374785.3,
+          "queue_depth_md1": 20.2
+        },
+        {
+          "rate_hz": 125000,
+          "rho": 1.589,
+          "delivered_theo_hz": 78667.1,
+          "rtt_mean_theo_ns": 198762.0,
+          "rtt_md1_theo_ns": 198762.0,
+          "rtt_mm1_theo_ns": 423262.3,
+          "queue_depth_md1": 31.56
+        },
+        {
+          "rate_hz": 150000,
+          "rho": 1.9068,
+          "delivered_theo_hz": 78667.1,
+          "rtt_mean_theo_ns": 210881.3,
+          "rtt_md1_theo_ns": 210881.3,
+          "rtt_mm1_theo_ns": 471739.2,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 180000,
+          "rho": 2.2881,
+          "delivered_theo_hz": 78667.1,
+          "rtt_mean_theo_ns": 225424.3,
+          "rtt_md1_theo_ns": 225424.3,
+          "rtt_mm1_theo_ns": 529911.6,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 220000,
+          "rho": 2.7966,
+          "delivered_theo_hz": 78667.1,
+          "rtt_mean_theo_ns": 244815.1,
+          "rtt_md1_theo_ns": 244815.1,
+          "rtt_mm1_theo_ns": 607474.7,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 280000,
+          "rho": 3.5593,
+          "delivered_theo_hz": 78667.1,
+          "rtt_mean_theo_ns": 251046.6,
+          "rtt_md1_theo_ns": 251046.6,
+          "rtt_mm1_theo_ns": 632400.6,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 350000,
+          "rho": 4.4491,
+          "delivered_theo_hz": 78667.1,
+          "rtt_mean_theo_ns": 251046.6,
+          "rtt_md1_theo_ns": 251046.6,
+          "rtt_mm1_theo_ns": 632400.6,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 450000,
+          "rho": 5.7203,
+          "delivered_theo_hz": 78667.1,
+          "rtt_mean_theo_ns": 251046.6,
+          "rtt_md1_theo_ns": 251046.6,
+          "rtt_mm1_theo_ns": 632400.6,
+          "queue_depth_md1": 32
+        }
+      ]
+    },
+    {
+      "topo": "MESH_BITMASK",
+      "hops": 3,
+      "os_mode": "BareMetal",
+      "transport": "OpenAMP_IRQ",
+      "service_time_ns": 21734.2,
+      "bottleneck_stage": "R5F_0_STAGE",
+      "bottleneck_stage_ns": 11311.8,
+      "knee_rate_theo_hz": 66302.4,
+      "saturation_cap_theo_hz": 88403.3,
+      "points": [
+        {
+          "rate_hz": 2000,
+          "rho": 0.0226,
+          "delivered_theo_hz": 2000,
+          "rtt_mean_theo_ns": 21865.1,
+          "rtt_md1_theo_ns": 21865.1,
+          "rtt_mm1_theo_ns": 21996.0,
+          "queue_depth_md1": 0.0
+        },
+        {
+          "rate_hz": 5000,
+          "rho": 0.0566,
+          "delivered_theo_hz": 5000,
+          "rtt_mean_theo_ns": 22073.3,
+          "rtt_md1_theo_ns": 22073.3,
+          "rtt_mm1_theo_ns": 22412.3,
+          "queue_depth_md1": 0.0
+        },
+        {
+          "rate_hz": 10000,
+          "rho": 0.1131,
+          "delivered_theo_hz": 10000,
+          "rtt_mean_theo_ns": 22455.6,
+          "rtt_md1_theo_ns": 22455.6,
+          "rtt_mm1_theo_ns": 23177.0,
+          "queue_depth_md1": 0.01
+        },
+        {
+          "rate_hz": 20000,
+          "rho": 0.2262,
+          "delivered_theo_hz": 20000,
+          "rtt_mean_theo_ns": 23387.9,
+          "rtt_md1_theo_ns": 23387.9,
+          "rtt_mm1_theo_ns": 25041.6,
+          "queue_depth_md1": 0.03
+        },
+        {
+          "rate_hz": 30000,
+          "rho": 0.3394,
+          "delivered_theo_hz": 30000,
+          "rtt_mean_theo_ns": 24639.5,
+          "rtt_md1_theo_ns": 24639.5,
+          "rtt_mm1_theo_ns": 27544.7,
+          "queue_depth_md1": 0.09
+        },
+        {
+          "rate_hz": 45000,
+          "rho": 0.509,
+          "delivered_theo_hz": 45000,
+          "rtt_mean_theo_ns": 27598.2,
+          "rtt_md1_theo_ns": 27598.2,
+          "rtt_mm1_theo_ns": 33462.1,
+          "queue_depth_md1": 0.26
+        },
+        {
+          "rate_hz": 60000,
+          "rho": 0.6787,
+          "delivered_theo_hz": 60000,
+          "rtt_mean_theo_ns": 33681.9,
+          "rtt_md1_theo_ns": 33681.9,
+          "rtt_mm1_theo_ns": 45629.6,
+          "queue_depth_md1": 0.72
+        },
+        {
+          "rate_hz": 80000,
+          "rho": 0.9049,
+          "delivered_theo_hz": 80000,
+          "rtt_mean_theo_ns": 75579.0,
+          "rtt_md1_theo_ns": 75579.0,
+          "rtt_mm1_theo_ns": 129423.8,
+          "queue_depth_md1": 4.31
+        },
+        {
+          "rate_hz": 100000,
+          "rho": 1.1312,
+          "delivered_theo_hz": 88403.3,
+          "rtt_mean_theo_ns": 163284.9,
+          "rtt_md1_theo_ns": 163284.9,
+          "rtt_mm1_theo_ns": 316453.6,
+          "queue_depth_md1": 15.99
+        },
+        {
+          "rate_hz": 125000,
+          "rho": 1.414,
+          "delivered_theo_hz": 88403.3,
+          "rtt_mean_theo_ns": 172881.6,
+          "rtt_md1_theo_ns": 172881.6,
+          "rtt_mm1_theo_ns": 354840.7,
+          "queue_depth_md1": 24.99
+        },
+        {
+          "rate_hz": 150000,
+          "rho": 1.6968,
+          "delivered_theo_hz": 88403.3,
+          "rtt_mean_theo_ns": 182478.4,
+          "rtt_md1_theo_ns": 182478.4,
+          "rtt_mm1_theo_ns": 393227.7,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 180000,
+          "rho": 2.0361,
+          "delivered_theo_hz": 88403.3,
+          "rtt_mean_theo_ns": 193994.5,
+          "rtt_md1_theo_ns": 193994.5,
+          "rtt_mm1_theo_ns": 439292.2,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 220000,
+          "rho": 2.4886,
+          "delivered_theo_hz": 88403.3,
+          "rtt_mean_theo_ns": 209349.3,
+          "rtt_md1_theo_ns": 209349.3,
+          "rtt_mm1_theo_ns": 500711.5,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 280000,
+          "rho": 3.1673,
+          "delivered_theo_hz": 88403.3,
+          "rtt_mean_theo_ns": 225346.6,
+          "rtt_md1_theo_ns": 225346.6,
+          "rtt_mm1_theo_ns": 564700.6,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 350000,
+          "rho": 3.9591,
+          "delivered_theo_hz": 88403.3,
+          "rtt_mean_theo_ns": 225346.6,
+          "rtt_md1_theo_ns": 225346.6,
+          "rtt_mm1_theo_ns": 564700.6,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 450000,
+          "rho": 5.0903,
+          "delivered_theo_hz": 88403.3,
+          "rtt_mean_theo_ns": 225346.6,
+          "rtt_md1_theo_ns": 225346.6,
+          "rtt_mm1_theo_ns": 564700.6,
+          "queue_depth_md1": 32
+        }
+      ]
+    },
+    {
+      "topo": "STAR_HUB_SPOKE",
+      "hops": 2,
+      "os_mode": "FreeRTOS_V10.6.1",
+      "transport": "OpenAMP_HybridPoll",
+      "service_time_ns": 13621.4,
+      "bottleneck_stage": "R5F_0_STAGE",
+      "bottleneck_stage_ns": 9103.0,
+      "knee_rate_theo_hz": 82390.4,
+      "saturation_cap_theo_hz": 109853.9,
+      "points": [
+        {
+          "rate_hz": 2000,
+          "rho": 0.0182,
+          "delivered_theo_hz": 2000,
+          "rtt_mean_theo_ns": 13705.8,
+          "rtt_md1_theo_ns": 13705.8,
+          "rtt_mm1_theo_ns": 13790.2,
+          "queue_depth_md1": 0.0
+        },
+        {
+          "rate_hz": 5000,
+          "rho": 0.0455,
+          "delivered_theo_hz": 5000,
+          "rtt_mean_theo_ns": 13838.4,
+          "rtt_md1_theo_ns": 13838.4,
+          "rtt_mm1_theo_ns": 14055.5,
+          "queue_depth_md1": 0.0
+        },
+        {
+          "rate_hz": 10000,
+          "rho": 0.091,
+          "delivered_theo_hz": 10000,
+          "rtt_mean_theo_ns": 14077.2,
+          "rtt_md1_theo_ns": 14077.2,
+          "rtt_mm1_theo_ns": 14533.0,
+          "queue_depth_md1": 0.0
+        },
+        {
+          "rate_hz": 20000,
+          "rho": 0.1821,
+          "delivered_theo_hz": 20000,
+          "rtt_mean_theo_ns": 14634.5,
+          "rtt_md1_theo_ns": 14634.5,
+          "rtt_mm1_theo_ns": 15647.6,
+          "queue_depth_md1": 0.02
+        },
+        {
+          "rate_hz": 30000,
+          "rho": 0.2731,
+          "delivered_theo_hz": 30000,
+          "rtt_mean_theo_ns": 15331.3,
+          "rtt_md1_theo_ns": 15331.3,
+          "rtt_mm1_theo_ns": 17041.3,
+          "queue_depth_md1": 0.05
+        },
+        {
+          "rate_hz": 45000,
+          "rho": 0.4096,
+          "delivered_theo_hz": 45000,
+          "rtt_mean_theo_ns": 16779.5,
+          "rtt_md1_theo_ns": 16779.5,
+          "rtt_mm1_theo_ns": 19937.7,
+          "queue_depth_md1": 0.14
+        },
+        {
+          "rate_hz": 60000,
+          "rho": 0.5462,
+          "delivered_theo_hz": 60000,
+          "rtt_mean_theo_ns": 19099.2,
+          "rtt_md1_theo_ns": 19099.2,
+          "rtt_mm1_theo_ns": 24577.0,
+          "queue_depth_md1": 0.33
+        },
+        {
+          "rate_hz": 80000,
+          "rho": 0.7282,
+          "delivered_theo_hz": 80000,
+          "rtt_mean_theo_ns": 25818.1,
+          "rtt_md1_theo_ns": 25818.1,
+          "rtt_mm1_theo_ns": 38014.9,
+          "queue_depth_md1": 0.98
+        },
+        {
+          "rate_hz": 100000,
+          "rho": 0.9103,
+          "delivered_theo_hz": 100000,
+          "rtt_mean_theo_ns": 59811.3,
+          "rtt_md1_theo_ns": 59811.3,
+          "rtt_mm1_theo_ns": 106001.1,
+          "queue_depth_md1": 4.62
+        },
+        {
+          "rate_hz": 125000,
+          "rho": 1.1379,
+          "delivered_theo_hz": 109853.9,
+          "rtt_mean_theo_ns": 127715.0,
+          "rtt_md1_theo_ns": 127715.0,
+          "rtt_mm1_theo_ns": 251523.8,
+          "queue_depth_md1": 16.18
+        },
+        {
+          "rate_hz": 150000,
+          "rho": 1.3655,
+          "delivered_theo_hz": 109853.9,
+          "rtt_mean_theo_ns": 133929.8,
+          "rtt_md1_theo_ns": 133929.8,
+          "rtt_mm1_theo_ns": 276383.1,
+          "queue_depth_md1": 23.31
+        },
+        {
+          "rate_hz": 180000,
+          "rho": 1.6385,
+          "delivered_theo_hz": 109853.9,
+          "rtt_mean_theo_ns": 141387.6,
+          "rtt_md1_theo_ns": 141387.6,
+          "rtt_mm1_theo_ns": 306214.4,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 220000,
+          "rho": 2.0027,
+          "delivered_theo_hz": 109853.9,
+          "rtt_mean_theo_ns": 151331.4,
+          "rtt_md1_theo_ns": 151331.4,
+          "rtt_mm1_theo_ns": 345989.4,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 280000,
+          "rho": 2.5488,
+          "delivered_theo_hz": 109853.9,
+          "rtt_mean_theo_ns": 166247.0,
+          "rtt_md1_theo_ns": 166247.0,
+          "rtt_mm1_theo_ns": 405651.9,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 350000,
+          "rho": 3.186,
+          "delivered_theo_hz": 109853.9,
+          "rtt_mean_theo_ns": 177475.4,
+          "rtt_md1_theo_ns": 177475.4,
+          "rtt_mm1_theo_ns": 450565.4,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 450000,
+          "rho": 4.0964,
+          "delivered_theo_hz": 109853.9,
+          "rtt_mean_theo_ns": 177475.4,
+          "rtt_md1_theo_ns": 177475.4,
+          "rtt_mm1_theo_ns": 450565.4,
+          "queue_depth_md1": 32
+        }
+      ]
+    },
+    {
+      "topo": "RING_3CORE",
+      "hops": 3,
+      "os_mode": "FreeRTOS_V10.6.1",
+      "transport": "OpenAMP_HybridPoll",
+      "service_time_ns": 18721.4,
+      "bottleneck_stage": "R5F_0_STAGE",
+      "bottleneck_stage_ns": 11653.0,
+      "knee_rate_theo_hz": 64361.1,
+      "saturation_cap_theo_hz": 85814.8,
+      "points": [
+        {
+          "rate_hz": 2000,
+          "rho": 0.0233,
+          "delivered_theo_hz": 2000,
+          "rtt_mean_theo_ns": 18860.4,
+          "rtt_md1_theo_ns": 18860.4,
+          "rtt_mm1_theo_ns": 18999.5,
+          "queue_depth_md1": 0.0
+        },
+        {
+          "rate_hz": 5000,
+          "rho": 0.0583,
+          "delivered_theo_hz": 5000,
+          "rtt_mean_theo_ns": 19081.9,
+          "rtt_md1_theo_ns": 19081.9,
+          "rtt_mm1_theo_ns": 19442.4,
+          "queue_depth_md1": 0.0
+        },
+        {
+          "rate_hz": 10000,
+          "rho": 0.1165,
+          "delivered_theo_hz": 10000,
+          "rtt_mean_theo_ns": 19489.9,
+          "rtt_md1_theo_ns": 19489.9,
+          "rtt_mm1_theo_ns": 20258.4,
+          "queue_depth_md1": 0.01
+        },
+        {
+          "rate_hz": 20000,
+          "rho": 0.2331,
+          "delivered_theo_hz": 20000,
+          "rtt_mean_theo_ns": 20492.0,
+          "rtt_md1_theo_ns": 20492.0,
+          "rtt_mm1_theo_ns": 22262.5,
+          "queue_depth_md1": 0.04
+        },
+        {
+          "rate_hz": 30000,
+          "rho": 0.3496,
+          "delivered_theo_hz": 30000,
+          "rtt_mean_theo_ns": 21853.1,
+          "rtt_md1_theo_ns": 21853.1,
+          "rtt_mm1_theo_ns": 24984.8,
+          "queue_depth_md1": 0.09
+        },
+        {
+          "rate_hz": 45000,
+          "rho": 0.5244,
+          "delivered_theo_hz": 45000,
+          "rtt_mean_theo_ns": 25145.4,
+          "rtt_md1_theo_ns": 25145.4,
+          "rtt_mm1_theo_ns": 31569.3,
+          "queue_depth_md1": 0.29
+        },
+        {
+          "rate_hz": 60000,
+          "rho": 0.6992,
+          "delivered_theo_hz": 60000,
+          "rtt_mean_theo_ns": 32263.6,
+          "rtt_md1_theo_ns": 32263.6,
+          "rtt_mm1_theo_ns": 45805.9,
+          "queue_depth_md1": 0.81
+        },
+        {
+          "rate_hz": 80000,
+          "rho": 0.9322,
+          "delivered_theo_hz": 80000,
+          "rtt_mean_theo_ns": 98882.2,
+          "rtt_md1_theo_ns": 98882.2,
+          "rtt_mm1_theo_ns": 179043.0,
+          "queue_depth_md1": 6.41
+        },
+        {
+          "rate_hz": 100000,
+          "rho": 1.1653,
+          "delivered_theo_hz": 85814.8,
+          "rtt_mean_theo_ns": 165734.5,
+          "rtt_md1_theo_ns": 165734.5,
+          "rtt_mm1_theo_ns": 327101.7,
+          "queue_depth_md1": 16.97
+        },
+        {
+          "rate_hz": 125000,
+          "rho": 1.4566,
+          "delivered_theo_hz": 85814.8,
+          "rtt_mean_theo_ns": 175918.9,
+          "rtt_md1_theo_ns": 175918.9,
+          "rtt_mm1_theo_ns": 367839.5,
+          "queue_depth_md1": 26.52
+        },
+        {
+          "rate_hz": 150000,
+          "rho": 1.7479,
+          "delivered_theo_hz": 85814.8,
+          "rtt_mean_theo_ns": 186103.3,
+          "rtt_md1_theo_ns": 186103.3,
+          "rtt_mm1_theo_ns": 408577.2,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 180000,
+          "rho": 2.0975,
+          "delivered_theo_hz": 85814.8,
+          "rtt_mean_theo_ns": 198324.7,
+          "rtt_md1_theo_ns": 198324.7,
+          "rtt_mm1_theo_ns": 457462.4,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 220000,
+          "rho": 2.5637,
+          "delivered_theo_hz": 85814.8,
+          "rtt_mean_theo_ns": 214619.7,
+          "rtt_md1_theo_ns": 214619.7,
+          "rtt_mm1_theo_ns": 522642.8,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 280000,
+          "rho": 3.2628,
+          "delivered_theo_hz": 85814.8,
+          "rtt_mean_theo_ns": 228475.4,
+          "rtt_md1_theo_ns": 228475.4,
+          "rtt_mm1_theo_ns": 578065.4,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 350000,
+          "rho": 4.0785,
+          "delivered_theo_hz": 85814.8,
+          "rtt_mean_theo_ns": 228475.4,
+          "rtt_md1_theo_ns": 228475.4,
+          "rtt_mm1_theo_ns": 578065.4,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 450000,
+          "rho": 5.2439,
+          "delivered_theo_hz": 85814.8,
+          "rtt_mean_theo_ns": 228475.4,
+          "rtt_md1_theo_ns": 228475.4,
+          "rtt_mm1_theo_ns": 578065.4,
+          "queue_depth_md1": 32
+        }
+      ]
+    },
+    {
+      "topo": "PIPELINE_DAISY",
+      "hops": 8,
+      "os_mode": "FreeRTOS_V10.6.1",
+      "transport": "OpenAMP_HybridPoll",
+      "service_time_ns": 22021.4,
+      "bottleneck_stage": "R5F_0_STAGE",
+      "bottleneck_stage_ns": 13303.0,
+      "knee_rate_theo_hz": 56378.3,
+      "saturation_cap_theo_hz": 75171.0,
+      "points": [
+        {
+          "rate_hz": 2000,
+          "rho": 0.0266,
+          "delivered_theo_hz": 2000,
+          "rtt_mean_theo_ns": 22203.2,
+          "rtt_md1_theo_ns": 22203.2,
+          "rtt_mm1_theo_ns": 22385.0,
+          "queue_depth_md1": 0.0
+        },
+        {
+          "rate_hz": 5000,
+          "rho": 0.0665,
+          "delivered_theo_hz": 5000,
+          "rtt_mean_theo_ns": 22495.3,
+          "rtt_md1_theo_ns": 22495.3,
+          "rtt_mm1_theo_ns": 22969.3,
+          "queue_depth_md1": 0.0
+        },
+        {
+          "rate_hz": 10000,
+          "rho": 0.133,
+          "delivered_theo_hz": 10000,
+          "rtt_mean_theo_ns": 23042.0,
+          "rtt_md1_theo_ns": 23042.0,
+          "rtt_mm1_theo_ns": 24062.6,
+          "queue_depth_md1": 0.01
+        },
+        {
+          "rate_hz": 20000,
+          "rho": 0.2661,
+          "delivered_theo_hz": 20000,
+          "rtt_mean_theo_ns": 24432.6,
+          "rtt_md1_theo_ns": 24432.6,
+          "rtt_mm1_theo_ns": 26843.9,
+          "queue_depth_md1": 0.05
+        },
+        {
+          "rate_hz": 30000,
+          "rho": 0.3991,
+          "delivered_theo_hz": 30000,
+          "rtt_mean_theo_ns": 26438.9,
+          "rtt_md1_theo_ns": 26438.9,
+          "rtt_mm1_theo_ns": 30856.5,
+          "queue_depth_md1": 0.13
+        },
+        {
+          "rate_hz": 45000,
+          "rho": 0.5986,
+          "delivered_theo_hz": 45000,
+          "rtt_mean_theo_ns": 31942.1,
+          "rtt_md1_theo_ns": 31942.1,
+          "rtt_mm1_theo_ns": 41862.8,
+          "queue_depth_md1": 0.45
+        },
+        {
+          "rate_hz": 60000,
+          "rho": 0.7982,
+          "delivered_theo_hz": 60000,
+          "rtt_mean_theo_ns": 48327.5,
+          "rtt_md1_theo_ns": 48327.5,
+          "rtt_mm1_theo_ns": 74633.6,
+          "queue_depth_md1": 1.58
+        },
+        {
+          "rate_hz": 80000,
+          "rho": 1.0642,
+          "delivered_theo_hz": 75171.0,
+          "rtt_mean_theo_ns": 185817.5,
+          "rtt_md1_theo_ns": 185817.5,
+          "rtt_mm1_theo_ns": 357933.9,
+          "queue_depth_md1": 14.16
+        },
+        {
+          "rate_hz": 100000,
+          "rho": 1.3303,
+          "delivered_theo_hz": 75171.0,
+          "rtt_mean_theo_ns": 196435.7,
+          "rtt_md1_theo_ns": 196435.7,
+          "rtt_mm1_theo_ns": 400406.6,
+          "queue_depth_md1": 22.12
+        },
+        {
+          "rate_hz": 125000,
+          "rho": 1.6629,
+          "delivered_theo_hz": 75171.0,
+          "rtt_mean_theo_ns": 209708.4,
+          "rtt_md1_theo_ns": 209708.4,
+          "rtt_mm1_theo_ns": 453497.6,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 150000,
+          "rho": 1.9954,
+          "delivered_theo_hz": 75171.0,
+          "rtt_mean_theo_ns": 222981.2,
+          "rtt_md1_theo_ns": 222981.2,
+          "rtt_mm1_theo_ns": 506588.5,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 180000,
+          "rho": 2.3945,
+          "delivered_theo_hz": 75171.0,
+          "rtt_mean_theo_ns": 238908.5,
+          "rtt_md1_theo_ns": 238908.5,
+          "rtt_mm1_theo_ns": 570297.6,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 220000,
+          "rho": 2.9267,
+          "delivered_theo_hz": 75171.0,
+          "rtt_mean_theo_ns": 260144.8,
+          "rtt_md1_theo_ns": 260144.8,
+          "rtt_mm1_theo_ns": 655243.1,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 280000,
+          "rho": 3.7248,
+          "delivered_theo_hz": 75171.0,
+          "rtt_mean_theo_ns": 261475.4,
+          "rtt_md1_theo_ns": 261475.4,
+          "rtt_mm1_theo_ns": 660565.4,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 350000,
+          "rho": 4.656,
+          "delivered_theo_hz": 75171.0,
+          "rtt_mean_theo_ns": 261475.4,
+          "rtt_md1_theo_ns": 261475.4,
+          "rtt_mm1_theo_ns": 660565.4,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 450000,
+          "rho": 5.9863,
+          "delivered_theo_hz": 75171.0,
+          "rtt_mean_theo_ns": 261475.4,
+          "rtt_md1_theo_ns": 261475.4,
+          "rtt_mm1_theo_ns": 660565.4,
+          "queue_depth_md1": 32
+        }
+      ]
+    },
+    {
+      "topo": "MESH_BITMASK",
+      "hops": 3,
+      "os_mode": "FreeRTOS_V10.6.1",
+      "transport": "OpenAMP_HybridPoll",
+      "service_time_ns": 21521.4,
+      "bottleneck_stage": "R5F_0_STAGE",
+      "bottleneck_stage_ns": 11903.0,
+      "knee_rate_theo_hz": 63009.3,
+      "saturation_cap_theo_hz": 84012.4,
+      "points": [
+        {
+          "rate_hz": 2000,
+          "rho": 0.0238,
+          "delivered_theo_hz": 2000,
+          "rtt_mean_theo_ns": 21666.5,
+          "rtt_md1_theo_ns": 21666.5,
+          "rtt_mm1_theo_ns": 21811.7,
+          "queue_depth_md1": 0.0
+        },
+        {
+          "rate_hz": 5000,
+          "rho": 0.0595,
+          "delivered_theo_hz": 5000,
+          "rtt_mean_theo_ns": 21898.0,
+          "rtt_md1_theo_ns": 21898.0,
+          "rtt_mm1_theo_ns": 22274.6,
+          "queue_depth_md1": 0.0
+        },
+        {
+          "rate_hz": 10000,
+          "rho": 0.119,
+          "delivered_theo_hz": 10000,
+          "rtt_mean_theo_ns": 22325.5,
+          "rtt_md1_theo_ns": 22325.5,
+          "rtt_mm1_theo_ns": 23129.6,
+          "queue_depth_md1": 0.01
+        },
+        {
+          "rate_hz": 20000,
+          "rho": 0.2381,
+          "delivered_theo_hz": 20000,
+          "rtt_mean_theo_ns": 23380.9,
+          "rtt_md1_theo_ns": 23380.9,
+          "rtt_mm1_theo_ns": 25240.4,
+          "queue_depth_md1": 0.04
+        },
+        {
+          "rate_hz": 30000,
+          "rho": 0.3571,
+          "delivered_theo_hz": 30000,
+          "rtt_mean_theo_ns": 24827.0,
+          "rtt_md1_theo_ns": 24827.0,
+          "rtt_mm1_theo_ns": 28132.7,
+          "queue_depth_md1": 0.1
+        },
+        {
+          "rate_hz": 45000,
+          "rho": 0.5356,
+          "delivered_theo_hz": 45000,
+          "rtt_mean_theo_ns": 28386.3,
+          "rtt_md1_theo_ns": 28386.3,
+          "rtt_mm1_theo_ns": 35251.3,
+          "queue_depth_md1": 0.31
+        },
+        {
+          "rate_hz": 60000,
+          "rho": 0.7142,
+          "delivered_theo_hz": 60000,
+          "rtt_mean_theo_ns": 36392.4,
+          "rtt_md1_theo_ns": 36392.4,
+          "rtt_mm1_theo_ns": 51263.5,
+          "queue_depth_md1": 0.89
+        },
+        {
+          "rate_hz": 80000,
+          "rho": 0.9522,
+          "delivered_theo_hz": 80000,
+          "rtt_mean_theo_ns": 140182.5,
+          "rtt_md1_theo_ns": 140182.5,
+          "rtt_mm1_theo_ns": 258843.7,
+          "queue_depth_md1": 9.49
+        },
+        {
+          "rate_hz": 100000,
+          "rho": 1.1903,
+          "delivered_theo_hz": 84012.4,
+          "rtt_mean_theo_ns": 172581.2,
+          "rtt_md1_theo_ns": 172581.2,
+          "rtt_mm1_theo_ns": 340088.5,
+          "queue_depth_md1": 17.71
+        },
+        {
+          "rate_hz": 125000,
+          "rho": 1.4879,
+          "delivered_theo_hz": 84012.4,
+          "rtt_mean_theo_ns": 183207.3,
+          "rtt_md1_theo_ns": 183207.3,
+          "rtt_mm1_theo_ns": 382593.0,
+          "queue_depth_md1": 27.67
+        },
+        {
+          "rate_hz": 150000,
+          "rho": 1.7854,
+          "delivered_theo_hz": 84012.4,
+          "rtt_mean_theo_ns": 193833.4,
+          "rtt_md1_theo_ns": 193833.4,
+          "rtt_mm1_theo_ns": 425097.4,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 180000,
+          "rho": 2.1425,
+          "delivered_theo_hz": 84012.4,
+          "rtt_mean_theo_ns": 206584.7,
+          "rtt_md1_theo_ns": 206584.7,
+          "rtt_mm1_theo_ns": 476102.7,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 220000,
+          "rho": 2.6187,
+          "delivered_theo_hz": 84012.4,
+          "rtt_mean_theo_ns": 223586.5,
+          "rtt_md1_theo_ns": 223586.5,
+          "rtt_mm1_theo_ns": 544109.8,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 280000,
+          "rho": 3.3328,
+          "delivered_theo_hz": 84012.4,
+          "rtt_mean_theo_ns": 235775.4,
+          "rtt_md1_theo_ns": 235775.4,
+          "rtt_mm1_theo_ns": 592865.4,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 350000,
+          "rho": 4.1661,
+          "delivered_theo_hz": 84012.4,
+          "rtt_mean_theo_ns": 235775.4,
+          "rtt_md1_theo_ns": 235775.4,
+          "rtt_mm1_theo_ns": 592865.4,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 450000,
+          "rho": 5.3563,
+          "delivered_theo_hz": 84012.4,
+          "rtt_mean_theo_ns": 235775.4,
+          "rtt_md1_theo_ns": 235775.4,
+          "rtt_mm1_theo_ns": 592865.4,
+          "queue_depth_md1": 32
+        }
+      ]
+    },
+    {
+      "topo": "STAR_HUB_SPOKE",
+      "hops": 2,
+      "os_mode": "FreeRTOS_V10.6.1",
+      "transport": "OpenAMP_IRQ",
+      "service_time_ns": 16008.4,
+      "bottleneck_stage": "R5F_0_STAGE",
+      "bottleneck_stage_ns": 9103.0,
+      "knee_rate_theo_hz": 82390.4,
+      "saturation_cap_theo_hz": 109853.9,
+      "points": [
+        {
+          "rate_hz": 2000,
+          "rho": 0.0182,
+          "delivered_theo_hz": 2000,
+          "rtt_mean_theo_ns": 16092.8,
+          "rtt_md1_theo_ns": 16092.8,
+          "rtt_mm1_theo_ns": 16177.2,
+          "queue_depth_md1": 0.0
+        },
+        {
+          "rate_hz": 5000,
+          "rho": 0.0455,
+          "delivered_theo_hz": 5000,
+          "rtt_mean_theo_ns": 16225.4,
+          "rtt_md1_theo_ns": 16225.4,
+          "rtt_mm1_theo_ns": 16442.5,
+          "queue_depth_md1": 0.0
+        },
+        {
+          "rate_hz": 10000,
+          "rho": 0.091,
+          "delivered_theo_hz": 10000,
+          "rtt_mean_theo_ns": 16464.2,
+          "rtt_md1_theo_ns": 16464.2,
+          "rtt_mm1_theo_ns": 16920.0,
+          "queue_depth_md1": 0.0
+        },
+        {
+          "rate_hz": 20000,
+          "rho": 0.1821,
+          "delivered_theo_hz": 20000,
+          "rtt_mean_theo_ns": 17021.5,
+          "rtt_md1_theo_ns": 17021.5,
+          "rtt_mm1_theo_ns": 18034.6,
+          "queue_depth_md1": 0.02
+        },
+        {
+          "rate_hz": 30000,
+          "rho": 0.2731,
+          "delivered_theo_hz": 30000,
+          "rtt_mean_theo_ns": 17718.3,
+          "rtt_md1_theo_ns": 17718.3,
+          "rtt_mm1_theo_ns": 19428.3,
+          "queue_depth_md1": 0.05
+        },
+        {
+          "rate_hz": 45000,
+          "rho": 0.4096,
+          "delivered_theo_hz": 45000,
+          "rtt_mean_theo_ns": 19166.5,
+          "rtt_md1_theo_ns": 19166.5,
+          "rtt_mm1_theo_ns": 22324.7,
+          "queue_depth_md1": 0.14
+        },
+        {
+          "rate_hz": 60000,
+          "rho": 0.5462,
+          "delivered_theo_hz": 60000,
+          "rtt_mean_theo_ns": 21486.2,
+          "rtt_md1_theo_ns": 21486.2,
+          "rtt_mm1_theo_ns": 26964.0,
+          "queue_depth_md1": 0.33
+        },
+        {
+          "rate_hz": 80000,
+          "rho": 0.7282,
+          "delivered_theo_hz": 80000,
+          "rtt_mean_theo_ns": 28205.1,
+          "rtt_md1_theo_ns": 28205.1,
+          "rtt_mm1_theo_ns": 40401.9,
+          "queue_depth_md1": 0.98
+        },
+        {
+          "rate_hz": 100000,
+          "rho": 0.9103,
+          "delivered_theo_hz": 100000,
+          "rtt_mean_theo_ns": 62198.3,
+          "rtt_md1_theo_ns": 62198.3,
+          "rtt_mm1_theo_ns": 108388.1,
+          "queue_depth_md1": 4.62
+        },
+        {
+          "rate_hz": 125000,
+          "rho": 1.1379,
+          "delivered_theo_hz": 109853.9,
+          "rtt_mean_theo_ns": 130102.0,
+          "rtt_md1_theo_ns": 130102.0,
+          "rtt_mm1_theo_ns": 253910.8,
+          "queue_depth_md1": 16.18
+        },
+        {
+          "rate_hz": 150000,
+          "rho": 1.3655,
+          "delivered_theo_hz": 109853.9,
+          "rtt_mean_theo_ns": 136316.8,
+          "rtt_md1_theo_ns": 136316.8,
+          "rtt_mm1_theo_ns": 278770.1,
+          "queue_depth_md1": 23.31
+        },
+        {
+          "rate_hz": 180000,
+          "rho": 1.6385,
+          "delivered_theo_hz": 109853.9,
+          "rtt_mean_theo_ns": 143774.6,
+          "rtt_md1_theo_ns": 143774.6,
+          "rtt_mm1_theo_ns": 308601.4,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 220000,
+          "rho": 2.0027,
+          "delivered_theo_hz": 109853.9,
+          "rtt_mean_theo_ns": 153718.4,
+          "rtt_md1_theo_ns": 153718.4,
+          "rtt_mm1_theo_ns": 348376.4,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 280000,
+          "rho": 2.5488,
+          "delivered_theo_hz": 109853.9,
+          "rtt_mean_theo_ns": 168634.0,
+          "rtt_md1_theo_ns": 168634.0,
+          "rtt_mm1_theo_ns": 408038.9,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 350000,
+          "rho": 3.186,
+          "delivered_theo_hz": 109853.9,
+          "rtt_mean_theo_ns": 179862.4,
+          "rtt_md1_theo_ns": 179862.4,
+          "rtt_mm1_theo_ns": 452952.4,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 450000,
+          "rho": 4.0964,
+          "delivered_theo_hz": 109853.9,
+          "rtt_mean_theo_ns": 179862.4,
+          "rtt_md1_theo_ns": 179862.4,
+          "rtt_mm1_theo_ns": 452952.4,
+          "queue_depth_md1": 32
+        }
+      ]
+    },
+    {
+      "topo": "RING_3CORE",
+      "hops": 3,
+      "os_mode": "FreeRTOS_V10.6.1",
+      "transport": "OpenAMP_IRQ",
+      "service_time_ns": 21108.4,
+      "bottleneck_stage": "R5F_0_STAGE",
+      "bottleneck_stage_ns": 11653.0,
+      "knee_rate_theo_hz": 64361.1,
+      "saturation_cap_theo_hz": 85814.8,
+      "points": [
+        {
+          "rate_hz": 2000,
+          "rho": 0.0233,
+          "delivered_theo_hz": 2000,
+          "rtt_mean_theo_ns": 21247.4,
+          "rtt_md1_theo_ns": 21247.4,
+          "rtt_mm1_theo_ns": 21386.5,
+          "queue_depth_md1": 0.0
+        },
+        {
+          "rate_hz": 5000,
+          "rho": 0.0583,
+          "delivered_theo_hz": 5000,
+          "rtt_mean_theo_ns": 21468.9,
+          "rtt_md1_theo_ns": 21468.9,
+          "rtt_mm1_theo_ns": 21829.4,
+          "queue_depth_md1": 0.0
+        },
+        {
+          "rate_hz": 10000,
+          "rho": 0.1165,
+          "delivered_theo_hz": 10000,
+          "rtt_mean_theo_ns": 21876.9,
+          "rtt_md1_theo_ns": 21876.9,
+          "rtt_mm1_theo_ns": 22645.4,
+          "queue_depth_md1": 0.01
+        },
+        {
+          "rate_hz": 20000,
+          "rho": 0.2331,
+          "delivered_theo_hz": 20000,
+          "rtt_mean_theo_ns": 22879.0,
+          "rtt_md1_theo_ns": 22879.0,
+          "rtt_mm1_theo_ns": 24649.5,
+          "queue_depth_md1": 0.04
+        },
+        {
+          "rate_hz": 30000,
+          "rho": 0.3496,
+          "delivered_theo_hz": 30000,
+          "rtt_mean_theo_ns": 24240.1,
+          "rtt_md1_theo_ns": 24240.1,
+          "rtt_mm1_theo_ns": 27371.8,
+          "queue_depth_md1": 0.09
+        },
+        {
+          "rate_hz": 45000,
+          "rho": 0.5244,
+          "delivered_theo_hz": 45000,
+          "rtt_mean_theo_ns": 27532.4,
+          "rtt_md1_theo_ns": 27532.4,
+          "rtt_mm1_theo_ns": 33956.3,
+          "queue_depth_md1": 0.29
+        },
+        {
+          "rate_hz": 60000,
+          "rho": 0.6992,
+          "delivered_theo_hz": 60000,
+          "rtt_mean_theo_ns": 34650.6,
+          "rtt_md1_theo_ns": 34650.6,
+          "rtt_mm1_theo_ns": 48192.9,
+          "queue_depth_md1": 0.81
+        },
+        {
+          "rate_hz": 80000,
+          "rho": 0.9322,
+          "delivered_theo_hz": 80000,
+          "rtt_mean_theo_ns": 101269.2,
+          "rtt_md1_theo_ns": 101269.2,
+          "rtt_mm1_theo_ns": 181430.0,
+          "queue_depth_md1": 6.41
+        },
+        {
+          "rate_hz": 100000,
+          "rho": 1.1653,
+          "delivered_theo_hz": 85814.8,
+          "rtt_mean_theo_ns": 168121.5,
+          "rtt_md1_theo_ns": 168121.5,
+          "rtt_mm1_theo_ns": 329488.7,
+          "queue_depth_md1": 16.97
+        },
+        {
+          "rate_hz": 125000,
+          "rho": 1.4566,
+          "delivered_theo_hz": 85814.8,
+          "rtt_mean_theo_ns": 178305.9,
+          "rtt_md1_theo_ns": 178305.9,
+          "rtt_mm1_theo_ns": 370226.5,
+          "queue_depth_md1": 26.52
+        },
+        {
+          "rate_hz": 150000,
+          "rho": 1.7479,
+          "delivered_theo_hz": 85814.8,
+          "rtt_mean_theo_ns": 188490.3,
+          "rtt_md1_theo_ns": 188490.3,
+          "rtt_mm1_theo_ns": 410964.2,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 180000,
+          "rho": 2.0975,
+          "delivered_theo_hz": 85814.8,
+          "rtt_mean_theo_ns": 200711.7,
+          "rtt_md1_theo_ns": 200711.7,
+          "rtt_mm1_theo_ns": 459849.4,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 220000,
+          "rho": 2.5637,
+          "delivered_theo_hz": 85814.8,
+          "rtt_mean_theo_ns": 217006.7,
+          "rtt_md1_theo_ns": 217006.7,
+          "rtt_mm1_theo_ns": 525029.8,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 280000,
+          "rho": 3.2628,
+          "delivered_theo_hz": 85814.8,
+          "rtt_mean_theo_ns": 230862.4,
+          "rtt_md1_theo_ns": 230862.4,
+          "rtt_mm1_theo_ns": 580452.4,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 350000,
+          "rho": 4.0785,
+          "delivered_theo_hz": 85814.8,
+          "rtt_mean_theo_ns": 230862.4,
+          "rtt_md1_theo_ns": 230862.4,
+          "rtt_mm1_theo_ns": 580452.4,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 450000,
+          "rho": 5.2439,
+          "delivered_theo_hz": 85814.8,
+          "rtt_mean_theo_ns": 230862.4,
+          "rtt_md1_theo_ns": 230862.4,
+          "rtt_mm1_theo_ns": 580452.4,
+          "queue_depth_md1": 32
+        }
+      ]
+    },
+    {
+      "topo": "PIPELINE_DAISY",
+      "hops": 8,
+      "os_mode": "FreeRTOS_V10.6.1",
+      "transport": "OpenAMP_IRQ",
+      "service_time_ns": 26208.4,
+      "bottleneck_stage": "R5F_0_STAGE",
+      "bottleneck_stage_ns": 14203.0,
+      "knee_rate_theo_hz": 52805.7,
+      "saturation_cap_theo_hz": 70407.7,
+      "points": [
+        {
+          "rate_hz": 2000,
+          "rho": 0.0284,
+          "delivered_theo_hz": 2000,
+          "rtt_mean_theo_ns": 26416.0,
+          "rtt_md1_theo_ns": 26416.0,
+          "rtt_mm1_theo_ns": 26623.6,
+          "queue_depth_md1": 0.0
+        },
+        {
+          "rate_hz": 5000,
+          "rho": 0.071,
+          "delivered_theo_hz": 5000,
+          "rtt_mean_theo_ns": 26751.3,
+          "rtt_md1_theo_ns": 26751.3,
+          "rtt_mm1_theo_ns": 27294.1,
+          "queue_depth_md1": 0.0
+        },
+        {
+          "rate_hz": 10000,
+          "rho": 0.142,
+          "delivered_theo_hz": 10000,
+          "rtt_mean_theo_ns": 27384.0,
+          "rtt_md1_theo_ns": 27384.0,
+          "rtt_mm1_theo_ns": 28559.6,
+          "queue_depth_md1": 0.01
+        },
+        {
+          "rate_hz": 20000,
+          "rho": 0.2841,
+          "delivered_theo_hz": 20000,
+          "rtt_mean_theo_ns": 29026.0,
+          "rtt_md1_theo_ns": 29026.0,
+          "rtt_mm1_theo_ns": 31843.7,
+          "queue_depth_md1": 0.06
+        },
+        {
+          "rate_hz": 30000,
+          "rho": 0.4261,
+          "delivered_theo_hz": 30000,
+          "rtt_mean_theo_ns": 31480.8,
+          "rtt_md1_theo_ns": 31480.8,
+          "rtt_mm1_theo_ns": 36753.2,
+          "queue_depth_md1": 0.16
+        },
+        {
+          "rate_hz": 45000,
+          "rho": 0.6391,
+          "delivered_theo_hz": 45000,
+          "rtt_mean_theo_ns": 38786.0,
+          "rtt_md1_theo_ns": 38786.0,
+          "rtt_mm1_theo_ns": 51363.6,
+          "queue_depth_md1": 0.57
+        },
+        {
+          "rate_hz": 60000,
+          "rho": 0.8522,
+          "delivered_theo_hz": 60000,
+          "rtt_mean_theo_ns": 67148.4,
+          "rtt_md1_theo_ns": 67148.4,
+          "rtt_mm1_theo_ns": 108088.5,
+          "queue_depth_md1": 2.46
+        },
+        {
+          "rate_hz": 80000,
+          "rho": 1.1362,
+          "delivered_theo_hz": 70407.7,
+          "rtt_mean_theo_ns": 204153.8,
+          "rtt_md1_theo_ns": 204153.8,
+          "rtt_mm1_theo_ns": 397118.0,
+          "queue_depth_md1": 16.14
+        },
+        {
+          "rate_hz": 100000,
+          "rho": 1.4203,
+          "delivered_theo_hz": 70407.7,
+          "rtt_mean_theo_ns": 216257.3,
+          "rtt_md1_theo_ns": 216257.3,
+          "rtt_mm1_theo_ns": 445532.1,
+          "queue_depth_md1": 25.22
+        },
+        {
+          "rate_hz": 125000,
+          "rho": 1.7754,
+          "delivered_theo_hz": 70407.7,
+          "rtt_mean_theo_ns": 231386.7,
+          "rtt_md1_theo_ns": 231386.7,
+          "rtt_mm1_theo_ns": 506049.7,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 150000,
+          "rho": 2.1305,
+          "delivered_theo_hz": 70407.7,
+          "rtt_mean_theo_ns": 246516.1,
+          "rtt_md1_theo_ns": 246516.1,
+          "rtt_mm1_theo_ns": 566567.2,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 180000,
+          "rho": 2.5565,
+          "delivered_theo_hz": 70407.7,
+          "rtt_mean_theo_ns": 264671.4,
+          "rtt_md1_theo_ns": 264671.4,
+          "rtt_mm1_theo_ns": 639188.3,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 220000,
+          "rho": 3.1247,
+          "delivered_theo_hz": 70407.7,
+          "rtt_mean_theo_ns": 281862.4,
+          "rtt_md1_theo_ns": 281862.4,
+          "rtt_mm1_theo_ns": 707952.4,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 280000,
+          "rho": 3.9768,
+          "delivered_theo_hz": 70407.7,
+          "rtt_mean_theo_ns": 281862.4,
+          "rtt_md1_theo_ns": 281862.4,
+          "rtt_mm1_theo_ns": 707952.4,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 350000,
+          "rho": 4.971,
+          "delivered_theo_hz": 70407.7,
+          "rtt_mean_theo_ns": 281862.4,
+          "rtt_md1_theo_ns": 281862.4,
+          "rtt_mm1_theo_ns": 707952.4,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 450000,
+          "rho": 6.3914,
+          "delivered_theo_hz": 70407.7,
+          "rtt_mean_theo_ns": 281862.4,
+          "rtt_md1_theo_ns": 281862.4,
+          "rtt_mm1_theo_ns": 707952.4,
+          "queue_depth_md1": 32
+        }
+      ]
+    },
+    {
+      "topo": "MESH_BITMASK",
+      "hops": 3,
+      "os_mode": "FreeRTOS_V10.6.1",
+      "transport": "OpenAMP_IRQ",
+      "service_time_ns": 24508.4,
+      "bottleneck_stage": "R5F_0_STAGE",
+      "bottleneck_stage_ns": 12503.0,
+      "knee_rate_theo_hz": 59985.6,
+      "saturation_cap_theo_hz": 79980.8,
+      "points": [
+        {
+          "rate_hz": 2000,
+          "rho": 0.025,
+          "delivered_theo_hz": 2000,
+          "rtt_mean_theo_ns": 24668.7,
+          "rtt_md1_theo_ns": 24668.7,
+          "rtt_mm1_theo_ns": 24829.1,
+          "queue_depth_md1": 0.0
+        },
+        {
+          "rate_hz": 5000,
+          "rho": 0.0625,
+          "delivered_theo_hz": 5000,
+          "rtt_mean_theo_ns": 24925.3,
+          "rtt_md1_theo_ns": 24925.3,
+          "rtt_mm1_theo_ns": 25342.1,
+          "queue_depth_md1": 0.0
+        },
+        {
+          "rate_hz": 10000,
+          "rho": 0.125,
+          "delivered_theo_hz": 10000,
+          "rtt_mean_theo_ns": 25401.7,
+          "rtt_md1_theo_ns": 25401.7,
+          "rtt_mm1_theo_ns": 26295.0,
+          "queue_depth_md1": 0.01
+        },
+        {
+          "rate_hz": 20000,
+          "rho": 0.2501,
+          "delivered_theo_hz": 20000,
+          "rtt_mean_theo_ns": 26592.9,
+          "rtt_md1_theo_ns": 26592.9,
+          "rtt_mm1_theo_ns": 28677.4,
+          "queue_depth_md1": 0.04
+        },
+        {
+          "rate_hz": 30000,
+          "rho": 0.3751,
+          "delivered_theo_hz": 30000,
+          "rtt_mean_theo_ns": 28260.7,
+          "rtt_md1_theo_ns": 28260.7,
+          "rtt_mm1_theo_ns": 32013.1,
+          "queue_depth_md1": 0.11
+        },
+        {
+          "rate_hz": 45000,
+          "rho": 0.5626,
+          "delivered_theo_hz": 45000,
+          "rtt_mean_theo_ns": 32550.5,
+          "rtt_md1_theo_ns": 32550.5,
+          "rtt_mm1_theo_ns": 40592.5,
+          "queue_depth_md1": 0.36
+        },
+        {
+          "rate_hz": 60000,
+          "rho": 0.7502,
+          "delivered_theo_hz": 60000,
+          "rtt_mean_theo_ns": 43280.9,
+          "rtt_md1_theo_ns": 43280.9,
+          "rtt_mm1_theo_ns": 62053.4,
+          "queue_depth_md1": 1.13
+        },
+        {
+          "rate_hz": 80000,
+          "rho": 1.0002,
+          "delivered_theo_hz": 79980.8,
+          "rtt_mean_theo_ns": 176053.8,
+          "rtt_md1_theo_ns": 176053.8,
+          "rtt_mm1_theo_ns": 330617.8,
+          "queue_depth_md1": 12.51
+        },
+        {
+          "rate_hz": 100000,
+          "rho": 1.2503,
+          "delivered_theo_hz": 79980.8,
+          "rtt_mean_theo_ns": 185433.3,
+          "rtt_md1_theo_ns": 185433.3,
+          "rtt_mm1_theo_ns": 368135.9,
+          "queue_depth_md1": 19.54
+        },
+        {
+          "rate_hz": 125000,
+          "rho": 1.5629,
+          "delivered_theo_hz": 79980.8,
+          "rtt_mean_theo_ns": 197157.6,
+          "rtt_md1_theo_ns": 197157.6,
+          "rtt_mm1_theo_ns": 415033.4,
+          "queue_depth_md1": 30.53
+        },
+        {
+          "rate_hz": 150000,
+          "rho": 1.8754,
+          "delivered_theo_hz": 79980.8,
+          "rtt_mean_theo_ns": 208882.0,
+          "rtt_md1_theo_ns": 208882.0,
+          "rtt_mm1_theo_ns": 461930.9,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 180000,
+          "rho": 2.2505,
+          "delivered_theo_hz": 79980.8,
+          "rtt_mean_theo_ns": 222951.3,
+          "rtt_md1_theo_ns": 222951.3,
+          "rtt_mm1_theo_ns": 518207.9,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 220000,
+          "rho": 2.7507,
+          "delivered_theo_hz": 79980.8,
+          "rtt_mean_theo_ns": 241710.3,
+          "rtt_md1_theo_ns": 241710.3,
+          "rtt_mm1_theo_ns": 593243.9,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 280000,
+          "rho": 3.5008,
+          "delivered_theo_hz": 79980.8,
+          "rtt_mean_theo_ns": 249562.4,
+          "rtt_md1_theo_ns": 249562.4,
+          "rtt_mm1_theo_ns": 624652.4,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 350000,
+          "rho": 4.376,
+          "delivered_theo_hz": 79980.8,
+          "rtt_mean_theo_ns": 249562.4,
+          "rtt_md1_theo_ns": 249562.4,
+          "rtt_mm1_theo_ns": 624652.4,
+          "queue_depth_md1": 32
+        },
+        {
+          "rate_hz": 450000,
+          "rho": 5.6263,
+          "delivered_theo_hz": 79980.8,
+          "rtt_mean_theo_ns": 249562.4,
+          "rtt_md1_theo_ns": 249562.4,
+          "rtt_mm1_theo_ns": 624652.4,
+          "queue_depth_md1": 32
+        }
+      ]
+    }
+  ]
+}

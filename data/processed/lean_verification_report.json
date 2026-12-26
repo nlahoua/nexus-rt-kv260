@@ -1,0 +1,32 @@
+﻿{
+    "tool":  "Lean 4 v4.16.0",
+    "total_theorems":  50,
+    "sorry_or_axiom":  0,
+    "modules":  [
+                    {
+                        "module":  "EpochBarrier.lean",
+                        "theorems":  7,
+                        "sorry_or_axiom":  0
+                    },
+                    {
+                        "module":  "QueuePrimitives.lean",
+                        "theorems":  8,
+                        "sorry_or_axiom":  0
+                    },
+                    {
+                        "module":  "RoutingBitmask.lean",
+                        "theorems":  13,
+                        "sorry_or_axiom":  0
+                    },
+                    {
+                        "module":  "ScalingBounds.lean",
+                        "theorems":  11,
+                        "sorry_or_axiom":  0
+                    },
+                    {
+                        "module":  "TopologyFsm.lean",
+                        "theorems":  11,
+                        "sorry_or_axiom":  0
+                    }
+                ]
+}

@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, "feat/*", "fix/*", "docs/*" ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: Shell Hygiene, C++20/Unity CTest, Scaling Model, Eval & Links
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install toolchain & Python scientific stack
+        run: |
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            build-essential cmake ninja-build python3 python3-numpy python3-scipy python3-matplotlib
+
+      - name: Bash syntax check across all shell scripts
+        run: |
+          set -euo pipefail
+          mapfile -t SH_FILES < <(find . -name '*.sh' -not -path './.git/*' | sort)
+          for f in "${SH_FILES[@]}"; do
+            bash -n "$f"
+          done
+          echo "[ci] bash -n PASS for ${#SH_FILES[@]} scripts."
+
+      - name: Configure, build & run 6/6 CTest suites (including Unity v2.6.1)
+        run: |
+          set -euo pipefail
+          cmake -S . -B build_ci -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build_ci -j"$(nproc)"
+          ctest --test-dir build_ci --output-on-failure
+
+      - name: Run non-circular analytical scaling model & statistical evaluator
+        run: |
+          set -euo pipefail
+          python3 analysis/theoretical_scaling.py --calibrate-from data/measured/kv260_silicon
+          python3 analysis/evaluate_study.py
+
+      - name: Check relative Markdown links
+        run: python3 tools/check_links.py

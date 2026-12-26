@@ -1,0 +1,4 @@
+all:
+{
+    nexus_rt_arch.bit
+}

@@ -1,0 +1,215 @@
+{
+  "provenance": "KV260_SILICON",
+  "openamp_rebuilds_max": 0,
+  "stages": [
+    {
+      "step": 1,
+      "name": "STAR_HUB_SPOKE",
+      "is_silicon": true,
+      "topo_epoch": 170,
+      "openamp_rebuilds": 0,
+      "active_nodes": 16,
+      "hop_count": 2,
+      "hop_trace": [
+        0,
+        32,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "active_mask": "0xf000f000000ff",
+      "visited_mask": "0x100000001",
+      "fault_mask": "0x0",
+      "rtt_p50_ns": 20480,
+      "rtt_p99_ns": 35840,
+      "jitter_ewma_ns": 1523.12,
+      "power_w": 4.15,
+      "temp_pl_c": 25.436
+    },
+    {
+      "step": 2,
+      "name": "RING_3CORE",
+      "is_silicon": true,
+      "topo_epoch": 171,
+      "openamp_rebuilds": 0,
+      "active_nodes": 16,
+      "hop_count": 3,
+      "hop_trace": [
+        0,
+        32,
+        48,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "active_mask": "0xf000f000000ff",
+      "visited_mask": "0x1000100000001",
+      "fault_mask": "0x0",
+      "rtt_p50_ns": 25600,
+      "rtt_p99_ns": 43520,
+      "jitter_ewma_ns": 2239.06,
+      "power_w": 4.69,
+      "temp_pl_c": 25.195
+    },
+    {
+      "step": 3,
+      "name": "PIPELINE_DAISY",
+      "is_silicon": true,
+      "topo_epoch": 172,
+      "openamp_rebuilds": 0,
+      "active_nodes": 16,
+      "hop_count": 8,
+      "hop_trace": [
+        0,
+        32,
+        33,
+        34,
+        35,
+        48,
+        49,
+        50
+      ],
+      "active_mask": "0xf000f000000ff",
+      "visited_mask": "0x7000f00000001",
+      "fault_mask": "0x0",
+      "rtt_p50_ns": 38400,
+      "rtt_p99_ns": 56320,
+      "jitter_ewma_ns": 2003.12,
+      "power_w": 4.28,
+      "temp_pl_c": 25.187
+    },
+    {
+      "step": 4,
+      "name": "MESH_BITMASK",
+      "is_silicon": true,
+      "topo_epoch": 173,
+      "openamp_rebuilds": 0,
+      "active_nodes": 12,
+      "hop_count": 8,
+      "hop_trace": [
+        0,
+        32,
+        33,
+        34,
+        35,
+        48,
+        49,
+        50
+      ],
+      "active_mask": "0xf000f0000000f",
+      "visited_mask": "0xf000f00000001",
+      "fault_mask": "0x0",
+      "rtt_p50_ns": 35840,
+      "rtt_p99_ns": 48640,
+      "jitter_ewma_ns": 10583.1,
+      "power_w": 3.95,
+      "temp_pl_c": 25.203
+    },
+    {
+      "step": 5,
+      "name": "FAILOVER_BYPASS",
+      "is_silicon": true,
+      "topo_epoch": 174,
+      "openamp_rebuilds": 0,
+      "active_nodes": 12,
+      "hop_count": 8,
+      "hop_trace": [
+        0,
+        48,
+        49,
+        50,
+        51,
+        1,
+        0,
+        0
+      ],
+      "active_mask": "0xf000f0000000f",
+      "visited_mask": "0xf00000000000f",
+      "fault_mask": "0xffff00000000",
+      "rtt_p50_ns": 25600,
+      "rtt_p99_ns": 38400,
+      "jitter_ewma_ns": 1221.56,
+      "power_w": 4.33,
+      "temp_pl_c": 25.063
+    }
+  ],
+  "saturation_sweep": [
+    {
+      "rate_hz": 5000,
+      "delivered": 9887.47,
+      "rtt_p50_ns": 35840,
+      "rtt_p99_ns": 46080,
+      "jitter_ewma_ns": 10602.5,
+      "drop_pct": 0,
+      "rebuilds": 0
+    },
+    {
+      "rate_hz": 15000,
+      "delivered": 29789.2,
+      "rtt_p50_ns": 35840,
+      "rtt_p99_ns": 38400,
+      "jitter_ewma_ns": 10495.6,
+      "drop_pct": 0,
+      "rebuilds": 0
+    },
+    {
+      "rate_hz": 30000,
+      "delivered": 59564.4,
+      "rtt_p50_ns": 35840,
+      "rtt_p99_ns": 48640,
+      "jitter_ewma_ns": 10995.9,
+      "drop_pct": 0,
+      "rebuilds": 0
+    },
+    {
+      "rate_hz": 50000,
+      "delivered": 78081.5,
+      "rtt_p50_ns": 48640,
+      "rtt_p99_ns": 99840,
+      "jitter_ewma_ns": 18419.7,
+      "drop_pct": 0,
+      "rebuilds": 0
+    },
+    {
+      "rate_hz": 80000,
+      "delivered": 78085.5,
+      "rtt_p50_ns": 48640,
+      "rtt_p99_ns": 99840,
+      "jitter_ewma_ns": 19819.1,
+      "drop_pct": 0,
+      "rebuilds": 0
+    },
+    {
+      "rate_hz": 120000,
+      "delivered": 77794.8,
+      "rtt_p50_ns": 48640,
+      "rtt_p99_ns": 99840,
+      "jitter_ewma_ns": 12164.4,
+      "drop_pct": 0,
+      "rebuilds": 0
+    },
+    {
+      "rate_hz": 160000,
+      "delivered": 77998.9,
+      "rtt_p50_ns": 48640,
+      "rtt_p99_ns": 99840,
+      "jitter_ewma_ns": 18893.1,
+      "drop_pct": 0,
+      "rebuilds": 0
+    },
+    {
+      "rate_hz": 200000,
+      "delivered": 78096.4,
+      "rtt_p50_ns": 48640,
+      "rtt_p99_ns": 99840,
+      "jitter_ewma_ns": 20135.6,
+      "drop_pct": 0,
+      "rebuilds": 0
+    }
+  ]
+}

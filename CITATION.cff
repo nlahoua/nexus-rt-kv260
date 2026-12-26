@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use NEXUS-RT or its KV260 silicon datasets, please cite it as below."
+title: "NEXUS-RT: Formally Verified 2PC Dynamic OpenAMP Topology, 200 MHz AXI-Lite Profiler & Coupled 3D Digital Twin on AMD Kria KV260"
+version: 1.0.0
+date-released: 2026-12-26
+license: MIT
+repository-code: "https://github.com/nlahoua/nexus-rt-kv260"
+authors:
+  - family-names: Lahouague
+    given-names: Nizar
+keywords:
+  - kria-kv260
+  - openamp
+  - virtio
+  - cortex-r5
+  - freertos
+  - lean4
+  - formal-verification
+  - real-time
+  - fpga
+  - digital-twin

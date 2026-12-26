@@ -1,0 +1,46 @@
+# Build outputs
+build/
+build_ci/
+build_host/
+build_kv260/
+firmware/build/
+hardware/build/
+.Xil/
+ui/hdmi_mali/nexus_hdmi_viz
+*.o
+*.elf
+!hardware/package/*.elf
+*.su
+*.a
+*.exe
+*.log
+*.jou
+*.pb
+*.str
+*.dcp
+*.tmp
+*.ppm
+*.tar.gz
+
+# Paper build artifacts
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg
+paper/build_log.txt
+
+# Local silicon backups
+data/measured/kv260_silicon_backup_*/
+
+# Lean 4 build cache
+formal/nexus_lean/.lake/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/

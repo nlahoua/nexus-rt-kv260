@@ -1,0 +1,154 @@
+{
+  "nexus_r5f0_bm": {
+    "pass": true,
+    "limit_bytes": 4096,
+    "max_single_func_bytes": 376,
+    "dynamic_frames": 0,
+    "top5": [
+      {
+        "file": "router.su",
+        "func": "step_router(uint32_t)",
+        "bytes": 376,
+        "kind": "static"
+      },
+      {
+        "file": "router.su",
+        "func": "poll_control()",
+        "bytes": 360,
+        "kind": "static"
+      },
+      {
+        "file": "router.su",
+        "func": "R5RouterHooks&)",
+        "bytes": 344,
+        "kind": "static"
+      },
+      {
+        "file": "router.su",
+        "func": "send_vring(NexusOpenAmpShm32K*, bool, uint16_t&, uint32_t, uint32_t, const NexusRoutedPacketPod&)",
+        "bytes": 272,
+        "kind": "static"
+      },
+      {
+        "file": "router.su",
+        "func": "recv_vring(NexusOpenAmpShm32K*, bool, uint16_t&, NexusRoutedPacketPod&)",
+        "bytes": 272,
+        "kind": "static"
+      }
+    ]
+  },
+  "nexus_r5f1_bm": {
+    "pass": true,
+    "limit_bytes": 4096,
+    "max_single_func_bytes": 376,
+    "dynamic_frames": 0,
+    "top5": [
+      {
+        "file": "router.su",
+        "func": "step_router(uint32_t)",
+        "bytes": 376,
+        "kind": "static"
+      },
+      {
+        "file": "router.su",
+        "func": "poll_control()",
+        "bytes": 360,
+        "kind": "static"
+      },
+      {
+        "file": "router.su",
+        "func": "R5RouterHooks&)",
+        "bytes": 344,
+        "kind": "static"
+      },
+      {
+        "file": "router.su",
+        "func": "send_vring(NexusOpenAmpShm32K*, bool, uint16_t&, uint32_t, uint32_t, const NexusRoutedPacketPod&)",
+        "bytes": 272,
+        "kind": "static"
+      },
+      {
+        "file": "router.su",
+        "func": "recv_vring(NexusOpenAmpShm32K*, bool, uint16_t&, NexusRoutedPacketPod&)",
+        "bytes": 272,
+        "kind": "static"
+      }
+    ]
+  },
+  "nexus_r5f0_freertos": {
+    "pass": true,
+    "limit_bytes": 1792,
+    "max_single_func_bytes": 376,
+    "dynamic_frames": 0,
+    "top5": [
+      {
+        "file": "router.su",
+        "func": "step_router(uint32_t)",
+        "bytes": 376,
+        "kind": "static"
+      },
+      {
+        "file": "router.su",
+        "func": "poll_control()",
+        "bytes": 360,
+        "kind": "static"
+      },
+      {
+        "file": "router.su",
+        "func": "R5RouterHooks&)",
+        "bytes": 344,
+        "kind": "static"
+      },
+      {
+        "file": "router.su",
+        "func": "send_vring(NexusOpenAmpShm32K*, bool, uint16_t&, uint32_t, uint32_t, const NexusRoutedPacketPod&)",
+        "bytes": 272,
+        "kind": "static"
+      },
+      {
+        "file": "router.su",
+        "func": "recv_vring(NexusOpenAmpShm32K*, bool, uint16_t&, NexusRoutedPacketPod&)",
+        "bytes": 272,
+        "kind": "static"
+      }
+    ]
+  },
+  "nexus_r5f1_freertos": {
+    "pass": true,
+    "limit_bytes": 1792,
+    "max_single_func_bytes": 376,
+    "dynamic_frames": 0,
+    "top5": [
+      {
+        "file": "router.su",
+        "func": "step_router(uint32_t)",
+        "bytes": 376,
+        "kind": "static"
+      },
+      {
+        "file": "router.su",
+        "func": "poll_control()",
+        "bytes": 360,
+        "kind": "static"
+      },
+      {
+        "file": "router.su",
+        "func": "R5RouterHooks&)",
+        "bytes": 344,
+        "kind": "static"
+      },
+      {
+        "file": "router.su",
+        "func": "send_vring(NexusOpenAmpShm32K*, bool, uint16_t&, uint32_t, uint32_t, const NexusRoutedPacketPod&)",
+        "bytes": 272,
+        "kind": "static"
+      },
+      {
+        "file": "router.su",
+        "func": "recv_vring(NexusOpenAmpShm32K*, bool, uint16_t&, NexusRoutedPacketPod&)",
+        "bytes": 272,
+        "kind": "static"
+      }
+    ]
+  }
+}

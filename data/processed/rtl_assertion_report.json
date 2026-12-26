@@ -1,0 +1,7 @@
+{
+  "tool": "Vivado xsim 2026.2",
+  "testbench": "tb_nexus_profiler_assertions.sv",
+  "pass": 33,
+  "fail": 0,
+  "total": 33
+}

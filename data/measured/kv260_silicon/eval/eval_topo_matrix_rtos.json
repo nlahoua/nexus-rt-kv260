@@ -1,0 +1,58 @@
+{"experiment":"topo_matrix","os_mode":"FreeRTOS_V10.6.1","provenance":"KV260_SILICON","runs_per_pair":6,
+  "transitions_20": [
+    {"from":"STAR_HUB_SPOKE","to":"RING_3CORE","switch_failures":0,"barrier_p50_ns":60430.0,"barrier_p99_ns":60660.0,"pre_p50_ns":13995.0,"pre_p99_ns":20265.0,"post_p50_ns":19865.0,"post_p99_ns":25655.0,"drops":0,"out_of_order":0},
+    {"from":"STAR_HUB_SPOKE","to":"PIPELINE_DAISY","switch_failures":0,"barrier_p50_ns":60345.0,"barrier_p99_ns":60630.0,"pre_p50_ns":13990.0,"pre_p99_ns":18895.0,"post_p50_ns":25110.0,"post_p99_ns":30085.0,"drops":0,"out_of_order":0},
+    {"from":"STAR_HUB_SPOKE","to":"MESH_BITMASK","switch_failures":0,"barrier_p50_ns":60435.0,"barrier_p99_ns":66460.0,"pre_p50_ns":13985.0,"pre_p99_ns":19260.0,"post_p50_ns":139530.0,"post_p99_ns":261880.0,"drops":10,"out_of_order":0},
+    {"from":"STAR_HUB_SPOKE","to":"FAILOVER_BYPASS","switch_failures":0,"barrier_p50_ns":60270.0,"barrier_p99_ns":64610.0,"pre_p50_ns":13995.0,"pre_p99_ns":19800.0,"post_p50_ns":13985.0,"post_p99_ns":19440.0,"drops":0,"out_of_order":0},
+    {"from":"RING_3CORE","to":"STAR_HUB_SPOKE","switch_failures":0,"barrier_p50_ns":60070.0,"barrier_p99_ns":60300.0,"pre_p50_ns":19880.0,"pre_p99_ns":25550.0,"post_p50_ns":13980.0,"post_p99_ns":18885.0,"drops":0,"out_of_order":0},
+    {"from":"RING_3CORE","to":"PIPELINE_DAISY","switch_failures":0,"barrier_p50_ns":60665.0,"barrier_p99_ns":65625.0,"pre_p50_ns":19885.0,"pre_p99_ns":23535.0,"post_p50_ns":25105.0,"post_p99_ns":30050.0,"drops":0,"out_of_order":0},
+    {"from":"RING_3CORE","to":"MESH_BITMASK","switch_failures":0,"barrier_p50_ns":60740.0,"barrier_p99_ns":67705.0,"pre_p50_ns":19890.0,"pre_p99_ns":25485.0,"post_p50_ns":137795.0,"post_p99_ns":271940.0,"drops":20,"out_of_order":0},
+    {"from":"RING_3CORE","to":"FAILOVER_BYPASS","switch_failures":0,"barrier_p50_ns":60275.0,"barrier_p99_ns":65165.0,"pre_p50_ns":19885.0,"pre_p99_ns":25875.0,"post_p50_ns":13980.0,"post_p99_ns":19645.0,"drops":0,"out_of_order":0},
+    {"from":"PIPELINE_DAISY","to":"STAR_HUB_SPOKE","switch_failures":0,"barrier_p50_ns":60080.0,"barrier_p99_ns":65305.0,"pre_p50_ns":25125.0,"pre_p99_ns":31410.0,"post_p50_ns":13980.0,"post_p99_ns":16245.0,"drops":0,"out_of_order":0},
+    {"from":"PIPELINE_DAISY","to":"RING_3CORE","switch_failures":0,"barrier_p50_ns":60770.0,"barrier_p99_ns":64680.0,"pre_p50_ns":25115.0,"pre_p99_ns":33265.0,"post_p50_ns":19865.0,"post_p99_ns":22850.0,"drops":0,"out_of_order":0},
+    {"from":"PIPELINE_DAISY","to":"MESH_BITMASK","switch_failures":0,"barrier_p50_ns":64640.0,"barrier_p99_ns":67100.0,"pre_p50_ns":25110.0,"pre_p99_ns":31005.0,"post_p50_ns":142515.0,"post_p99_ns":266840.0,"drops":19,"out_of_order":0},
+    {"from":"PIPELINE_DAISY","to":"FAILOVER_BYPASS","switch_failures":0,"barrier_p50_ns":60895.0,"barrier_p99_ns":66160.0,"pre_p50_ns":25125.0,"pre_p99_ns":31845.0,"post_p50_ns":13980.0,"post_p99_ns":16800.0,"drops":0,"out_of_order":0},
+    {"from":"MESH_BITMASK","to":"STAR_HUB_SPOKE","switch_failures":0,"barrier_p50_ns":466710.0,"barrier_p99_ns":470215.0,"pre_p50_ns":138445.0,"pre_p99_ns":274230.0,"post_p50_ns":71025.0,"post_p99_ns":783655.0,"drops":21,"out_of_order":0},
+    {"from":"MESH_BITMASK","to":"RING_3CORE","switch_failures":0,"barrier_p50_ns":464135.0,"barrier_p99_ns":469415.0,"pre_p50_ns":145050.0,"pre_p99_ns":277985.0,"post_p50_ns":66765.0,"post_p99_ns":783515.0,"drops":14,"out_of_order":0},
+    {"from":"MESH_BITMASK","to":"PIPELINE_DAISY","switch_failures":0,"barrier_p50_ns":463650.0,"barrier_p99_ns":468100.0,"pre_p50_ns":140835.0,"pre_p99_ns":274510.0,"post_p50_ns":70990.0,"post_p99_ns":771230.0,"drops":11,"out_of_order":0},
+    {"from":"MESH_BITMASK","to":"FAILOVER_BYPASS","switch_failures":0,"barrier_p50_ns":459170.0,"barrier_p99_ns":464105.0,"pre_p50_ns":140210.0,"pre_p99_ns":279015.0,"post_p50_ns":71045.0,"post_p99_ns":768715.0,"drops":10,"out_of_order":0},
+    {"from":"FAILOVER_BYPASS","to":"STAR_HUB_SPOKE","switch_failures":0,"barrier_p50_ns":60350.0,"barrier_p99_ns":65695.0,"pre_p50_ns":13995.0,"pre_p99_ns":19885.0,"post_p50_ns":13985.0,"post_p99_ns":17960.0,"drops":0,"out_of_order":0},
+    {"from":"FAILOVER_BYPASS","to":"RING_3CORE","switch_failures":0,"barrier_p50_ns":60245.0,"barrier_p99_ns":65115.0,"pre_p50_ns":13995.0,"pre_p99_ns":19895.0,"post_p50_ns":19865.0,"post_p99_ns":25555.0,"drops":0,"out_of_order":0},
+    {"from":"FAILOVER_BYPASS","to":"PIPELINE_DAISY","switch_failures":0,"barrier_p50_ns":60345.0,"barrier_p99_ns":65685.0,"pre_p50_ns":13980.0,"pre_p99_ns":19725.0,"post_p50_ns":25100.0,"post_p99_ns":31090.0,"drops":0,"out_of_order":0},
+    {"from":"FAILOVER_BYPASS","to":"MESH_BITMASK","switch_failures":0,"barrier_p50_ns":60525.0,"barrier_p99_ns":61060.0,"pre_p50_ns":13995.0,"pre_p99_ns":21780.0,"post_p50_ns":133745.0,"post_p99_ns":262095.0,"drops":14,"out_of_order":0}
+  ],
+  "fault_scenarios": [
+    {"name":"R5F0_FULL_FAULT","topo":"FAILOVER_BYPASS","fault_mask":"0xffff00000000","visited_mask":"0x1000000000001","hop_trace":[0,48,0,0,0,0,0,0],"msg_s":67601.1,"p50_ns":14345.0,"p99_ns":17150.0,"drops":0},
+    {"name":"R5F1_FULL_FAULT","topo":"STAR_HUB_SPOKE","fault_mask":"0xffff000000000000","visited_mask":"0x100000001","hop_trace":[0,32,0,0,0,0,0,0],"msg_s":67664.5,"p50_ns":14340.0,"p99_ns":18995.0,"drops":0},
+    {"name":"PIPELINE_NODE34_BYPASS","topo":"PIPELINE_DAISY","fault_mask":"0x400000000","visited_mask":"0x7000b00000001","hop_trace":[0,32,33,35,48,49,50,0],"msg_s":38846.0,"p50_ns":25480.0,"p99_ns":28265.0,"drops":0},
+    {"name":"MESH_HALF_DUAL_FAULT","topo":"MESH_BITMASK","fault_mask":"0xff00ff00000000","visited_mask":"0xff00ffffffff","hop_trace":[0,40,41,42,43,44,45,46],"msg_s":84948.5,"p50_ns":228240.0,"p99_ns":483730.0,"drops":151}
+  ],
+  "pipeline_hops": [
+    {"hops":2,"transport":"OpenAMP_HybridPoll","msg_s":9743.9,"p50_ns":15360.0,"p99_ns":15360.0,"jitter_ewma_ns":837.5,"drop_pct":0.00},
+    {"hops":4,"transport":"OpenAMP_HybridPoll","msg_s":9852.4,"p50_ns":25600.0,"p99_ns":25600.0,"jitter_ewma_ns":1368.1,"drop_pct":0.00},
+    {"hops":8,"transport":"OpenAMP_HybridPoll","msg_s":9852.6,"p50_ns":30720.0,"p99_ns":35840.0,"jitter_ewma_ns":2351.6,"drop_pct":0.00},
+    {"hops":12,"transport":"OpenAMP_HybridPoll","msg_s":9868.1,"p50_ns":35840.0,"p99_ns":40960.0,"jitter_ewma_ns":2064.7,"drop_pct":0.00},
+    {"hops":16,"transport":"OpenAMP_HybridPoll","msg_s":9849.5,"p50_ns":35840.0,"p99_ns":40960.0,"jitter_ewma_ns":1443.8,"drop_pct":0.00},
+    {"hops":24,"transport":"OpenAMP_HybridPoll","msg_s":9866.4,"p50_ns":46080.0,"p99_ns":71680.0,"jitter_ewma_ns":2347.5,"drop_pct":0.00},
+    {"hops":32,"transport":"OpenAMP_HybridPoll","msg_s":9865.1,"p50_ns":56320.0,"p99_ns":61440.0,"jitter_ewma_ns":1283.4,"drop_pct":0.00},
+    {"hops":2,"transport":"OpenAMP_IRQ","msg_s":9873.5,"p50_ns":20480.0,"p99_ns":20480.0,"jitter_ewma_ns":73.8,"drop_pct":0.00},
+    {"hops":4,"transport":"OpenAMP_IRQ","msg_s":9873.1,"p50_ns":25600.0,"p99_ns":30720.0,"jitter_ewma_ns":149.1,"drop_pct":0.00},
+    {"hops":8,"transport":"OpenAMP_IRQ","msg_s":9873.7,"p50_ns":30720.0,"p99_ns":35840.0,"jitter_ewma_ns":406.2,"drop_pct":0.00},
+    {"hops":12,"transport":"OpenAMP_IRQ","msg_s":9872.3,"p50_ns":35840.0,"p99_ns":46080.0,"jitter_ewma_ns":1013.8,"drop_pct":0.00},
+    {"hops":16,"transport":"OpenAMP_IRQ","msg_s":9869.2,"p50_ns":40960.0,"p99_ns":40960.0,"jitter_ewma_ns":148.4,"drop_pct":0.00},
+    {"hops":24,"transport":"OpenAMP_IRQ","msg_s":9866.4,"p50_ns":51200.0,"p99_ns":51200.0,"jitter_ewma_ns":181.9,"drop_pct":0.00},
+    {"hops":32,"transport":"OpenAMP_IRQ","msg_s":9867.0,"p50_ns":61440.0,"p99_ns":66560.0,"jitter_ewma_ns":844.1,"drop_pct":0.00}
+  ],
+  "bitmask_profiles": [
+    {"profile":"NODES_4","active_nodes":4,"msg_s":19704.6,"p50_ns":20480.0,"p99_ns":25600.0,"jitter_ewma_ns":5273.4,"drop_pct":0.00},
+    {"profile":"NODES_8","active_nodes":8,"msg_s":19665.9,"p50_ns":25600.0,"p99_ns":30720.0,"jitter_ewma_ns":5890.3,"drop_pct":0.00},
+    {"profile":"NODES_16","active_nodes":16,"msg_s":19705.3,"p50_ns":25600.0,"p99_ns":61440.0,"jitter_ewma_ns":8046.9,"drop_pct":0.00},
+    {"profile":"NODES_32","active_nodes":32,"msg_s":19702.8,"p50_ns":35840.0,"p99_ns":40960.0,"jitter_ewma_ns":11828.1,"drop_pct":0.00},
+    {"profile":"NODES_48","active_nodes":48,"msg_s":19704.3,"p50_ns":40960.0,"p99_ns":46080.0,"jitter_ewma_ns":15885.6,"drop_pct":0.00},
+    {"profile":"NODES_64","active_nodes":64,"msg_s":19706.7,"p50_ns":51200.0,"p99_ns":56320.0,"jitter_ewma_ns":20781.6,"drop_pct":0.00},
+    {"profile":"ASYM_A53_R5F0","active_nodes":24,"msg_s":9850.9,"p50_ns":30720.0,"p99_ns":30720.0,"jitter_ewma_ns":595.6,"drop_pct":0.00},
+    {"profile":"ASYM_A53_R5F1","active_nodes":24,"msg_s":9850.7,"p50_ns":30720.0,"p99_ns":35840.0,"jitter_ewma_ns":852.8,"drop_pct":0.00},
+    {"profile":"FULL_MESH_64","active_nodes":64,"msg_s":19669.4,"p50_ns":51200.0,"p99_ns":56320.0,"jitter_ewma_ns":20810.6,"drop_pct":0.00}
+  ],
+  "openamp_rebuilds":0
+}

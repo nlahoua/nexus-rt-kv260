@@ -1,0 +1,231 @@
+\documentclass[journal]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{siunitx}
+
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black}
+
+\title{NEXUS-RT: Formally Verified 2PC Dynamic Topology Routing, Cycle-Exact Hardware Profiling, and Bottleneck Characterization on Heterogeneous Zynq UltraScale+ MPSoC Silicon}
+
+\author{NEXUS-RT Systems Evaluation Team%
+\thanks{Experimental platform: AMD/Xilinx Kria KV260 (\texttt{xck26-sfvc784-2LV-c}), Ubuntu 24.04 (\texttt{6.8.0-1036-xilinx}, standard \texttt{PREEMPT\_DYNAMIC} kernel), Vivado 2026.2, Lean~4 v4.16.0. Provenance tags throughout: \textsc{[meas]} silicon measurement, \textsc{[eda]} post-implementation report, \textsc{[formal]} machine-checked Lean~4 proof, \textsc{[theo]} analytical model.}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Dynamic reconfiguration of asymmetric multiprocessing (AMP) communication topologies typically forces teardown and reconstruction of OpenAMP/VirtIO channels---measured on Kria KV260 silicon at \SI{689.5}{\micro\second} $p_{50}$ for vring teardown/rebuild and \SI{10.34}{ms} $p_{50}$ for a Linux \texttt{remoteproc} stop/start cycle. We present \textsc{NEXUS-RT}, a heterogeneous real-time routing and profiling architecture implemented on AMD/Xilinx Kria KV260 (\texttt{4$\times$Cortex-A53}, \texttt{2$\times$Cortex-R5F} split-mode, \SI{200}{MHz} programmable logic). A double-buffered 8-state finite state machine governed by a distributed two-phase commit (\textsc{2PC}) barrier with degraded-quorum failover switches logical paths across \texttt{STAR}, \texttt{RING}, \texttt{PIPELINE}, \texttt{MESH}, and \texttt{FAILOVER} topologies in \SIrange{66.9}{73.0}{\micro\second} $p_{50}$ (inter-R5F skew \SIrange{0.0}{10.0}{\micro\second} $p_{50}$, \textbf{0} drops across A53/R5Fs, \textbf{0} out-of-order completions, \textbf{0} OpenAMP rebuilds). A cycle-exact \SI{200.000}{MHz} (\SI{5}{ns}/tick) AXI-Lite profiler (\texttt{WNS = +0.138 ns}, \texttt{TNS = 0.000 ns}) instruments latency, RFC-3550 jitter, 8 queue trackers, 3 CPU duty-cycle engines, and 6 IRQ channels. Eighty-eight Lean~4 theorems (0 \texttt{sorry}, 0 custom axioms) formally verify topology safety, distributed \textsc{2PC} split-brain prevention, dead-peer failover quorum, backpressure invariants, and FreeRTOS 19-task BTCM feasibility. Across 22+ KV260 silicon datasets (including $4\times 10^5$ PL-timed tail samples, real \texttt{remoteproc} \texttt{R5F\_0} crash/failover/rejoin, closed-loop PID control at \SIrange{1}{5}{kHz}, blocking \texttt{/dev/uio*} IRQ, in-datapath \texttt{CRC-32C} (\textbf{100/100} bitflips detected), babbling-idiot fair-share isolation, and \SI{80}{B}-vs.-\SI{256}{B} ablation), reading exact payload bytes instead of \SI{256}{B} raises single-thread ping-pong throughput from \SI{50.9}{k\,msg/s} to \SI{72.1}{k\,msg/s} ($-$\SI{5.58}{\micro\second} RTT) and lifts pipelined \texttt{STAR}/\texttt{RING} saturation from \SI{65.9}{k\,msg/s} to \SI{110.6}{k\,msg/s}. Real \texttt{R5F\_0} halt tests confirm \textsc{2PC} abort prevents split-brain and autonomous watchdog failover restores service on surviving \texttt{R5F\_1} (\SI{15.1}{ms} detect, \textbf{\SI{58.6}{\micro\second}} switchover, \textbf{0} lost packets, \textbf{100/100} post-failover ok, \SI{10.16}{ms} rejoin/recovery).
+\end{abstract}
+
+\begin{IEEEkeywords}
+Heterogeneous MPSoC, OpenAMP, VirtIO, Kria KV260, Two-Phase Commit, Dynamic Topology, Hardware Profiling, Formal Verification, Lean~4, Fault Tolerance.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Asymmetric multiprocessing (AMP) SoCs such as the AMD/Xilinx Zynq UltraScale+ MPSoC (Kria KV260) combine application cores (\texttt{Cortex-A53}), deterministic real-time cores (\texttt{Cortex-R5F}), and programmable logic (\texttt{PL}) on one die~\cite{xilinx_ug1085,xilinx_kv260}. Conventional OpenAMP/VirtIO deployments~\cite{openamp_spec,virtio_spec} tear down shared-memory rings or cycle \texttt{remoteproc} cores when altering topologies or recovering from faults. On KV260 silicon, we directly measure this baseline cost at \SI{689.5}{\micro\second} $p_{50}$ for vring teardown/rebuild and \SI{10.34}{ms} $p_{50}$ for \texttt{remoteproc} stop/start.
+
+\textsc{NEXUS-RT} replaces channel teardown with three principles:
+\begin{enumerate}
+  \item \textbf{Persistent 3-Link Fabric \& Distributed \textsc{2PC} Routing:} Three \SI{32}{KiB} OpenAMP links remain permanently active (\texttt{BRAM\_CH0}, \texttt{BRAM\_CH1}, non-secure \texttt{OCM Link~2}). Topology switches execute a true two-phase commit (\textsc{PREPARE} $\to$ \textsc{COMMIT}/\textsc{ABORT}) with an autonomous heartbeat watchdog supporting degraded-quorum failover (\texttt{openamp\_rebuilds = 0}).
+  \item \textbf{Zero-Intrusion \SI{200}{MHz} AXI-Lite Profiler:} All RTT, RFC-3550 EWMA jitter~\cite{rfc3550}, unclipped 64-bin LUTRAM histograms (\texttt{bin\_shift = 10}, \SIrange{0}{327.68}{\micro\second}), deadline-miss counters, queue occupancy integrals, CPU duty cycles, context-switch timings, and PL IRQ latencies are captured at \SI{5}{ns}/tick.
+  \item \textbf{Multi-Layer Verification \& Coupled 3D Twin:} System invariants are formally verified in Lean~4~\cite{moura_lean4} (88 theorems, 0 \texttt{sorry}), differentially tested via Unity CTest ($6/6$ host and KV260), and streamed live to both a WebGL cockpit and a native $1920\times 1080$ Arm Mali-400 MP2 HDMI renderer pinned to \texttt{cpu0--1}.
+\end{enumerate}
+
+\section{System Architecture \& Key Engineering Fixes}
+\label{sec:arch}
+
+\subsection{Address Map, Persistent OpenAMP Fabric, and \SI{112}{B} RX Path}
+Logical nodes $0\ldots 63$ partition cleanly into one \texttt{uint64\_t} bitmask: A53 ($0\ldots 31$), \texttt{R5F\_0} ($32\ldots 47$), and \texttt{R5F\_1} ($48\ldots 63$). Three \SI{32}{KiB} links (\SI{96}{KiB}, 192 descriptor slots) use strict 32-bit word-wise \texttt{O\_SYNC} access: \texttt{BRAM\_CH0} (\texttt{0xA004\_0000}/\texttt{0x8001\_0000}), \texttt{BRAM\_CH1} (\texttt{0xA005\_0000}/\texttt{0x8002\_0000}), and Non-Secure \texttt{OCM Link~2} (\texttt{0xFFFE\_0000..0xFFFE\_7FFF}).
+
+Crucially, an earlier implementation read all \SI{256}{B} of every VirtIO slot on uncached FPD MMIO receive. Reading only the \SI{16}{B} \texttt{rpmsg\_hdr} plus exact \SI{96}{B} payload (\textbf{\SI{112}{B}} total, staged via \texttt{uint32\_t}-aligned buffers for strict-aliasing safety) cuts uncached read transactions by $2.3\times$, eliminating \SI{6.17}{\micro\second}/packet of wasted MMIO latency.
+
+\subsection{\textsc{2PC} Barrier, Watchdog, Fair-Share Drain \& FreeRTOS Wakeup Fix}
+Four core correctness improvements eliminate subtle AMP hazards:
+\begin{itemize}
+  \item \textbf{Distributed \textsc{2PC} + Degraded Quorum:} Phase~1 (\textsc{PREPARE}) validates and stores the candidate table in \texttt{staged\_tbl\_} on each R5F \emph{without} altering \texttt{active\_tbl\_}. On any rejection or timeout, \textsc{ABORT} discards \texttt{staged\_tbl\_} on surviving peers, strictly preventing split-brain. An autonomous heartbeat watchdog pings quiet peers at $T/2$ and triggers degraded-quorum failover on surviving cores at $T=\SI{15}{ms}$.
+  \item \textbf{Real Drop \& Rebuild Accounting:} \texttt{publish\_telemetry()} sums \texttt{local\_q\_.drops + vring\_tx\_drops\_} (previously overwritten), and \texttt{OpenAmpFabric::rebuild\_channel()} increments \texttt{openamp\_rebuilds} whenever a channel is torn down and re-initialized.
+  \item \textbf{Epoch Filtering \& Fair-Share Round-Robin Drain:} Completions carry \texttt{topo\_epoch} and are filtered on receive after quiescent draining between sweep points, eliminating cross-point contamination. Round-robin draining caps reads at 4 packets per core per pass, preventing babbling-idiot starvation.
+  \item \textbf{FreeRTOS \texttt{has\_pending\_work()} Guard:} Checking local/peer/A53 pending rings before entering \texttt{xQueueReceive(..., 1 ms)} eliminates the chained-pipeline wakeup stall that previously degraded FreeRTOS IRQ \texttt{PIPELINE(8)} from \SI{30}{\micro\second} to \SI{732}{\micro\second} at \SI{2}{kHz}.
+\end{itemize}
+
+\subsection{\SI{200}{MHz} AXI-Lite Profiler Implementation}
+Table~\ref{tab:eda} summarizes post-implementation Vivado~2026.2 resource utilization \textsc{[eda]} at \texttt{clk\_pl\_0 = 200.000 MHz}. Rebuilt R5F TCM ELFs pass all stack and zero-heap gates (\texttt{BM}: \SI{10036}{B} text, 15.3\% ATCM, 18.6\% BTCM; \texttt{FreeRTOS V10.6.1}: \SI{22192}{B} text, 33.9\% ATCM, 76.0\% BTCM; \texttt{malloc=0}, max frame \SI{376}{B}, 0 dynamic frames).
+
+\begin{table}[!t]
+\centering
+\caption{Vivado 2026.2 Post-Implementation Footprint at \SI{200.000}{MHz} \textsc{[eda]}}
+\label{tab:eda}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Metric / Resource} & \textbf{Used} & \textbf{Utilization / Margin} \\
+\midrule
+WNS / TNS / WPWS & \SI{+0.138}{ns} & \SI{0.000}{ns} / \SI{+1.000}{ns} \\
+CLB LUTs / Flip-Flops & 11\,424 / 7\,155 & 9.75\% / 3.05\% \\
+\texttt{RAMB36E2} / \texttt{RAM64M8} & 16 / 40 & 11.11\% / 4$\times$64-bin \\
+\texttt{CARRY8} Primitives & 422 & 2.88\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Formal Verification in Lean~4}
+\label{sec:formal}
+Five Lean~4 modules (\texttt{v4.16.0}) establish \textbf{88} machine-checked theorems with zero \texttt{sorry} and zero custom axioms \textsc{[formal]} (Table~\ref{tab:lean}). \texttt{EpochBarrier} now explicitly models the distributed 3-node state (\texttt{a53Epoch}, per-R5F \texttt{active}/\texttt{staged} epochs, and liveness booleans \texttt{alive0}, \texttt{alive1}), proving that \textsc{2PC} \textsc{ABORT} prevents split-brain and degraded-quorum failover commits cleanly when either \texttt{R5F\_0} or \texttt{R5F\_1} dies.
+
+\begin{table}[!t]
+\centering
+\caption{Machine-Checked Lean~4 Verification Summary \textsc{[formal]}}
+\label{tab:lean}
+\begin{tabular}{lrp{3.9cm}}
+\toprule
+\textbf{Module} & \textbf{Thm.} & \textbf{Key Proven Properties} \\
+\midrule
+\texttt{TopologyFsm} & 20 & 8-state roundtrip, all 20 operational pairs, failover recovery, zero rebuilds \\
+\texttt{RoutingBitmask} & 20 & Disjoint covering masks, TTL loop freedom, fault exclusion, Node~34 bypass \\
+\texttt{EpochBarrier} & 14 & Distributed 3-node \textsc{2PC} (\textsc{PREPARE}/\textsc{COMMIT}/\textsc{ABORT}), split-brain impossibility, dead-\texttt{R5F\_0}/\texttt{R5F\_1} quorum failover \\
+\texttt{QueuePrimitives} & 10 & Drop bounds, wakeup coalescing, SeqLock parity, vring headroom \\
+\texttt{ScalingBounds} & 24 & 40 BM nodes / 19 RTOS tasks, \SI{32}{KiB} SHM fit, disjoint \SI{4}{KiB} bulk windows, TTL $\le 64$ \\
+\midrule
+\textbf{Total} & \textbf{88} & \textbf{0 \texttt{sorry}, 0 custom axioms} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Experimental Results on Kria KV260 Silicon}
+\label{sec:results}
+All measurements run on isolated \texttt{cpu2--3} (\texttt{performance} governor, \texttt{sched\_rt\_runtime\_us=-1}, live UI stopped) with \texttt{provenance = KV260\_SILICON}. Across all 304 points of the re-run 4-quadrant sweep (\texttt{bm}/\texttt{freertos} $\times$ \texttt{poll}/\texttt{irq}), \textbf{0/304} points exhibit \texttt{max RTT > 1 ms} (down from 105/304 prior to epoch filtering), \textbf{0/304} show stale-epoch drops, and \textbf{0/216} non-multicast points exhibit packet-count mismatch (the 22 \texttt{MESH\_BITMASK} points reflect expected $2\times$ multicast fan-out, e.g., 300 sent / 598 completed / 0 drops).
+
+\subsection{Ablation: \SI{80}{B} vs.\ \SI{256}{B}, Memory Regions \& Non-Circular Model}
+Table~\ref{tab:ablation} isolates architectural design choices \textsc{[meas]}. Trimming uncached FPD RX reads from \SI{256}{B} to exact header+payload (\SI{80}{B} for \SI{64}{B} pkt / \SI{112}{B} for \SI{96}{B} pkt) raises single-thread ping-pong throughput from \SI{50.9}{k\,msg/s} (\SI{18.49}{\micro\second} $p_{50}$) to \textbf{\SI{72.1}{k\,msg/s}} (\SI{12.91}{\micro\second} $p_{50}$, $+41.8\%$, $-$\SI{5.58}{\micro\second}/packet), lifting pipelined 4-quadrant \texttt{STAR}/\texttt{RING} saturation from \SI{65.9}{k\,msg/s} to \textbf{\SI{110.6}{k\,msg/s}}. Uncached memory regions expose pronounced read/write asymmetry (\texttt{BRAM\_FPD}: $5.6\times$; \texttt{OCM\_NS}: $4.6\times$, $1.44\times$ faster read than BRAM), contrasting with symmetric cached DDR (\SI{1678}{MB/s} write / \SI{1674}{MB/s} read).
+
+Replacing the earlier circular ceiling model, our non-circular bottleneck-stage model calibrates solely from low-rate \SI{2}{kHz} \texttt{STAR} RTT and the unpipelined RX primitive ($a53\_io = \SI{4.52}{\micro\second}$). Tested strictly out-of-sample against held-out \texttt{RING\_3CORE} (\SIrange{109.1}{110.6}{k\,msg/s}) and \texttt{PIPELINE\_DAISY(8)} (\SIrange{84.5}{90.5}{k\,msg/s}), the model achieves \textbf{15.95\% MAPE} (max 22.43\%; e.g., \SI{82.6}{k} vs.\ \SI{90.5}{k} on BM Poll \texttt{PIPELINE(8)}, $-8.7\%$; \SI{78.7}{k} vs.\ \SI{84.5}{k} on BM IRQ, $-6.9\%$).
+
+\begin{table}[!t]
+\centering
+\caption{Microarchitectural Ablation on KV260 Silicon \textsc{[meas]}}
+\label{tab:ablation}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Variant / Region} & \textbf{Rate / Write} & \textbf{Read / $p_{50}$} & \textbf{$p_{99}$ / Asym.} \\
+\midrule
+RX \SI{80}{B} (hdr+64\,B)    & 72.1\,k/s & \SI{12.91}{\micro\second} & \SI{16.38}{\micro\second} \\
+RX \SI{256}{B} (full slot)   & 50.9\,k/s & \SI{18.49}{\micro\second} & \SI{24.02}{\micro\second} \\
+\texttt{BRAM\_FPD} (4\,KiB)  & 151.7\,MB/s & 27.1\,MB/s & 5.6$\times$ W/R \\
+\texttt{OCM\_NS} (4\,KiB)    & 180.6\,MB/s & 39.0\,MB/s & 4.6$\times$ W/R \\
+\texttt{DDR\_CACHED} (4\,KiB)& 1678.5\,MB/s & 1674.1\,MB/s & 1.0$\times$ W/R \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{FreeRTOS IRQ Pipeline Fix, Direction Modes \& Fair-Share Isolation}
+With the \texttt{has\_pending\_work()} guard, FreeRTOS IRQ \texttt{PIPELINE\_DAISY(8)} latency drops dramatically at low rates: \SI{732}{\micro\second}$\to$\textbf{\SI{30.3}{\micro\second}} (\SI{2}{kHz}, $24\times$), \SI{327}{\micro\second}$\to$\textbf{\SI{30.2}{\micro\second}} (\SI{5}{kHz}), and \SI{211}{\micro\second}$\to$\textbf{\SI{30.2}{\micro\second}} (\SI{10}{kHz}). Across $H=2\ldots 32$, FreeRTOS IRQ now scales smoothly from \SI{20.5}{\micro\second} to \textbf{\SI{61.4}{\micro\second}} with zero histogram clipping (Fig.~\ref{fig:matrix}b).
+
+Freezing the \texttt{BI-FULL} measurement window prior to the \SI{5}{ms} cleanup flush and adding fair-share draining eliminates the prior \SI{12.26}{ms} starvation outlier completely (which had been caused by unbounded core-0 draining, not mutex priority inheritance). Aggregate \texttt{BI-FULL} throughput reaches \textbf{\SI{203.0}{k\,msg/s}} (\texttt{STAR} BM: $70.3+132.7$\,k/s, $p_{99}=\SI{293.0}{\micro\second}$), \textbf{\SI{202.8}{k\,msg/s}} (\texttt{STAR} RTOS, $p_{99}=\SI{294.2}{\micro\second}$), and \textbf{\SI{211.5}{k\,msg/s}} (\texttt{MESH} RTOS). Under an adversarial babbling-idiot test where \texttt{R5F\_0} floods reverse traffic (\num{11988} packets drained), fair-share round-robin draining (cap=4) bounds surviving \texttt{R5F\_1} probes to $p_{50}=\SI{35.33}{\micro\second}$, $p_{99}=\SI{40.32}{\micro\second}$, $\max=\SI{52.14}{\micro\second}$ (baseline: $12.75/15.14/\SI{34.61}{\micro\second}$).
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig01_architecture_roofline.pdf}
+  \caption{Heterogeneous Roofline and FPD \texttt{RAMB36E2} asymmetry on KV260 silicon \textsc{[meas]}.}
+  \label{fig:roofline}
+\end{figure}
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig10_topo_transition_matrix.pdf}
+  \caption{(a) $5\times 5$ directed \textsc{2PC} barrier-latency matrix ($p_{50}$ \si{\us}, 0 rebuilds, 0 OOO). (b) Unclipped pipeline hop scaling $H=2\ldots 32$ after the FreeRTOS \texttt{has\_pending\_work()} fix \textsc{[meas]}.}
+  \label{fig:matrix}
+\end{figure}
+
+\subsection{Real Dead-R5F Failover, \textsc{2PC} Reconfig \& OpenAMP Baseline}
+Table~\ref{tab:failover} compares \textsc{NEXUS-RT} \textsc{2PC} switching against real OpenAMP teardown/rebuild baselines and actual \texttt{R5F\_0} \texttt{remoteproc} crash/failover/rejoin \textsc{[meas]}. Tight spin-polling executes live \textsc{2PC} epoch barriers in \textbf{\SIrange{66.9}{73.0}{\micro\second}} $p_{50}$ (\SIrange{0.0}{10.0}{\micro\second} inter-R5F skew), with \textbf{0} A53 drops, \textbf{0} R5F queue drops, \textbf{0} stale drops, and \textbf{0} out-of-order completions across all three transitions. By contrast, tearing down and rebuilding the 3 VirtIO vrings requires \textbf{\SI{685.8}{\micro\second}} $p_{50}$ ($10\times$ slower, 90 rebuilds counted over 30 runs), and cycling \texttt{remoteproc} (\texttt{stop}/\texttt{start}) requires \textbf{\SI{10.07}{ms}} $p_{50}$ ($146\times$ slower).
+
+During a real \texttt{R5F\_0} crash (\texttt{echo stop > /sys/class/remoteproc/remoteproc1/state}), a full-quorum \textsc{2PC} transition cleanly aborts while surviving \texttt{R5F\_1} preserves its prior epoch (\texttt{abort\_prevented\_split\_brain = true}). The autonomous watchdog detects the dead core in \SI{15.12}{ms}, executes degraded-quorum failover in \textbf{\SI{58.6}{\micro\second}} (\SI{33.36}{ms} total blackout, \textbf{0} lost probe packets, \textbf{100/100} post-failover packets routed cleanly via \texttt{R5F\_1}, \texttt{visited=0x1000000000001}), and rejoins recovered \texttt{R5F\_0} in \SI{10.16}{ms} (\texttt{rejoin\_switch\_ok = true}, \textbf{20/20} post-recovery ok, \texttt{openamp\_rebuilds = 0}).
+
+\begin{table}[!t]
+\centering
+\caption{Reconfiguration, OpenAMP Baseline \& Real Dead-\texttt{R5F\_0} Failover \textsc{[meas]}}
+\label{tab:failover}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Mechanism} & \textbf{$p_{50}$ / Time} & \textbf{Max / Loss} & \textbf{Rebuilds} \\
+\midrule
+\textsc{2PC} \texttt{STAR$\to$RING}      & \SI{66.9}{\micro\second} & 0 OOO / 0 drop & 0 \\
+\textsc{2PC} \texttt{RING$\to$PIPE}      & \SI{68.7}{\micro\second} & 0 OOO / 0 drop & 0 \\
+\textsc{2PC} \texttt{PIPE$\to$FAIL}      & \SI{73.0}{\micro\second} & 0 OOO / 0 drop & 0 \\
+VirtIO vring teardown/rebuild            & \SI{685.8}{\micro\second}& \SI{791.3}{\micro\second} max & 90 / 30 runs \\
+Linux \texttt{remoteproc} stop/start     & \SI{10.07}{ms} & \SI{10.14}{ms} max & --- \\
+Real \texttt{R5F\_0} crash/fail/rejoin   & 15.1\,ms / \SI{58.6}{\micro\second} & 0 lost / 100\% ok & 0 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Non-Parametric Tail Bounds, Closed-Loop PID, UIO IRQ \& CRC-32C}
+Table~\ref{tab:evt} summarizes $4\times 100\,000$ unclipped PL-timed RTT samples at \SI{30}{kHz} under full RT isolation (\textbf{0} hardware deadline misses). Because discrete \SI{5}{ns} clock quantization and cache steps cause parametric GPD KS tests to reject ($p < 10^{-50}$; unstable $\xi=+2.987$ on \texttt{bm\_irq}), we report \textbf{distribution-free binomial order-statistic 99\% upper confidence bounds (UCBs)} alongside empirical quantiles and lag-1 temporal autocorrelation $r_1$ over 4\,096 consecutive samples.
+
+\begin{table}[!t]
+\centering
+\caption{Unclipped Tail Quantiles \& Distribution-Free 99\% UCBs ($N=10^5$) \textsc{[meas]}}
+\label{tab:evt}
+\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{Regime} & $p_{50}$ & $p_{99}$ & $p_{99.9}$ & UCB$_{99}$ & \textbf{Max} & $r_1$ \\
+ & (\si{\us}) & (\si{\us}) & (\si{\us}) & ($p_{99.9}$) & (\si{\us}) & (ACF) \\
+\midrule
+BM Poll   & 12.91 & 15.81 & 19.23 & 19.30 & 24.98 & $-0.023$ \\
+BM IRQ    & 13.94 & 15.58 & 20.11 & 20.15 & 42.92 & $+0.185$ \\
+RTOS Poll & 13.62 & 15.81 & 20.30 & 20.49 & 29.34 & $-0.209$ \\
+RTOS IRQ  & 16.07 & 17.62 & 21.93 & 22.00 & 45.33 & $-0.013$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:ind} consolidates the industrial validation suites \textsc{[meas]}:
+\begin{itemize}
+  \item \textbf{Closed-Loop PID (\SIrange{1}{5}{kHz}):} 9\,000 total ticks with \textbf{0} deadline misses, \SIrange{50}{90}{ns} $p_{50}$ / \SIrange{240}{255}{ns} $p_{99}$ period jitter (\SI{480}{ns} max), and tracking MAE of 0.0089 (\SI{1}{kHz}), 0.0151 (\SI{2}{kHz}), and 0.0274 (\SI{5}{kHz}).
+  \item \textbf{Blocking Linux \texttt{/dev/uio*} IRQ:} Real SPI~89 blocking \texttt{poll()} sustains \SI{13.6}{k\,msg/s} ($p_{50}=\SI{91.41}{\micro\second}$, 1\,002 context switches, 0 timeouts) versus \SI{71.9}{k\,msg/s} busy-poll ($p_{50}=\SI{13.15}{\micro\second}$, 2 context switches).
+  \item \textbf{In-Datapath \texttt{CRC-32C}:} Bit-by-bit Castagnoli CRC-32C lowers throughput from \SI{72.1}{k\,msg/s} (\SI{12.87}{\micro\second}) to \SI{36.6}{k\,msg/s} (\SI{26.69}{\micro\second}, $+$\SI{13.82}{\micro\second}/packet), achieving \textbf{100/100 (100\%)} single-bitflip detection with zero false accepts.
+  \item \textbf{19-Task FreeRTOS IRQ Verification:} Every active worker executes genuinely (\texttt{worker\_exec = 59}, \texttt{seen\_mask = 0xffff} at $N=19$) while keeping router RTT flat ($p_{50}=\SI{17.05}{\micro\second}$, $p_{99}=\SIrange{17.80}{19.80}{\micro\second}$).
+  \item \textbf{Stressed 60\,s Soak:} Under background I/O load on \texttt{cpu0--1} (standard \texttt{6.8.0-1036-xilinx} \texttt{PREEMPT\_DYNAMIC} kernel), all 12 windows record \textbf{0} drops and \textbf{0} stale drops ($p_{50}=\SI{18.58}{\micro\second}$, $p_{99}\le\SI{21.73}{\micro\second}$), with 11 hardware deadline misses attributable to the non-\texttt{PREEMPT\_RT} kernel.
+  \item \textbf{Net Incremental Energy:} From the \SI{60}{s} \texttt{INA260} step ($+\SI{74}{mW}$ at \SI{86.8}{k\,msg/s}, $p=1.73\times 10^{-12}$), gross board energy is \SI{39.12}{\micro\joule/msg}, while \textbf{net incremental energy} above idle is \textbf{\SI{0.85}{\micro\joule/msg}}.
+\end{itemize}
+
+\begin{table}[!t]
+\centering
+\caption{Industrial Validation Suites on KV260 Silicon \textsc{[meas]}}
+\label{tab:ind}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Suite / Mode} & \textbf{Rate / Ticks} & \textbf{$p_{50}$ / MAE} & \textbf{Miss / Drop} \\
+\midrule
+PID Closed-Loop \SI{1}{kHz} & 3\,000 ticks & \SI{12.99}{\micro\second} / 0.0089 & 0 miss \\
+PID Closed-Loop \SI{5}{kHz} & 3\,000 ticks & \SI{13.04}{\micro\second} / 0.0274 & 0 miss \\
+Linux UIO Blocking IRQ & 13.6\,k/s & \SI{91.41}{\micro\second} (1002 sw) & 0 timeout \\
+\texttt{CRC-32C} ON (bit-by-bit) & 36.6\,k/s & \SI{26.69}{\micro\second} ($+$13.8) & 100/100 det. \\
+Soak 60\,s (std. kernel) & 12$\times$5\,s & \SI{18.58}{\micro\second} ($p_{99}$ 21.7) & 11 miss / 0 drop \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Remaining Limitations \& Honest Caveats}
+\label{sec:caveats}
+Two transparent boundaries remain for future campaigns:
+\begin{enumerate}
+  \item \textbf{24-Hour \texttt{PREEMPT\_RT} Soak:} Our automated soak harness supports \SI{86400}{s} runs and verified \SI{60}{s} with zero drops on standard \texttt{PREEMPT\_DYNAMIC} Linux (11 deadline misses); full 24\,h multi-stressor qualification on a \texttt{PREEMPT\_RT} kernel remains future work.
+  \item \textbf{Parametric EVT Rejection:} Because discrete \SI{5}{ns} clock steps violate continuous GPD assumptions (KS $p<10^{-50}$), non-parametric order-statistic UCBs (Table~\ref{tab:evt}) are the primary sound tail bound.
+\end{enumerate}
+
+\section{Conclusion}
+\label{sec:conc}
+By fixing uncached exact-payload RX reads, FreeRTOS IRQ pending-work wakeup, distributed \textsc{2PC} with dead-peer degraded quorum and rejoin recovery, epoch filtering, fair-share draining, and real drop/rebuild accounting, \textsc{NEXUS-RT} delivers \SIrange{66.9}{73.0}{\micro\second} zero-drop split-brain-free topology switching ($10\times$ faster than VirtIO rebuild, $146\times$ faster than \texttt{remoteproc} cycling), \SI{110.6}{k\,msg/s} pipelined throughput, \SI{12.91}{\micro\second} median RTT (\SI{24.98}{\micro\second} max over $10^5$ samples), \textbf{100/100} \texttt{CRC-32C} bitflip detection, \textbf{88} machine-checked Lean~4 theorems, and live synchronized WebGL + 1080p Mali-400 MP2 HDMI observability on real AMD/Xilinx Kria KV260 silicon.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

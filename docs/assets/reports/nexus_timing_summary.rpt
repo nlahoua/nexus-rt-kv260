@@ -1,0 +1,1071 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
+| Date              : Sat Dec 26 15:42:22 2026
+| Host              : BOOK-1D2S707GFB running 64-bit major release  (build 9200)
+| Command           : report_timing_summary -delay_type max -report_unconstrained -check_timing_verbose -max_paths 10 -file C:/Users/LahouagueNizar/workspace/20261226_Architecture_Benchmark/docs/assets/reports/nexus_timing_summary.rpt
+| Design            : nexus_bd_wrapper
+| Device            : xck26-sfvc784
+| Speed File        : -2LV  PRODUCTION 1.31 12-08-2025
+| Design State      : Routed
+| Temperature Grade : C
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+No report available as report_methodology has not been run prior. Run report_methodology on the current design for the summary of methodology violations.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (0)
+6. checking no_output_delay (0)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (0)
+------------------------------
+ There are 0 input ports with no input delay specified.
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (0)
+-------------------------------
+ There are 0 ports with no output delay specified.
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+      0.138        0.000                      0                22642        1.000        0.000                       0                  7664  
+
+
+All user specified timing constraints are met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock     Waveform(ns)         Period(ns)      Frequency(MHz)
+-----     ------------         ----------      --------------
+clk_pl_0  {0.000 2.500}        5.000           200.000         
+clk_pl_1  {0.000 5.000}        10.000          100.000         
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----             -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+clk_pl_0            0.138        0.000                      0                22642        1.000        0.000                       0                  7664  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints  
+----------    ----------    --------          -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| User Ignored Path Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock    
+----------    ----------    --------    
+(none)                      clk_pl_0      
+
+
+------------------------------------------------------------------------------------------------
+| Unconstrained Path Table
+| ------------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock    
+----------    ----------    --------    
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clk_pl_0
+  To Clock:  clk_pl_0
+
+Setup :            0  Failing Endpoints,  Worst Slack        0.138ns,  Total Violation        0.000ns
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+PW    :            0  Failing Endpoints,  Worst Slack        1.000ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.138ns  (required time - arrival time)
+  Source:                 nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP2ACLK
+                            (rising edge-triggered cell PS8 clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[1][31]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk_pl_0 rise@5.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        4.783ns  (logic 2.046ns (42.775%)  route 2.737ns (57.225%))
+  Logic Levels:           9  (CARRY8=6 LUT2=1 LUT3=1 LUT4=1)
+  Clock Path Skew:        0.006ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.228ns = ( 7.228 - 5.000 ) 
+    Source Clock Delay      (SCD):    2.339ns
+    Clock Pessimism Removal (CPR):    0.117ns
+  Clock Uncertainty:      0.129ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.248ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.072ns (routing 0.768ns, distribution 1.304ns)
+  Clock Net Delay (Destination): 2.012ns (routing 0.702ns, distribution 1.310ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    nexus_bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=7664, routed)        2.072     2.339    nexus_bd_i/zynq_ultra_ps_e_0/inst/pl_clk0
+    PS8_X0Y0             PS8                                          r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP2ACLK
+  -------------------------------------------------------------------    -------------------
+    PS8_X0Y0             PS8 (Prop_PS8_MAXIGP2ACLK_MAXIGP2WDATA[1])
+                                                      0.740     3.079 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP2WDATA[1]
+                         net (fo=90, routed)          1.948     5.027    nexus_bd_i/nexus_prof_0/inst/s_axi_lpd_wdata[1]
+    SLICE_X24Y144        LUT4 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.189     5.216 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd[3][31]_i_217/O
+                         net (fo=1, routed)           0.017     5.233    nexus_bd_i/nexus_prof_0/inst/ps1_absd[3][31]_i_217_n_0
+    SLICE_X24Y144        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.281     5.514 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_161/CO[7]
+                         net (fo=1, routed)           0.030     5.544    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_161_n_0
+    SLICE_X24Y145        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.073     5.617 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_94/CO[7]
+                         net (fo=31, routed)          0.391     6.008    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_94_n_0
+    SLICE_X23Y142        LUT2 (Prop_A5LUT_SLICEL_I0_O)
+                                                      0.092     6.100 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd[3][7]_i_27/O
+                         net (fo=1, routed)           0.000     6.100    nexus_bd_i/nexus_prof_0/inst/ps1_absd[3][7]_i_27_n_0
+    SLICE_X23Y142        CARRY8 (Prop_CARRY8_SLICEL_DI[0]_CO[7])
+                                                      0.233     6.333 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][7]_i_3/CO[7]
+                         net (fo=1, routed)           0.030     6.363    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][7]_i_3_n_0
+    SLICE_X23Y143        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.065     6.428 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][15]_i_3/CO[7]
+                         net (fo=1, routed)           0.030     6.458    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][15]_i_3_n_0
+    SLICE_X23Y144        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.065     6.523 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][23]_i_3/CO[7]
+                         net (fo=1, routed)           0.030     6.553    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][23]_i_3_n_0
+    SLICE_X23Y145        CARRY8 (Prop_CARRY8_SLICEL_CI_O[7])
+                                                      0.171     6.724 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_7/O[7]
+                         net (fo=4, routed)           0.195     6.919    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_7_n_8
+    SLICE_X23Y146        LUT3 (Prop_G6LUT_SLICEL_I0_O)
+                                                      0.137     7.056 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd[1][31]_i_2/O
+                         net (fo=1, routed)           0.066     7.122    nexus_bd_i/nexus_prof_0/inst/ps1_absd[1][31]_i_2_n_0
+    SLICE_X23Y146        FDRE                                         r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[1][31]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      5.000     5.000 r  
+    PS8_X0Y0             PS8                          0.000     5.000 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     5.181    nexus_bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     5.216 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=7664, routed)        2.012     7.228    nexus_bd_i/nexus_prof_0/inst/clk
+    SLICE_X23Y146        FDRE                                         r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[1][31]/C
+                         clock pessimism              0.117     7.345    
+                         clock uncertainty           -0.129     7.216    
+    SLICE_X23Y146        FDRE (Setup_GFF_SLICEL_C_D)
+                                                      0.044     7.260    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[1][31]
+  -------------------------------------------------------------------
+                         required time                          7.260    
+                         arrival time                          -7.122    
+  -------------------------------------------------------------------
+                         slack                                  0.138    
+
+Slack (MET) :             0.140ns  (required time - arrival time)
+  Source:                 nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP2ACLK
+                            (rising edge-triggered cell PS8 clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[1][30]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk_pl_0 rise@5.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        4.781ns  (logic 2.082ns (43.547%)  route 2.699ns (56.453%))
+  Logic Levels:           9  (CARRY8=6 LUT2=1 LUT3=1 LUT4=1)
+  Clock Path Skew:        0.006ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.228ns = ( 7.228 - 5.000 ) 
+    Source Clock Delay      (SCD):    2.339ns
+    Clock Pessimism Removal (CPR):    0.117ns
+  Clock Uncertainty:      0.129ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.248ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.072ns (routing 0.768ns, distribution 1.304ns)
+  Clock Net Delay (Destination): 2.012ns (routing 0.702ns, distribution 1.310ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    nexus_bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=7664, routed)        2.072     2.339    nexus_bd_i/zynq_ultra_ps_e_0/inst/pl_clk0
+    PS8_X0Y0             PS8                                          r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP2ACLK
+  -------------------------------------------------------------------    -------------------
+    PS8_X0Y0             PS8 (Prop_PS8_MAXIGP2ACLK_MAXIGP2WDATA[1])
+                                                      0.740     3.079 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP2WDATA[1]
+                         net (fo=90, routed)          1.948     5.027    nexus_bd_i/nexus_prof_0/inst/s_axi_lpd_wdata[1]
+    SLICE_X24Y144        LUT4 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.189     5.216 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd[3][31]_i_217/O
+                         net (fo=1, routed)           0.017     5.233    nexus_bd_i/nexus_prof_0/inst/ps1_absd[3][31]_i_217_n_0
+    SLICE_X24Y144        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.281     5.514 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_161/CO[7]
+                         net (fo=1, routed)           0.030     5.544    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_161_n_0
+    SLICE_X24Y145        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.073     5.617 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_94/CO[7]
+                         net (fo=31, routed)          0.391     6.008    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_94_n_0
+    SLICE_X23Y142        LUT2 (Prop_A5LUT_SLICEL_I0_O)
+                                                      0.092     6.100 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd[3][7]_i_27/O
+                         net (fo=1, routed)           0.000     6.100    nexus_bd_i/nexus_prof_0/inst/ps1_absd[3][7]_i_27_n_0
+    SLICE_X23Y142        CARRY8 (Prop_CARRY8_SLICEL_DI[0]_CO[7])
+                                                      0.233     6.333 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][7]_i_3/CO[7]
+                         net (fo=1, routed)           0.030     6.363    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][7]_i_3_n_0
+    SLICE_X23Y143        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.065     6.428 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][15]_i_3/CO[7]
+                         net (fo=1, routed)           0.030     6.458    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][15]_i_3_n_0
+    SLICE_X23Y144        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.065     6.523 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][23]_i_3/CO[7]
+                         net (fo=1, routed)           0.030     6.553    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][23]_i_3_n_0
+    SLICE_X23Y145        CARRY8 (Prop_CARRY8_SLICEL_CI_O[6])
+                                                      0.157     6.710 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_7/O[6]
+                         net (fo=4, routed)           0.160     6.870    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_7_n_9
+    SLICE_X23Y146        LUT3 (Prop_E6LUT_SLICEL_I0_O)
+                                                      0.187     7.057 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd[1][30]_i_1/O
+                         net (fo=1, routed)           0.063     7.120    nexus_bd_i/nexus_prof_0/inst/ps1_absd[1][30]_i_1_n_0
+    SLICE_X23Y146        FDRE                                         r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[1][30]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      5.000     5.000 r  
+    PS8_X0Y0             PS8                          0.000     5.000 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     5.181    nexus_bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     5.216 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=7664, routed)        2.012     7.228    nexus_bd_i/nexus_prof_0/inst/clk
+    SLICE_X23Y146        FDRE                                         r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[1][30]/C
+                         clock pessimism              0.117     7.345    
+                         clock uncertainty           -0.129     7.216    
+    SLICE_X23Y146        FDRE (Setup_EFF_SLICEL_C_D)
+                                                      0.044     7.260    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[1][30]
+  -------------------------------------------------------------------
+                         required time                          7.260    
+                         arrival time                          -7.120    
+  -------------------------------------------------------------------
+                         slack                                  0.140    
+
+Slack (MET) :             0.150ns  (required time - arrival time)
+  Source:                 nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP2ACLK
+                            (rising edge-triggered cell PS8 clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[1][26]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk_pl_0 rise@5.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        4.769ns  (logic 2.054ns (43.069%)  route 2.715ns (56.931%))
+  Logic Levels:           9  (CARRY8=6 LUT2=1 LUT3=1 LUT4=1)
+  Clock Path Skew:        0.004ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.226ns = ( 7.226 - 5.000 ) 
+    Source Clock Delay      (SCD):    2.339ns
+    Clock Pessimism Removal (CPR):    0.117ns
+  Clock Uncertainty:      0.129ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.248ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.072ns (routing 0.768ns, distribution 1.304ns)
+  Clock Net Delay (Destination): 2.010ns (routing 0.702ns, distribution 1.308ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    nexus_bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=7664, routed)        2.072     2.339    nexus_bd_i/zynq_ultra_ps_e_0/inst/pl_clk0
+    PS8_X0Y0             PS8                                          r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP2ACLK
+  -------------------------------------------------------------------    -------------------
+    PS8_X0Y0             PS8 (Prop_PS8_MAXIGP2ACLK_MAXIGP2WDATA[1])
+                                                      0.740     3.079 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP2WDATA[1]
+                         net (fo=90, routed)          1.948     5.027    nexus_bd_i/nexus_prof_0/inst/s_axi_lpd_wdata[1]
+    SLICE_X24Y144        LUT4 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.189     5.216 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd[3][31]_i_217/O
+                         net (fo=1, routed)           0.017     5.233    nexus_bd_i/nexus_prof_0/inst/ps1_absd[3][31]_i_217_n_0
+    SLICE_X24Y144        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.281     5.514 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_161/CO[7]
+                         net (fo=1, routed)           0.030     5.544    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_161_n_0
+    SLICE_X24Y145        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.073     5.617 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_94/CO[7]
+                         net (fo=31, routed)          0.391     6.008    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_94_n_0
+    SLICE_X23Y142        LUT2 (Prop_A5LUT_SLICEL_I0_O)
+                                                      0.092     6.100 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd[3][7]_i_27/O
+                         net (fo=1, routed)           0.000     6.100    nexus_bd_i/nexus_prof_0/inst/ps1_absd[3][7]_i_27_n_0
+    SLICE_X23Y142        CARRY8 (Prop_CARRY8_SLICEL_DI[0]_CO[7])
+                                                      0.233     6.333 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][7]_i_3/CO[7]
+                         net (fo=1, routed)           0.030     6.363    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][7]_i_3_n_0
+    SLICE_X23Y143        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.065     6.428 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][15]_i_3/CO[7]
+                         net (fo=1, routed)           0.030     6.458    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][15]_i_3_n_0
+    SLICE_X23Y144        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.065     6.523 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][23]_i_3/CO[7]
+                         net (fo=1, routed)           0.030     6.553    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][23]_i_3_n_0
+    SLICE_X23Y145        CARRY8 (Prop_CARRY8_SLICEL_CI_O[2])
+                                                      0.093     6.646 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_7/O[2]
+                         net (fo=4, routed)           0.176     6.822    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_7_n_13
+    SLICE_X23Y148        LUT3 (Prop_E6LUT_SLICEL_I0_O)
+                                                      0.223     7.045 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd[1][26]_i_1/O
+                         net (fo=1, routed)           0.063     7.108    nexus_bd_i/nexus_prof_0/inst/ps1_absd[1][26]_i_1_n_0
+    SLICE_X23Y148        FDRE                                         r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[1][26]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      5.000     5.000 r  
+    PS8_X0Y0             PS8                          0.000     5.000 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     5.181    nexus_bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     5.216 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=7664, routed)        2.010     7.226    nexus_bd_i/nexus_prof_0/inst/clk
+    SLICE_X23Y148        FDRE                                         r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[1][26]/C
+                         clock pessimism              0.117     7.343    
+                         clock uncertainty           -0.129     7.214    
+    SLICE_X23Y148        FDRE (Setup_EFF_SLICEL_C_D)
+                                                      0.044     7.258    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[1][26]
+  -------------------------------------------------------------------
+                         required time                          7.258    
+                         arrival time                          -7.108    
+  -------------------------------------------------------------------
+                         slack                                  0.150    
+
+Slack (MET) :             0.152ns  (required time - arrival time)
+  Source:                 nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP0ACLK
+                            (rising edge-triggered cell PS8 clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            nexus_bd_i/nexus_bram_ch1/inst/u_bram/xpm_memory_base_inst/gen_wr_a.gen_byte_narrow.for_mem_cols[1].mem_reg_3_bram_0/DINBDIN[3]
+                            (rising edge-triggered cell RAMB36E2 clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk_pl_0 rise@5.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        4.480ns  (logic 0.565ns (12.612%)  route 3.915ns (87.388%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.171ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.341ns = ( 7.341 - 5.000 ) 
+    Source Clock Delay      (SCD):    2.287ns
+    Clock Pessimism Removal (CPR):    0.117ns
+  Clock Uncertainty:      0.129ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.248ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.020ns (routing 0.768ns, distribution 1.252ns)
+  Clock Net Delay (Destination): 2.125ns (routing 0.702ns, distribution 1.423ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    nexus_bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=7664, routed)        2.020     2.287    nexus_bd_i/zynq_ultra_ps_e_0/inst/pl_clk0
+    PS8_X0Y0             PS8                                          r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP0ACLK
+  -------------------------------------------------------------------    -------------------
+    PS8_X0Y0             PS8 (Prop_PS8_MAXIGP0ACLK_MAXIGP0WDATA[27])
+                                                      0.565     2.852 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP0WDATA[27]
+                         net (fo=75, routed)          3.915     6.767    nexus_bd_i/nexus_bram_ch1/inst/u_bram/xpm_memory_base_inst/dina[27]
+    RAMB36_X0Y36         RAMB36E2                                     r  nexus_bd_i/nexus_bram_ch1/inst/u_bram/xpm_memory_base_inst/gen_wr_a.gen_byte_narrow.for_mem_cols[1].mem_reg_3_bram_0/DINBDIN[3]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      5.000     5.000 r  
+    PS8_X0Y0             PS8                          0.000     5.000 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     5.181    nexus_bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     5.216 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=7664, routed)        2.125     7.341    nexus_bd_i/nexus_bram_ch1/inst/u_bram/xpm_memory_base_inst/clka
+    RAMB36_X0Y36         RAMB36E2                                     r  nexus_bd_i/nexus_bram_ch1/inst/u_bram/xpm_memory_base_inst/gen_wr_a.gen_byte_narrow.for_mem_cols[1].mem_reg_3_bram_0/CLKBWRCLK
+                         clock pessimism              0.117     7.458    
+                         clock uncertainty           -0.129     7.329    
+    RAMB36_X0Y36         RAMB36E2 (Setup_RAMB36E2_RAMB36_CLKBWRCLK_DINBDIN[3])
+                                                     -0.410     6.919    nexus_bd_i/nexus_bram_ch1/inst/u_bram/xpm_memory_base_inst/gen_wr_a.gen_byte_narrow.for_mem_cols[1].mem_reg_3_bram_0
+  -------------------------------------------------------------------
+                         required time                          6.919    
+                         arrival time                          -6.767    
+  -------------------------------------------------------------------
+                         slack                                  0.152    
+
+Slack (MET) :             0.164ns  (required time - arrival time)
+  Source:                 nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP2ACLK
+                            (rising edge-triggered cell PS8 clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[0][31]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk_pl_0 rise@5.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        4.754ns  (logic 2.061ns (43.352%)  route 2.693ns (56.648%))
+  Logic Levels:           9  (CARRY8=6 LUT2=1 LUT3=1 LUT4=1)
+  Clock Path Skew:        0.003ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.225ns = ( 7.225 - 5.000 ) 
+    Source Clock Delay      (SCD):    2.339ns
+    Clock Pessimism Removal (CPR):    0.117ns
+  Clock Uncertainty:      0.129ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.248ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.072ns (routing 0.768ns, distribution 1.304ns)
+  Clock Net Delay (Destination): 2.009ns (routing 0.702ns, distribution 1.307ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    nexus_bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=7664, routed)        2.072     2.339    nexus_bd_i/zynq_ultra_ps_e_0/inst/pl_clk0
+    PS8_X0Y0             PS8                                          r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP2ACLK
+  -------------------------------------------------------------------    -------------------
+    PS8_X0Y0             PS8 (Prop_PS8_MAXIGP2ACLK_MAXIGP2WDATA[1])
+                                                      0.740     3.079 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP2WDATA[1]
+                         net (fo=90, routed)          1.948     5.027    nexus_bd_i/nexus_prof_0/inst/s_axi_lpd_wdata[1]
+    SLICE_X24Y144        LUT4 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.189     5.216 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd[3][31]_i_217/O
+                         net (fo=1, routed)           0.017     5.233    nexus_bd_i/nexus_prof_0/inst/ps1_absd[3][31]_i_217_n_0
+    SLICE_X24Y144        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.281     5.514 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_161/CO[7]
+                         net (fo=1, routed)           0.030     5.544    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_161_n_0
+    SLICE_X24Y145        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.073     5.617 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_94/CO[7]
+                         net (fo=31, routed)          0.391     6.008    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_94_n_0
+    SLICE_X23Y142        LUT2 (Prop_A5LUT_SLICEL_I0_O)
+                                                      0.092     6.100 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd[3][7]_i_27/O
+                         net (fo=1, routed)           0.000     6.100    nexus_bd_i/nexus_prof_0/inst/ps1_absd[3][7]_i_27_n_0
+    SLICE_X23Y142        CARRY8 (Prop_CARRY8_SLICEL_DI[0]_CO[7])
+                                                      0.233     6.333 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][7]_i_3/CO[7]
+                         net (fo=1, routed)           0.030     6.363    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][7]_i_3_n_0
+    SLICE_X23Y143        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.065     6.428 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][15]_i_3/CO[7]
+                         net (fo=1, routed)           0.030     6.458    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][15]_i_3_n_0
+    SLICE_X23Y144        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.065     6.523 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][23]_i_3/CO[7]
+                         net (fo=1, routed)           0.030     6.553    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][23]_i_3_n_0
+    SLICE_X23Y145        CARRY8 (Prop_CARRY8_SLICEL_CI_O[7])
+                                                      0.171     6.724 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_7/O[7]
+                         net (fo=4, routed)           0.150     6.874    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_7_n_8
+    SLICE_X23Y146        LUT3 (Prop_D6LUT_SLICEL_I2_O)
+                                                      0.152     7.026 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd[0][31]_i_2/O
+                         net (fo=1, routed)           0.067     7.093    nexus_bd_i/nexus_prof_0/inst/ps1_absd__0[31]
+    SLICE_X23Y146        FDRE                                         r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[0][31]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      5.000     5.000 r  
+    PS8_X0Y0             PS8                          0.000     5.000 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     5.181    nexus_bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     5.216 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=7664, routed)        2.009     7.225    nexus_bd_i/nexus_prof_0/inst/clk
+    SLICE_X23Y146        FDRE                                         r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[0][31]/C
+                         clock pessimism              0.117     7.342    
+                         clock uncertainty           -0.129     7.213    
+    SLICE_X23Y146        FDRE (Setup_DFF_SLICEL_C_D)
+                                                      0.044     7.257    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[0][31]
+  -------------------------------------------------------------------
+                         required time                          7.257    
+                         arrival time                          -7.093    
+  -------------------------------------------------------------------
+                         slack                                  0.164    
+
+Slack (MET) :             0.170ns  (required time - arrival time)
+  Source:                 nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP0ACLK
+                            (rising edge-triggered cell PS8 clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            nexus_bd_i/nexus_prof_0/inst/db_src_r5f1_reg[26]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk_pl_0 rise@5.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        4.753ns  (logic 0.701ns (14.748%)  route 4.052ns (85.252%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.180ns = ( 7.180 - 5.000 ) 
+    Source Clock Delay      (SCD):    2.287ns
+    Clock Pessimism Removal (CPR):    0.117ns
+  Clock Uncertainty:      0.129ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.248ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.020ns (routing 0.768ns, distribution 1.252ns)
+  Clock Net Delay (Destination): 1.964ns (routing 0.702ns, distribution 1.262ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    nexus_bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=7664, routed)        2.020     2.287    nexus_bd_i/zynq_ultra_ps_e_0/inst/pl_clk0
+    PS8_X0Y0             PS8                                          r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP0ACLK
+  -------------------------------------------------------------------    -------------------
+    PS8_X0Y0             PS8 (Prop_PS8_MAXIGP0ACLK_MAXIGP0WDATA[26])
+                                                      0.619     2.906 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP0WDATA[26]
+                         net (fo=75, routed)          3.971     6.877    nexus_bd_i/nexus_prof_0/inst/s_axi_fpd_wdata[26]
+    SLICE_X13Y204        LUT6 (Prop_B6LUT_SLICEM_I4_O)
+                                                      0.082     6.959 r  nexus_bd_i/nexus_prof_0/inst/db_src_r5f1[26]_i_1/O
+                         net (fo=1, routed)           0.081     7.040    nexus_bd_i/nexus_prof_0/inst/next_db12_out[26]
+    SLICE_X13Y204        FDRE                                         r  nexus_bd_i/nexus_prof_0/inst/db_src_r5f1_reg[26]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      5.000     5.000 r  
+    PS8_X0Y0             PS8                          0.000     5.000 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     5.181    nexus_bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     5.216 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=7664, routed)        1.964     7.180    nexus_bd_i/nexus_prof_0/inst/clk
+    SLICE_X13Y204        FDRE                                         r  nexus_bd_i/nexus_prof_0/inst/db_src_r5f1_reg[26]/C
+                         clock pessimism              0.117     7.297    
+                         clock uncertainty           -0.129     7.168    
+    SLICE_X13Y204        FDRE (Setup_BFF_SLICEM_C_D)
+                                                      0.043     7.211    nexus_bd_i/nexus_prof_0/inst/db_src_r5f1_reg[26]
+  -------------------------------------------------------------------
+                         required time                          7.211    
+                         arrival time                          -7.040    
+  -------------------------------------------------------------------
+                         slack                                  0.170    
+
+Slack (MET) :             0.173ns  (required time - arrival time)
+  Source:                 nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP2ACLK
+                            (rising edge-triggered cell PS8 clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][30]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk_pl_0 rise@5.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        4.750ns  (logic 2.087ns (43.937%)  route 2.663ns (56.063%))
+  Logic Levels:           9  (CARRY8=6 LUT2=1 LUT3=1 LUT4=1)
+  Clock Path Skew:        0.006ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.228ns = ( 7.228 - 5.000 ) 
+    Source Clock Delay      (SCD):    2.339ns
+    Clock Pessimism Removal (CPR):    0.117ns
+  Clock Uncertainty:      0.129ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.248ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.072ns (routing 0.768ns, distribution 1.304ns)
+  Clock Net Delay (Destination): 2.012ns (routing 0.702ns, distribution 1.310ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    nexus_bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=7664, routed)        2.072     2.339    nexus_bd_i/zynq_ultra_ps_e_0/inst/pl_clk0
+    PS8_X0Y0             PS8                                          r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP2ACLK
+  -------------------------------------------------------------------    -------------------
+    PS8_X0Y0             PS8 (Prop_PS8_MAXIGP2ACLK_MAXIGP2WDATA[1])
+                                                      0.740     3.079 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP2WDATA[1]
+                         net (fo=90, routed)          1.948     5.027    nexus_bd_i/nexus_prof_0/inst/s_axi_lpd_wdata[1]
+    SLICE_X24Y144        LUT4 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.189     5.216 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd[3][31]_i_217/O
+                         net (fo=1, routed)           0.017     5.233    nexus_bd_i/nexus_prof_0/inst/ps1_absd[3][31]_i_217_n_0
+    SLICE_X24Y144        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.281     5.514 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_161/CO[7]
+                         net (fo=1, routed)           0.030     5.544    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_161_n_0
+    SLICE_X24Y145        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.073     5.617 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_94/CO[7]
+                         net (fo=31, routed)          0.391     6.008    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_94_n_0
+    SLICE_X23Y142        LUT2 (Prop_A5LUT_SLICEL_I0_O)
+                                                      0.092     6.100 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd[3][7]_i_27/O
+                         net (fo=1, routed)           0.000     6.100    nexus_bd_i/nexus_prof_0/inst/ps1_absd[3][7]_i_27_n_0
+    SLICE_X23Y142        CARRY8 (Prop_CARRY8_SLICEL_DI[0]_CO[7])
+                                                      0.233     6.333 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][7]_i_3/CO[7]
+                         net (fo=1, routed)           0.030     6.363    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][7]_i_3_n_0
+    SLICE_X23Y143        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.065     6.428 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][15]_i_3/CO[7]
+                         net (fo=1, routed)           0.030     6.458    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][15]_i_3_n_0
+    SLICE_X23Y144        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.065     6.523 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][23]_i_3/CO[7]
+                         net (fo=1, routed)           0.030     6.553    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][23]_i_3_n_0
+    SLICE_X23Y145        CARRY8 (Prop_CARRY8_SLICEL_CI_O[6])
+                                                      0.157     6.710 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_7/O[6]
+                         net (fo=4, routed)           0.160     6.870    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_7_n_9
+    SLICE_X23Y146        LUT3 (Prop_E5LUT_SLICEL_I2_O)
+                                                      0.192     7.062 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd[3][30]_i_1/O
+                         net (fo=1, routed)           0.027     7.089    nexus_bd_i/nexus_prof_0/inst/ps1_absd[3][30]_i_1_n_0
+    SLICE_X23Y146        FDRE                                         r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][30]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      5.000     5.000 r  
+    PS8_X0Y0             PS8                          0.000     5.000 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     5.181    nexus_bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     5.216 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=7664, routed)        2.012     7.228    nexus_bd_i/nexus_prof_0/inst/clk
+    SLICE_X23Y146        FDRE                                         r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][30]/C
+                         clock pessimism              0.117     7.345    
+                         clock uncertainty           -0.129     7.216    
+    SLICE_X23Y146        FDRE (Setup_EFF2_SLICEL_C_D)
+                                                      0.046     7.262    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][30]
+  -------------------------------------------------------------------
+                         required time                          7.262    
+                         arrival time                          -7.089    
+  -------------------------------------------------------------------
+                         slack                                  0.173    
+
+Slack (MET) :             0.178ns  (required time - arrival time)
+  Source:                 nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP0ACLK
+                            (rising edge-triggered cell PS8 clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            nexus_bd_i/nexus_bram_ch1/inst/u_bram/xpm_memory_base_inst/gen_wr_a.gen_byte_narrow.for_mem_cols[1].mem_reg_3_bram_1/DINBDIN[3]
+                            (rising edge-triggered cell RAMB36E2 clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk_pl_0 rise@5.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        4.452ns  (logic 0.565ns (12.692%)  route 3.887ns (87.308%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.169ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.339ns = ( 7.339 - 5.000 ) 
+    Source Clock Delay      (SCD):    2.287ns
+    Clock Pessimism Removal (CPR):    0.117ns
+  Clock Uncertainty:      0.129ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.248ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.020ns (routing 0.768ns, distribution 1.252ns)
+  Clock Net Delay (Destination): 2.123ns (routing 0.702ns, distribution 1.421ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    nexus_bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=7664, routed)        2.020     2.287    nexus_bd_i/zynq_ultra_ps_e_0/inst/pl_clk0
+    PS8_X0Y0             PS8                                          r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP0ACLK
+  -------------------------------------------------------------------    -------------------
+    PS8_X0Y0             PS8 (Prop_PS8_MAXIGP0ACLK_MAXIGP0WDATA[27])
+                                                      0.565     2.852 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP0WDATA[27]
+                         net (fo=75, routed)          3.887     6.739    nexus_bd_i/nexus_bram_ch1/inst/u_bram/xpm_memory_base_inst/dina[27]
+    RAMB36_X0Y37         RAMB36E2                                     r  nexus_bd_i/nexus_bram_ch1/inst/u_bram/xpm_memory_base_inst/gen_wr_a.gen_byte_narrow.for_mem_cols[1].mem_reg_3_bram_1/DINBDIN[3]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      5.000     5.000 r  
+    PS8_X0Y0             PS8                          0.000     5.000 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     5.181    nexus_bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     5.216 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=7664, routed)        2.123     7.339    nexus_bd_i/nexus_bram_ch1/inst/u_bram/xpm_memory_base_inst/clka
+    RAMB36_X0Y37         RAMB36E2                                     r  nexus_bd_i/nexus_bram_ch1/inst/u_bram/xpm_memory_base_inst/gen_wr_a.gen_byte_narrow.for_mem_cols[1].mem_reg_3_bram_1/CLKBWRCLK
+                         clock pessimism              0.117     7.456    
+                         clock uncertainty           -0.129     7.327    
+    RAMB36_X0Y37         RAMB36E2 (Setup_RAMB36E2_RAMB36_CLKBWRCLK_DINBDIN[3])
+                                                     -0.410     6.917    nexus_bd_i/nexus_bram_ch1/inst/u_bram/xpm_memory_base_inst/gen_wr_a.gen_byte_narrow.for_mem_cols[1].mem_reg_3_bram_1
+  -------------------------------------------------------------------
+                         required time                          6.917    
+                         arrival time                          -6.739    
+  -------------------------------------------------------------------
+                         slack                                  0.178    
+
+Slack (MET) :             0.182ns  (required time - arrival time)
+  Source:                 nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP2ACLK
+                            (rising edge-triggered cell PS8 clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk_pl_0 rise@5.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        4.741ns  (logic 2.045ns (43.133%)  route 2.696ns (56.867%))
+  Logic Levels:           9  (CARRY8=6 LUT2=1 LUT3=1 LUT4=1)
+  Clock Path Skew:        0.006ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.228ns = ( 7.228 - 5.000 ) 
+    Source Clock Delay      (SCD):    2.339ns
+    Clock Pessimism Removal (CPR):    0.117ns
+  Clock Uncertainty:      0.129ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.248ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.072ns (routing 0.768ns, distribution 1.304ns)
+  Clock Net Delay (Destination): 2.012ns (routing 0.702ns, distribution 1.310ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    nexus_bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=7664, routed)        2.072     2.339    nexus_bd_i/zynq_ultra_ps_e_0/inst/pl_clk0
+    PS8_X0Y0             PS8                                          r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP2ACLK
+  -------------------------------------------------------------------    -------------------
+    PS8_X0Y0             PS8 (Prop_PS8_MAXIGP2ACLK_MAXIGP2WDATA[1])
+                                                      0.740     3.079 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP2WDATA[1]
+                         net (fo=90, routed)          1.948     5.027    nexus_bd_i/nexus_prof_0/inst/s_axi_lpd_wdata[1]
+    SLICE_X24Y144        LUT4 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.189     5.216 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd[3][31]_i_217/O
+                         net (fo=1, routed)           0.017     5.233    nexus_bd_i/nexus_prof_0/inst/ps1_absd[3][31]_i_217_n_0
+    SLICE_X24Y144        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.281     5.514 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_161/CO[7]
+                         net (fo=1, routed)           0.030     5.544    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_161_n_0
+    SLICE_X24Y145        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.073     5.617 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_94/CO[7]
+                         net (fo=31, routed)          0.391     6.008    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_94_n_0
+    SLICE_X23Y142        LUT2 (Prop_A5LUT_SLICEL_I0_O)
+                                                      0.092     6.100 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd[3][7]_i_27/O
+                         net (fo=1, routed)           0.000     6.100    nexus_bd_i/nexus_prof_0/inst/ps1_absd[3][7]_i_27_n_0
+    SLICE_X23Y142        CARRY8 (Prop_CARRY8_SLICEL_DI[0]_CO[7])
+                                                      0.233     6.333 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][7]_i_3/CO[7]
+                         net (fo=1, routed)           0.030     6.363    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][7]_i_3_n_0
+    SLICE_X23Y143        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.065     6.428 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][15]_i_3/CO[7]
+                         net (fo=1, routed)           0.030     6.458    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][15]_i_3_n_0
+    SLICE_X23Y144        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.065     6.523 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][23]_i_3/CO[7]
+                         net (fo=1, routed)           0.030     6.553    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][23]_i_3_n_0
+    SLICE_X23Y145        CARRY8 (Prop_CARRY8_SLICEL_CI_O[7])
+                                                      0.171     6.724 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_7/O[7]
+                         net (fo=4, routed)           0.195     6.919    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_7_n_8
+    SLICE_X23Y146        LUT3 (Prop_G5LUT_SLICEL_I2_O)
+                                                      0.136     7.055 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd[3][31]_i_2/O
+                         net (fo=1, routed)           0.025     7.080    nexus_bd_i/nexus_prof_0/inst/ps1_absd[3][31]_i_2_n_0
+    SLICE_X23Y146        FDRE                                         r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      5.000     5.000 r  
+    PS8_X0Y0             PS8                          0.000     5.000 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     5.181    nexus_bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     5.216 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=7664, routed)        2.012     7.228    nexus_bd_i/nexus_prof_0/inst/clk
+    SLICE_X23Y146        FDRE                                         r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]/C
+                         clock pessimism              0.117     7.345    
+                         clock uncertainty           -0.129     7.216    
+    SLICE_X23Y146        FDRE (Setup_GFF2_SLICEL_C_D)
+                                                      0.046     7.262    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]
+  -------------------------------------------------------------------
+                         required time                          7.262    
+                         arrival time                          -7.080    
+  -------------------------------------------------------------------
+                         slack                                  0.182    
+
+Slack (MET) :             0.182ns  (required time - arrival time)
+  Source:                 nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP2ACLK
+                            (rising edge-triggered cell PS8 clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[1][25]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk_pl_0 rise@5.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        4.737ns  (logic 1.981ns (41.820%)  route 2.756ns (58.180%))
+  Logic Levels:           9  (CARRY8=6 LUT2=1 LUT3=1 LUT4=1)
+  Clock Path Skew:        0.004ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.226ns = ( 7.226 - 5.000 ) 
+    Source Clock Delay      (SCD):    2.339ns
+    Clock Pessimism Removal (CPR):    0.117ns
+  Clock Uncertainty:      0.129ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.248ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.072ns (routing 0.768ns, distribution 1.304ns)
+  Clock Net Delay (Destination): 2.010ns (routing 0.702ns, distribution 1.308ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    nexus_bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=7664, routed)        2.072     2.339    nexus_bd_i/zynq_ultra_ps_e_0/inst/pl_clk0
+    PS8_X0Y0             PS8                                          r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP2ACLK
+  -------------------------------------------------------------------    -------------------
+    PS8_X0Y0             PS8 (Prop_PS8_MAXIGP2ACLK_MAXIGP2WDATA[1])
+                                                      0.740     3.079 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP2WDATA[1]
+                         net (fo=90, routed)          1.948     5.027    nexus_bd_i/nexus_prof_0/inst/s_axi_lpd_wdata[1]
+    SLICE_X24Y144        LUT4 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.189     5.216 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd[3][31]_i_217/O
+                         net (fo=1, routed)           0.017     5.233    nexus_bd_i/nexus_prof_0/inst/ps1_absd[3][31]_i_217_n_0
+    SLICE_X24Y144        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.281     5.514 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_161/CO[7]
+                         net (fo=1, routed)           0.030     5.544    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_161_n_0
+    SLICE_X24Y145        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.073     5.617 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_94/CO[7]
+                         net (fo=31, routed)          0.391     6.008    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_94_n_0
+    SLICE_X23Y142        LUT2 (Prop_A5LUT_SLICEL_I0_O)
+                                                      0.092     6.100 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd[3][7]_i_27/O
+                         net (fo=1, routed)           0.000     6.100    nexus_bd_i/nexus_prof_0/inst/ps1_absd[3][7]_i_27_n_0
+    SLICE_X23Y142        CARRY8 (Prop_CARRY8_SLICEL_DI[0]_CO[7])
+                                                      0.233     6.333 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][7]_i_3/CO[7]
+                         net (fo=1, routed)           0.030     6.363    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][7]_i_3_n_0
+    SLICE_X23Y143        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.065     6.428 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][15]_i_3/CO[7]
+                         net (fo=1, routed)           0.030     6.458    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][15]_i_3_n_0
+    SLICE_X23Y144        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.065     6.523 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][23]_i_3/CO[7]
+                         net (fo=1, routed)           0.030     6.553    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][23]_i_3_n_0
+    SLICE_X23Y145        CARRY8 (Prop_CARRY8_SLICEL_CI_O[1])
+                                                      0.106     6.659 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_7/O[1]
+                         net (fo=4, routed)           0.210     6.869    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[3][31]_i_7_n_14
+    SLICE_X23Y148        LUT3 (Prop_H6LUT_SLICEL_I0_O)
+                                                      0.137     7.006 r  nexus_bd_i/nexus_prof_0/inst/ps1_absd[1][25]_i_1/O
+                         net (fo=1, routed)           0.070     7.076    nexus_bd_i/nexus_prof_0/inst/ps1_absd[1][25]_i_1_n_0
+    SLICE_X23Y148        FDRE                                         r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[1][25]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      5.000     5.000 r  
+    PS8_X0Y0             PS8                          0.000     5.000 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     5.181    nexus_bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     5.216 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=7664, routed)        2.010     7.226    nexus_bd_i/nexus_prof_0/inst/clk
+    SLICE_X23Y148        FDRE                                         r  nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[1][25]/C
+                         clock pessimism              0.117     7.343    
+                         clock uncertainty           -0.129     7.214    
+    SLICE_X23Y148        FDRE (Setup_HFF_SLICEL_C_D)
+                                                      0.044     7.258    nexus_bd_i/nexus_prof_0/inst/ps1_absd_reg[1][25]
+  -------------------------------------------------------------------
+                         required time                          7.258    
+                         arrival time                          -7.076    
+  -------------------------------------------------------------------
+                         slack                                  0.182    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         clk_pl_0
+Waveform(ns):       { 0.000 2.500 }
+Period(ns):         5.000
+Sources:            { nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0] }
+
+Check Type        Corner  Lib Pin             Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location      Pin
+Min Period        n/a     PS8/MAXIGP0ACLK     n/a            3.000         5.000       2.000      PS8_X0Y0      nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP0ACLK
+Min Period        n/a     PS8/MAXIGP2ACLK     n/a            3.000         5.000       2.000      PS8_X0Y0      nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP2ACLK
+Min Period        n/a     RAMB36E2/CLKARDCLK  n/a            1.960         5.000       3.040      RAMB36_X0Y24  nexus_bd_i/nexus_bram_ch0/inst/u_bram/xpm_memory_base_inst/gen_wr_a.gen_byte_narrow.for_mem_cols[1].mem_reg_0_bram_0/CLKARDCLK
+Min Period        n/a     RAMB36E2/CLKBWRCLK  n/a            1.960         5.000       3.040      RAMB36_X0Y24  nexus_bd_i/nexus_bram_ch0/inst/u_bram/xpm_memory_base_inst/gen_wr_a.gen_byte_narrow.for_mem_cols[1].mem_reg_0_bram_0/CLKBWRCLK
+Min Period        n/a     RAMB36E2/CLKARDCLK  n/a            1.960         5.000       3.040      RAMB36_X0Y25  nexus_bd_i/nexus_bram_ch0/inst/u_bram/xpm_memory_base_inst/gen_wr_a.gen_byte_narrow.for_mem_cols[1].mem_reg_0_bram_1/CLKARDCLK
+Min Period        n/a     RAMB36E2/CLKBWRCLK  n/a            1.960         5.000       3.040      RAMB36_X0Y25  nexus_bd_i/nexus_bram_ch0/inst/u_bram/xpm_memory_base_inst/gen_wr_a.gen_byte_narrow.for_mem_cols[1].mem_reg_0_bram_1/CLKBWRCLK
+Min Period        n/a     RAMB36E2/CLKARDCLK  n/a            1.960         5.000       3.040      RAMB36_X0Y26  nexus_bd_i/nexus_bram_ch0/inst/u_bram/xpm_memory_base_inst/gen_wr_a.gen_byte_narrow.for_mem_cols[1].mem_reg_1_bram_0/CLKARDCLK
+Min Period        n/a     RAMB36E2/CLKBWRCLK  n/a            1.960         5.000       3.040      RAMB36_X0Y26  nexus_bd_i/nexus_bram_ch0/inst/u_bram/xpm_memory_base_inst/gen_wr_a.gen_byte_narrow.for_mem_cols[1].mem_reg_1_bram_0/CLKBWRCLK
+Min Period        n/a     RAMB36E2/CLKARDCLK  n/a            1.960         5.000       3.040      RAMB36_X0Y27  nexus_bd_i/nexus_bram_ch0/inst/u_bram/xpm_memory_base_inst/gen_wr_a.gen_byte_narrow.for_mem_cols[1].mem_reg_1_bram_1/CLKARDCLK
+Min Period        n/a     RAMB36E2/CLKBWRCLK  n/a            1.960         5.000       3.040      RAMB36_X0Y27  nexus_bd_i/nexus_bram_ch0/inst/u_bram/xpm_memory_base_inst/gen_wr_a.gen_byte_narrow.for_mem_cols[1].mem_reg_1_bram_1/CLKBWRCLK
+Low Pulse Width   Slow    PS8/MAXIGP0ACLK     n/a            1.500         2.500       1.000      PS8_X0Y0      nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP0ACLK
+Low Pulse Width   Fast    PS8/MAXIGP0ACLK     n/a            1.500         2.500       1.000      PS8_X0Y0      nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP0ACLK
+Low Pulse Width   Slow    PS8/MAXIGP2ACLK     n/a            1.500         2.500       1.000      PS8_X0Y0      nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP2ACLK
+Low Pulse Width   Fast    PS8/MAXIGP2ACLK     n/a            1.500         2.500       1.000      PS8_X0Y0      nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP2ACLK
+Low Pulse Width   Slow    SRLC32E/CLK         n/a            0.762         2.500       1.738      SLICE_X5Y97   nexus_bd_i/axi_ic_fpd/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][0]_srl32/CLK
+Low Pulse Width   Fast    SRLC32E/CLK         n/a            0.762         2.500       1.738      SLICE_X5Y97   nexus_bd_i/axi_ic_fpd/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][0]_srl32/CLK
+Low Pulse Width   Slow    SRLC32E/CLK         n/a            0.762         2.500       1.738      SLICE_X7Y97   nexus_bd_i/axi_ic_fpd/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][10]_srl32/CLK
+Low Pulse Width   Fast    SRLC32E/CLK         n/a            0.762         2.500       1.738      SLICE_X7Y97   nexus_bd_i/axi_ic_fpd/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][10]_srl32/CLK
+Low Pulse Width   Slow    SRLC32E/CLK         n/a            0.762         2.500       1.738      SLICE_X7Y97   nexus_bd_i/axi_ic_fpd/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][11]_srl32/CLK
+Low Pulse Width   Fast    SRLC32E/CLK         n/a            0.762         2.500       1.738      SLICE_X7Y97   nexus_bd_i/axi_ic_fpd/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][11]_srl32/CLK
+High Pulse Width  Slow    PS8/MAXIGP0ACLK     n/a            1.500         2.500       1.000      PS8_X0Y0      nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP0ACLK
+High Pulse Width  Fast    PS8/MAXIGP0ACLK     n/a            1.500         2.500       1.000      PS8_X0Y0      nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP0ACLK
+High Pulse Width  Slow    PS8/MAXIGP2ACLK     n/a            1.500         2.500       1.000      PS8_X0Y0      nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP2ACLK
+High Pulse Width  Fast    PS8/MAXIGP2ACLK     n/a            1.500         2.500       1.000      PS8_X0Y0      nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP2ACLK
+High Pulse Width  Slow    SRLC32E/CLK         n/a            0.762         2.500       1.738      SLICE_X5Y97   nexus_bd_i/axi_ic_fpd/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][0]_srl32/CLK
+High Pulse Width  Fast    SRLC32E/CLK         n/a            0.762         2.500       1.738      SLICE_X5Y97   nexus_bd_i/axi_ic_fpd/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][0]_srl32/CLK
+High Pulse Width  Slow    SRLC32E/CLK         n/a            0.762         2.500       1.738      SLICE_X7Y97   nexus_bd_i/axi_ic_fpd/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][10]_srl32/CLK
+High Pulse Width  Fast    SRLC32E/CLK         n/a            0.762         2.500       1.738      SLICE_X7Y97   nexus_bd_i/axi_ic_fpd/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][10]_srl32/CLK
+High Pulse Width  Slow    SRLC32E/CLK         n/a            0.762         2.500       1.738      SLICE_X7Y97   nexus_bd_i/axi_ic_fpd/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][11]_srl32/CLK
+High Pulse Width  Fast    SRLC32E/CLK         n/a            0.762         2.500       1.738      SLICE_X7Y97   nexus_bd_i/axi_ic_fpd/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/RD.r_channel_0/rd_data_fifo_0/memory_reg[31][11]_srl32/CLK
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  
+  To Clock:  clk_pl_0
+
+Max Delay             1 Endpoint
+Min Delay             0 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/EMIOGPIOO[95]
+                            (internal pin)
+  Destination:            nexus_bd_i/proc_sys_reset_0/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/syncstages_ff_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             (none)
+  Path Type:              Setup (Max at Slow Process Corner)
+  Data Path Delay:        2.425ns  (logic 0.227ns (9.361%)  route 2.198ns (90.639%))
+  Logic Levels:           1  (LUT1=1)
+  Clock Uncertainty:      0.127ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Discrete Jitter          (DJ):    0.248ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Destination): 1.889ns (routing 0.702ns, distribution 1.187ns)
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    PS8_X0Y0             PS8                          0.000     0.000 f  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/EMIOGPIOO[95]
+                         net (fo=1, routed)           1.877     1.877    nexus_bd_i/proc_sys_reset_0/U0/EXT_LPF/ext_reset_in
+    SLICE_X9Y84          LUT1 (Prop_H6LUT_SLICEL_I0_O)
+                                                      0.227     2.104 r  nexus_bd_i/proc_sys_reset_0/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT_i_1/O
+                         net (fo=1, routed)           0.321     2.425    nexus_bd_i/proc_sys_reset_0/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/src_in
+    SLICE_X10Y84         FDRE                                         r  nexus_bd_i/proc_sys_reset_0/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/syncstages_ff_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     0.181    nexus_bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     0.216 r  nexus_bd_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=7664, routed)        1.889     2.105    nexus_bd_i/proc_sys_reset_0/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/dest_clk
+    SLICE_X10Y84         FDRE                                         r  nexus_bd_i/proc_sys_reset_0/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/syncstages_ff_reg[0]/C
+
+
+
+
+

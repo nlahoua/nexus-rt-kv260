@@ -1,0 +1,96 @@
+{
+  "provenance": "KV260_SILICON",
+  "openamp_rebuilds_total": 0,
+  "vivado": {
+    "luts": 11424,
+    "luts_avail": 117120,
+    "lut_pct": 9.75,
+    "ffs": 7155,
+    "ffs_avail": 234240,
+    "ff_pct": 3.05,
+    "bram": 16,
+    "bram_avail": 144,
+    "bram_pct": 11.11,
+    "lutram": 459,
+    "lutram_avail": 57600,
+    "lutram_pct": 0.8,
+    "carry8": 422,
+    "carry8_avail": 14640,
+    "carry8_pct": 2.88,
+    "wns_ns": 0.138,
+    "tns_ns": 0.0,
+    "wpws_ns": 1.0
+  },
+  "summary": [
+    {
+      "topo": "STAR_HUB_SPOKE",
+      "os_mode": "BareMetal",
+      "transport": "OpenAMP_HybridPoll",
+      "theo_knee_khz": 88.1,
+      "meas_knee_khz": 125.0,
+      "theo_cap_khz": 117.5,
+      "meas_cap_khz": 110.5,
+      "cap_dev_pct": -5.99
+    },
+    {
+      "topo": "RING_3CORE",
+      "os_mode": "BareMetal",
+      "transport": "OpenAMP_HybridPoll",
+      "theo_knee_khz": 67.8,
+      "meas_knee_khz": 125.0,
+      "theo_cap_khz": 90.4,
+      "meas_cap_khz": 110.5,
+      "cap_dev_pct": 22.26
+    },
+    {
+      "topo": "PIPELINE_DAISY",
+      "os_mode": "BareMetal",
+      "transport": "OpenAMP_HybridPoll",
+      "theo_knee_khz": 61.9,
+      "meas_knee_khz": 100.0,
+      "theo_cap_khz": 82.6,
+      "meas_cap_khz": 90.5,
+      "cap_dev_pct": 9.57
+    },
+    {
+      "topo": "MESH_BITMASK",
+      "os_mode": "BareMetal",
+      "transport": "OpenAMP_HybridPoll",
+      "theo_knee_khz": 68.7,
+      "meas_knee_khz": 80.0,
+      "theo_cap_khz": 91.6,
+      "meas_cap_khz": 77.7,
+      "cap_dev_pct": -15.22
+    },
+    {
+      "topo": "RING_3CORE",
+      "os_mode": "BareMetal",
+      "transport": "OpenAMP_IRQ",
+      "theo_knee_khz": 67.8,
+      "meas_knee_khz": 125.0,
+      "theo_cap_khz": 90.4,
+      "meas_cap_khz": 109.1,
+      "cap_dev_pct": 20.69
+    },
+    {
+      "topo": "RING_3CORE",
+      "os_mode": "FreeRTOS_V10.6.1",
+      "transport": "OpenAMP_HybridPoll",
+      "theo_knee_khz": 64.4,
+      "meas_knee_khz": 125.0,
+      "theo_cap_khz": 85.8,
+      "meas_cap_khz": 110.6,
+      "cap_dev_pct": 28.92
+    },
+    {
+      "topo": "RING_3CORE",
+      "os_mode": "FreeRTOS_V10.6.1",
+      "transport": "OpenAMP_IRQ",
+      "theo_knee_khz": 64.4,
+      "meas_knee_khz": 125.0,
+      "theo_cap_khz": 85.8,
+      "meas_cap_khz": 109.1,
+      "cap_dev_pct": 27.1
+    }
+  ]
+}

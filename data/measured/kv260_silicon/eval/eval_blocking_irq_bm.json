@@ -1,0 +1,4 @@
+{"experiment":"blocking_irq","provenance":"KV260_SILICON","uio_found":true,"modes":[
+  {"mode":"BUSY_POLL","uio_active":false,"completed":1000,"timeouts":0,"msg_s":71906.9,"a53_cpu2_pct":0.00,"a53_ctx_sw":2,"rtt_ns":{"min":12255.00,"mean":13155.84,"std":1346.82,"p50":13145.00,"p95":13385.00,"p99":18230.00,"p999":42495.00,"p9999":42495.00,"max":42495.00}},
+  {"mode":"BLOCKING_UIO_IRQ","uio_active":true,"completed":1000,"timeouts":0,"msg_s":13616.5,"a53_cpu2_pct":0.00,"a53_ctx_sw":1002,"rtt_ns":{"min":30825.00,"mean":69614.78,"std":29053.72,"p50":91410.00,"p95":93345.00,"p99":100120.00,"p999":114070.00,"p9999":114070.00,"max":114070.00}}
+],"openamp_rebuilds":0}

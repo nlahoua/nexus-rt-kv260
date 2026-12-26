@@ -1,0 +1,4 @@
+{"experiment":"crc_integrity","provenance":"KV260_SILICON","ab":[
+  {"crc_enabled":false,"msg_s":72063.8,"rtt_ns":{"min":12080.00,"mean":13128.37,"std":958.48,"p50":12865.00,"p95":13420.00,"p99":15975.00,"p999":32755.00,"p9999":36095.00,"max":36095.00}},
+  {"crc_enabled":true,"msg_s":36622.7,"rtt_ns":{"min":25640.00,"mean":26578.88,"std":719.66,"p50":26690.00,"p95":27155.00,"p99":31670.00,"p999":33515.00,"p9999":35525.00,"max":35525.00}}
+],"bitflip_injected":100,"bitflip_detected":100,"a53_rx_bitflip_injected":100,"a53_rx_bitflip_detected":0,"a53_rx_bitflip_accepted":0,"openamp_rebuilds":0}

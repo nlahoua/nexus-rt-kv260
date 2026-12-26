@@ -1,0 +1,50 @@
+// SPDX-License-Identifier: MIT
+/*
+ * Dual-Core Cortex-R5F Split-Mode Device-Tree Overlay (Linux 6.8.0-1036-xilinx)
+ * IMPORTANT: On Ubuntu 24.04 kernel 6.8, xlnx,cluster-mode = <1> means SPLIT!
+ */
+/dts-v1/;
+/plugin/;
+
+/ {
+    fragment@0 {
+        target-path = "/";
+        __overlay__ {
+            #address-cells = <2>;
+            #size-cells = <2>;
+
+            tcm_0a: tcm_0a@ffe00000 { compatible = "mmio-sram"; reg = <0x0 0xffe00000 0x0 0x10000>; power-domains = <&zynqmp_firmware 15>; status = "okay"; };
+            tcm_0b: tcm_0b@ffe20000 { compatible = "mmio-sram"; reg = <0x0 0xffe20000 0x0 0x10000>; power-domains = <&zynqmp_firmware 16>; status = "okay"; };
+            tcm_1a: tcm_1a@ffe90000 { compatible = "mmio-sram"; reg = <0x0 0xffe90000 0x0 0x10000>; power-domains = <&zynqmp_firmware 17>; status = "okay"; };
+            tcm_1b: tcm_1b@ffeb0000 { compatible = "mmio-sram"; reg = <0x0 0xffeb0000 0x0 0x10000>; power-domains = <&zynqmp_firmware 18>; status = "okay"; };
+
+            rf5ss_nexus: rf5ss {
+                compatible = "xlnx,zynqmp-r5-remoteproc";
+                #address-cells = <2>;
+                #size-cells = <2>;
+                ranges;
+                xlnx,cluster-mode = <1>; /* 1 = SPLIT, 0 = LOCKSTEP */
+                status = "okay";
+
+                r5f_0: r5f_0 {
+                    compatible = "xilinx,r5f";
+                    #address-cells = <2>;
+                    #size-cells = <2>;
+                    ranges;
+                    sram = <&tcm_0a &tcm_0b>;
+                    power-domains = <&zynqmp_firmware 7>, <&zynqmp_firmware 15>, <&zynqmp_firmware 16>;
+                    status = "okay";
+                };
+                r5f_1: r5f_1 {
+                    compatible = "xilinx,r5f";
+                    #address-cells = <2>;
+                    #size-cells = <2>;
+                    ranges;
+                    sram = <&tcm_1a &tcm_1b>;
+                    power-domains = <&zynqmp_firmware 8>, <&zynqmp_firmware 17>, <&zynqmp_firmware 18>;
+                    status = "okay";
+                };
+            };
+        };
+    };
+};

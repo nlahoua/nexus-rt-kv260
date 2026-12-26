@@ -1,0 +1,1 @@
+{"experiment":"openamp_baseline","provenance":"KV260_SILICON","runs":30,"rebuilds_counted":90,"vring_teardown_rebuild_us":{"min":675.85,"mean":695.12,"std":25.93,"p50":685.77,"p95":744.90,"p99":791.34,"p999":791.34,"p9999":791.34,"max":791.34},"remoteproc_cycle_ms":{"min":9.96,"mean":10.05,"std":0.08,"p50":10.07,"p95":10.14,"p99":10.14,"p999":10.14,"p9999":10.14,"max":10.14}}

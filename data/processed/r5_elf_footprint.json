@@ -1,0 +1,54 @@
+﻿[
+    {
+        "name":  "nexus_r5f0_bm",
+        "core":  0,
+        "os":  "bm",
+        "text_bytes":  10336,
+        "data_bytes":  1960,
+        "bss_bytes":  9480,
+        "total_bytes":  21776,
+        "atcm_pct":  15.77,
+        "btcm_pct":  18.62,
+        "has_libc_malloc":  false,
+        "has_rsc_table":  true
+    },
+    {
+        "name":  "nexus_r5f0_freertos",
+        "core":  0,
+        "os":  "freertos",
+        "text_bytes":  22448,
+        "data_bytes":  1968,
+        "bss_bytes":  44752,
+        "total_bytes":  69168,
+        "atcm_pct":  34.25,
+        "btcm_pct":  76.04,
+        "has_libc_malloc":  false,
+        "has_rsc_table":  true
+    },
+    {
+        "name":  "nexus_r5f1_bm",
+        "core":  1,
+        "os":  "bm",
+        "text_bytes":  10340,
+        "data_bytes":  1960,
+        "bss_bytes":  9480,
+        "total_bytes":  21780,
+        "atcm_pct":  15.78,
+        "btcm_pct":  18.62,
+        "has_libc_malloc":  false,
+        "has_rsc_table":  true
+    },
+    {
+        "name":  "nexus_r5f1_freertos",
+        "core":  1,
+        "os":  "freertos",
+        "text_bytes":  22448,
+        "data_bytes":  1968,
+        "bss_bytes":  44752,
+        "total_bytes":  69168,
+        "atcm_pct":  34.25,
+        "btcm_pct":  76.04,
+        "has_libc_malloc":  false,
+        "has_rsc_table":  true
+    }
+]
