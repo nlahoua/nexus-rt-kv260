@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /* Clean-room Unity v2.6.1 configuration for C++20 RAII-safe & noexcept profiles */
 #ifndef NEXUS_UNITY_CONFIG_H
 #define NEXUS_UNITY_CONFIG_H

@@ -1,4 +1,4 @@
-﻿# SPDX-License-Identifier: MIT
+﻿# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # NEXUS-RT — Builds all 4 Dual Cortex-R5F Zero-Wait TCM ELFs:
 #   {R5F_0, R5F_1} x {BareMetal, FreeRTOS V10.6.1}
 param(

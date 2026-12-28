@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 #include "hw_profiler_mmio.hpp"
 #include "unity_cpp.hpp"
 

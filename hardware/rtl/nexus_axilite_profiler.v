@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 `timescale 1ns / 1ps
 /*
  * NEXUS-RT — 200.000 MHz Dual-Port AXI4-Lite FPGA Hardware Profiler & 6-IRQ Doorbell

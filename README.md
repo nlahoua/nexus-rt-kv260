@@ -11,7 +11,7 @@
 [![Live UI](https://img.shields.io/badge/Live%20UI-Mali--400%201080p%20%2B%20Three.js-F59E0B?style=flat-square)](ui/hdmi_mali/)
 [![Paper](https://img.shields.io/badge/Paper-IEEEtran%204--Page%20PDF-EF4444?style=flat-square)](paper/nexus_rt_kv260.pdf)
 [![CI](https://img.shields.io/github/actions/workflow/status/nlahoua/nexus-rt-kv260/ci.yml?branch=main&style=flat-square&label=CI)](.github/workflows/ci.yml)
-[![License](https://img.shields.io/badge/License-MIT-64748B?style=flat-square)](LICENSE)
+[![License](https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-64748B?style=flat-square)](LICENSE)
 
 </div>
 
@@ -131,4 +131,6 @@ nexus-rt-kv260/
 - **IEEEtran Technical Paper:** [paper/nexus_rt_kv260.pdf](paper/nexus_rt_kv260.pdf) · [LaTeX Source](paper/nexus_rt_kv260.tex) · [10 Figures](paper/figures/)
 - **Analysis & Data:** [analysis/evaluate_study.py](analysis/evaluate_study.py) · [analysis/theoretical_scaling.py](analysis/theoretical_scaling.py) · [Stats JSON](data/processed/eval_study_stats.json) · [23 Silicon Datasets](data/measured/kv260_silicon/eval/)
 - **Technical Docs:** [Architecture & AXI-Lite Profiler](docs/ARCHITECTURE_AND_PROFILER.md) · [Scaling & Saturation Report](docs/SCALING_AND_SATURATION_REPORT.md)
-- **Citation & Licensing:** [CITATION.cff](CITATION.cff) · [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) · [LICENSE](LICENSE) (**MIT**)
+- **Citation & Licensing:** [CITATION.cff](CITATION.cff) · [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) · [NOTICE](NOTICE) · [LICENSE](LICENSE) (**PolyForm Noncommercial 1.0.0**)
+
+Reading, academic study, and personal noncommercial research are permitted, plus a 30-day internal non-production technical evaluation for prospective employers and clients (see [`NOTICE`](NOTICE)). Any commercial use, production deployment, or commercial product/service integration requires a separate commercial license — inquiries via [@nlahoua](https://github.com/nlahoua).

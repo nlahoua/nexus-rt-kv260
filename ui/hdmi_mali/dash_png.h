@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /*
  * Ocean Drive E — Minimal Zero-Dependency RGBA Image & Formula Texture Loader (VIS-17)
  * Reads 8-byte LE header (uint32_t width, uint32_t height) + RGBA8888 pixel data

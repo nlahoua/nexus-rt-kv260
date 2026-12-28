@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 #ifndef EGL_CTX_H
 #define EGL_CTX_H
 #include <gbm.h>

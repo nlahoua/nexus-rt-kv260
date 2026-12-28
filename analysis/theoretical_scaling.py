@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Non-Circular Analytical Bottleneck-Stage & Queueing Model for NEXUS-RT on Kria KV260.
 
 Calibrates strictly from independent low-rate (2 kHz) RTT primitives & microbenchmark

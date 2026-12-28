@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /* NEXUS-RT — Cortex-R5F FreeRTOS V10.6.1 Startup */
     .syntax unified
     .cpu cortex-r5

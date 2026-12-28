@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // NEXUS-RT — Cortex-R5F Bare-Metal Router Firmware (R5F_0 & R5F_1 Zero-Wait TCM)
 #include <stdint.h>
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // NEXUS-RT — Zero-Overhead C++20 Dual-R5F OpenAMP & Dynamic Bitmask/Table Router Core
 // Compiles identically for:
 //   1) Cortex-R5F Zero-Wait TCM (-fno-exceptions -fno-rtti -nostdlib, 0 heap)

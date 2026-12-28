@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // NEXUS-RT — Coupled Two-Tier 3D Digital Twin (Three.js Offline, Studio CAD Edition)
 // Lower Tier: AMD/Xilinx Kria KV260 Carrier + K26C SOM + ZynqMP xck26 Silicon Die
 // Upper Tier: Dynamic 64-Node Logical Topology with 3D Callouts & Raycaster Inspector

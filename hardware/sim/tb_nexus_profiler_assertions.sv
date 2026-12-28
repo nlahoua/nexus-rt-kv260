@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 `timescale 1ns / 1ps
 /*
  * NEXUS-RT — Self-Checking Vivado xsim Assertion Testbench (>= 24 Assertions)

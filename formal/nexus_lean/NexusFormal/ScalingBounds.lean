@@ -1,4 +1,4 @@
--- SPDX-License-Identifier: MIT
+-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 -- NEXUS-RT — Formal Proof Module 5: BTCM Scaling Limits, OpenAMP Vring Budget & M/D/1 Stability
 namespace NexusFormal.ScalingBounds
 

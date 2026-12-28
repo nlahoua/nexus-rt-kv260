@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # Full Empirical Saturation & Scaling Campaign on Kria KV260 Silicon
 set -euo pipefail
 

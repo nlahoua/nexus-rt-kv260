@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # End-to-End Vivado 2026.2 Build + Bootgen Packaging (Scratch on F:\vivado_tmp_nexus_20261226)
 param(
     [string]$XilinxRoot = "F:\Xilinx\2026.2",

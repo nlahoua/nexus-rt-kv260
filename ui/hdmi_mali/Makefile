@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 CC ?= gcc
 MALI_INC := $(HOME)/mali-test/usr/include/mali
 CFLAGS := -O2 -Wall -Wextra -std=c11 -D_POSIX_C_SOURCE=200809L -mcpu=cortex-a53 -I$(MALI_INC) -I$(MALI_INC)/GBM $(shell pkg-config --cflags libdrm)

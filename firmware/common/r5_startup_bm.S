@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /* NEXUS-RT — Cortex-R5F Bare-Metal Startup (MPU maps TCM + AXI-Lite Profiler + BRAM + 32K OCM Link 2) */
     .syntax unified
     .cpu cortex-r5

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 /*
  * NEXUS-RT — Kria KV260 / K26C PL Device-Tree Overlay
  *   clk_pl_0 @ 200.000 MHz

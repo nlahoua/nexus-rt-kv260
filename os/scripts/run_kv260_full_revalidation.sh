@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # NEXUS-RT — Unified KV260 Silicon Full Re-Validation Campaign
 # Rebuilds AArch64 binaries, deploys updated R5F ELFs, re-runs all fixed 4-quadrant sweeps,
 # all fixed evaluation datasets, plus real dead-R5F failover, OpenAMP teardown baseline,

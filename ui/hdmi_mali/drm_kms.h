@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 #ifndef DRM_KMS_H
 #define DRM_KMS_H
 #include <stdint.h>

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # Install & load NEXUS-RT 200 MHz PL overlay + Dual Cortex-R5F Split-Mode firmware on Kria KV260.
 set -euo pipefail
 

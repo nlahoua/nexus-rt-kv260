@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Runs Vivado 2026.2 xvlog/xelab/xsim self-checking assertions for nexus_axilite_profiler."""
 from __future__ import annotations
 

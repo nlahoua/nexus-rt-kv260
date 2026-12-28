@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /*
  * Ocean Drive E — Mali-400 MP2 OpenGL ES 2.0 Batched Instrumentation Vector Renderer
  * Constraints: GLES 2.0 / GLSL ES 1.00 ONLY, mediump FS, zero glLineWidth reliance,

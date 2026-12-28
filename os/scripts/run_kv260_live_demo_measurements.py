@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Synchronized 36-Stage Live KV260 Silicon Measurement Showcase (WebGL + 1080p HDMI).
 
 Drives nexus_daemon (:9110) through all 20/20 directed operational transitions,

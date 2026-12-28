@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /*
  * NEXUS-RT — 200 MHz AXI-Lite FPGA Hardware Profiler & Shared SRAM Address Map
  * Target: AMD/Xilinx Zynq UltraScale+ MPSoC (Kria KV260 / xck26-sfvc784-2LV-c)

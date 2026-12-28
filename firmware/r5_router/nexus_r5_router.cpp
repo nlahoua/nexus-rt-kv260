@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 #include "nexus_r5_router.hpp"
 
 #include "nexus_crc32c.h"

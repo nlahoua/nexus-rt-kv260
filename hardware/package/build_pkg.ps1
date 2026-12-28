@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # Packages nexus_rt_arch.bit -> nexus-rt-arch.bit.bin via Xilinx Bootgen
 param(
     [string]$XilinxRoot = "F:\Xilinx\2026.2"

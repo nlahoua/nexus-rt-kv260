@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /*
  * NEXUS-RT — 1080p Arm Mali-400 MP2 DRM/KMS/GBM/GLES2 HDMI Cockpit
  * Reads /dev/shm/nexus_ui_shm (written by nexus_daemon on cpu2-3), runs pinned to cpu0-1.

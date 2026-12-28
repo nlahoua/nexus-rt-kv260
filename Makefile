@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # NEXUS-RT — Convenience Makefile
 .DEFAULT_GOAL := help
 

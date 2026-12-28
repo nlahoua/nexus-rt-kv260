@@ -1,4 +1,4 @@
--- SPDX-License-Identifier: MIT
+-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 -- NEXUS-RT — Formal Proof Module 3: All-or-Nothing DualPeerBarrier Atomic Epoch Commit
 namespace NexusFormal.EpochBarrier
 

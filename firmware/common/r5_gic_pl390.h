@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 #ifndef NEXUS_R5_GIC_PL390_H
 #define NEXUS_R5_GIC_PL390_H
 

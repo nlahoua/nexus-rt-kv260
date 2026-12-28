@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # Safe KV260 core isolation for isolated RT benchmarks on cpu2-3 (UI pinned to cpu0-1).
 set -euo pipefail
 MODE="${1:-rt}"

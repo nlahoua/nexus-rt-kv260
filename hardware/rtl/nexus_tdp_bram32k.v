@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 `timescale 1ns / 1ps
 /*
  * NEXUS-RT — 32 KiB True-Dual-Port AXI4-Lite BRAM (8192 x 32-bit words, RAMB36E2)

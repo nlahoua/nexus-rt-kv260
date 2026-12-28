@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Differential Equivalence Check: C++20 ABI/FSM/Bitmask vs. Formal Lean 4 Specification
 #include "nexus_abi.h"
 #include "nexus_openamp.h"

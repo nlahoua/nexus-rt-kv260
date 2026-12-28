@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 `timescale 1ns / 1ps
 /*
  * NEXUS-RT — 64-Bin Hardware Latency Histogrammer (200 MHz RAM64M8 LUTRAM + 3-Stage Pipeline)

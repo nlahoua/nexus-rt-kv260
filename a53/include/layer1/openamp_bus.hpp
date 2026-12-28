@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // NEXUS-RT — Layer 1: Persistent OpenAMP / VirtIO 1.0 Split Vring Shared-Memory Bus
 // Manages 3 physically isolated 32 KiB links initialized ONCE (openamp_rebuilds == 0).
 #pragma once

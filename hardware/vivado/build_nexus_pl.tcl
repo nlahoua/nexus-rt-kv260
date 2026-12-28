@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # NEXUS-RT — Vivado 2026.2 Block Design, Synth, Impl @ 200.000 MHz (Scratch on F:!)
 #   M_AXI_HPM0_FPD -> nexus_axilite_profiler (0xA001_0000, 64K), BRAM_CH0 (0xA004_0000, 32K), BRAM_CH1 (0xA005_0000, 32K)
 #   M_AXI_HPM0_LPD -> nexus_axilite_profiler (0x8000_0000, 64K), BRAM_CH0 (0x8001_0000, 32K), BRAM_CH1 (0x8002_0000, 32K)

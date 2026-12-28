@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // NEXUS-RT — Tear-Free Wait-Free SeqLock Latest-Value Slot (Level / Telemetry Discipline)
 // Uses word-wise relaxed std::atomic words + acq_rel fences (TSan clean, 0 data races).
 #pragma once

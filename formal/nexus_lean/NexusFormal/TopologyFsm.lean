@@ -1,4 +1,4 @@
--- SPDX-License-Identifier: MIT
+-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 -- NEXUS-RT — Formal Proof Module 1: 8-State Dynamic Topology FSM & Zero OpenAMP Rebuilds
 namespace NexusFormal.TopologyFsm
 

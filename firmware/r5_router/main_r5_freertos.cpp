@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // NEXUS-RT — Cortex-R5F FreeRTOS V10.6.1 Multi-Task Router Firmware (R5F_0 & R5F_1 TCM)
 // Tasks: RouterCoord (prio 3), IngressDrain (prio 4), WorkerA (prio 2), WorkerB (prio 2)
 // Hooks FreeRTOS traceTASK_SWITCHED_OUT/IN + IdleHook directly into AXI-Lite FPGA Profiler!

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // NEXUS-RT — Layer 1: AXI-Lite 200 MHz FPGA Hardware Profiler Driver + Cycle-Accurate SIL Twin
 #pragma once
 

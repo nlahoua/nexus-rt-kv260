@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 /*
  * Dual-Core Cortex-R5F Split-Mode Device-Tree Overlay (Linux 6.8.0-1036-xilinx)
  * IMPORTANT: On Ubuntu 24.04 kernel 6.8, xlnx,cluster-mode = <1> means SPLIT!

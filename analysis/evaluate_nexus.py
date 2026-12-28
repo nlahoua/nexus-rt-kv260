@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """NEXUS-RT Evaluation & Publication Plotting Pipeline (6 x 220 DPI Figures).
 
 Ingests:

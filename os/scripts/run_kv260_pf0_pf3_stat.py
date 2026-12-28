@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """N=20 Statistical PF0 (Headless Isolated) vs. PF3 (Full Live Dual-UI) Campaign on KV260.
 
 Connects to nexus_daemon (:9110) running on Kria KV260 silicon, cycles:

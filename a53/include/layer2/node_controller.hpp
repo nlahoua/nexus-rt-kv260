@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // NEXUS-RT — Layer 2: Single-Owner Logical Node Controller (A53 Nodes 0..31)
 #pragma once
 

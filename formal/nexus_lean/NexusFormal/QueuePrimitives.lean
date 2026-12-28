@@ -1,4 +1,4 @@
--- SPDX-License-Identifier: MIT
+-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 -- NEXUS-RT — Formal Proof Module 4: Bounded Ring Queue, 0->1 Wakeup Coalescing & SeqLock
 namespace NexusFormal.QueuePrimitives
 

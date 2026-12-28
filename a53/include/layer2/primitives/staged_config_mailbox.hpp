@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // NEXUS-RT — Double-Buffered Epoch Staged Config Mailbox (Config Discipline)
 // Atomic bank flip publishes routing table updates in O(1) without tearing.
 #pragma once

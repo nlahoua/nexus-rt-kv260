@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // NEXUS-RT — Fixed-Capacity Lock-Free Bounded Ring Queue (Edge / Event Discipline)
 // Zero heap allocation, zero overwrite/clear() event loss.
 #pragma once

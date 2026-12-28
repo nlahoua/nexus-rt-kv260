@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // NEXUS-RT — Empirical Topology Scaling & Saturation Sweep CLI
 // Outputs complete JSON dataset comparing topologies, node counts, hop counts,
 // OS mode (Bare-Metal vs FreeRTOS V10.6.1), and transport mode (IRQ vs Hybrid Poll).

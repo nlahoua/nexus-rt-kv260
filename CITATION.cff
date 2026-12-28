@@ -3,7 +3,7 @@ message: "If you use NEXUS-RT or its KV260 silicon datasets, please cite it as b
 title: "NEXUS-RT: Formally Verified 2PC Dynamic OpenAMP Topology, 200 MHz AXI-Lite Profiler & Coupled 3D Digital Twin on AMD Kria KV260"
 version: 1.0.0
 date-released: 2026-12-26
-license: MIT
+license: PolyForm-Noncommercial-1.0.0
 repository-code: "https://github.com/nlahoua/nexus-rt-kv260"
 authors:
   - family-names: Lahouague

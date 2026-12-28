@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /*
  * NEXUS-RT — Native 1080p Arm Mali-400 MP2 OpenGL ES 2.0 Coupled 3D Digital Twin
  *

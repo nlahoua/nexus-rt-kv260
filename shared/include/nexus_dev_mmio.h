@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /*
  * NEXUS-RT — ARM64 O_SYNC Safe MMIO Helpers & Memory Barriers
  * Prevents SIGBUS from glibc memset/memcpy emitting DC ZVA on Device memory.

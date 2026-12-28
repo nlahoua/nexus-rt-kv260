@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /*
  * NEXUS-RT — Cortex-R5F FreeRTOS Kernel V10.6.1 Configuration
  * Fits strictly inside 60 KiB BTCM with hardware AXI-Lite context-switch profiling!

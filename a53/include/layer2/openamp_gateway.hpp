@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // NEXUS-RT — Layer 2: Persistent OpenAMP Gateway (Multiplexes 64 Nodes over 2 A53<->R5F Links)
 #pragma once
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // NEXUS-RT — Live Real-Time Dynamic Topology Daemon
 // Exposes JSON control/telemetry over TCP :9110 (cross-platform Winsock2 / POSIX)
 // and publishes a compact snapshot into /dev/shm/nexus_ui_shm for the 1080p Mali-400 HDMI twin.

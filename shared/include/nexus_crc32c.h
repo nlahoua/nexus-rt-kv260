@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /*
  * NEXUS-RT — Castagnoli CRC-32C (0x82F63B78 reflected)
  * Zero-table constexpr-friendly implementation suitable for 64 KiB ATCM and A53.

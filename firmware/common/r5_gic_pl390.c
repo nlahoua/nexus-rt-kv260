@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /*
  * NEXUS-RT — ZynqMP RPU PL390 Group-0 Init with Stuck Active-IRQ Drain
  * Guards against the 1-in-50 remoteproc-stop-mid-ISR race where GICD_ISACTIVER stays latched!

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // NEXUS-RT — Empirical Evaluation Benchmark Suite (KV260 Silicon & Host SIL)
 // Strictly measures real hardware counters (200 MHz PL, INA260, AMS, /proc/stat)
 // across 8 research dimensions without fabricating or estimating data.

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Minimal freestanding C++20 ABI stubs (0 heap, 0 exceptions, 0 RTTI)
 #include <stddef.h>
 

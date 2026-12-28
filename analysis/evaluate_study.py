@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """NEXUS-RT — Comprehensive SciPy Statistical Analysis & 10 IEEE-Grade Figures (300 DPI).
 
 Strictly consumes REAL KV260 silicon measurements (`data/measured/kv260_silicon/eval/`

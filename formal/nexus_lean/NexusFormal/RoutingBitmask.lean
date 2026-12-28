@@ -1,4 +1,4 @@
--- SPDX-License-Identifier: MIT
+-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 -- NEXUS-RT — Formal Proof Module 2: 64-Bit Domain Partition, TTL Loop Freedom & Bypass Soundness
 namespace NexusFormal.RoutingBitmask
 

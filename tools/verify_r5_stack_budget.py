@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Static worst-case stack budget verifier for NEXUS-RT Cortex-R5F ELFs (-fstack-usage)."""
 from __future__ import annotations
 

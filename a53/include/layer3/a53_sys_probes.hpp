@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // NEXUS-RT — Layer 3: Cortex-A53 Linux System Probes (nvcsw/nivcsw, /proc/stat CPU0..3, INA260/AMS, RT FIFO)
 #pragma once
 

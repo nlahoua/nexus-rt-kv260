@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /*
  * NEXUS-RT — Dynamic Topology State Machine, 64-Bit Bitmask Routing Table & Packet ABI
  * Target: AMD/Xilinx Kria KV260 (4x Cortex-A53 + 2x Cortex-R5F Split + 200 MHz PL)

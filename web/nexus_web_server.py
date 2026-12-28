@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """NEXUS-RT — Zero-dependency HTTP/REST Live Bridge for the Coupled 3D Digital Twin Cockpit.
 
 Connects to `nexus_daemon` on TCP :9110 (auto-spawning local `build_host/nexus_daemon.exe`

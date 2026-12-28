@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /* NEXUS-RT — Cortex-R5F Split-Mode Zero-Wait-State TCM Linker Script */
 ENTRY(_boot)
 

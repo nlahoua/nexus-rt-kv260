@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // NEXUS-RT — Layer 3: Dynamic Topology State Machine & All-or-Nothing DualPeerBarrier
 // Hot-switches routing tables and 64-bit destination bitmasks with ZERO OpenAMP rebuilds.
 #pragma once

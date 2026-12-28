@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // NEXUS-RT — 0 -> !=0 Coalesced Wakeup Notifier
 // Guarantees at most one OS wakeup per drain epoch (no lost wakeups, ignores bit == 0).
 #pragma once

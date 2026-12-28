@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 /*
  * NEXUS-RT — Persistent OpenAMP / VirtIO 1.0 Split Vring + RPMsg Wire Layout
  *

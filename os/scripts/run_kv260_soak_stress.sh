@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # NEXUS-RT — Long-Duration KV260 Soak Test Under Background System Stress
 # Supports unattended 24h runs (--duration-s 86400) and detects PREEMPT_RT vs standard kernel.
 set -euo pipefail
